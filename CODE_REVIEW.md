@@ -258,3 +258,19 @@ Not verified
 - Real camera on the live github.io origin.
 - The page loads MediaPipe Hands from cdn.jsdelivr.net at runtime; if that CDN is unreachable the page falls back to auto-play.
 - No background music file is included. The page has an upload control instead.
+
+## 2026-12-02 · then-again/: CDM feedback, citations and two text additions
+
+Reviewed with `ocr delegate` (workspace mode). Reviewable file: `then-again/index.html`. Text only, no logic changed.
+
+Changed
+- Works cited: Jameson now cites the reading the course handed out, "Postmodernism, or The Cultural Logic of Late Capitalism", New Left Review 146 (1984), pp. 53–92, instead of the 1991 Duke book. Adorno and Horkheimer now cite the chapter "The Culture Industry" (Stanford 2002, pp. 94–136) with editor and translator. Berman unchanged.
+- Camera case, third paragraph: two sentences on missing a look one never lived with, cited to Jameson 66 ("a vast collection of images").
+- Argument page, last section: one sentence placing Happy Days (1974, set in the 1950s) beside the other cases.
+
+Checked
+- Page numbers against the course PDFs: Jameson excerpt runs 53–66, "novel-seeming" on 56, pastiche on 64, "collection of images" on 66. Adorno excerpt starts at 94, quotes on 95 and 97.
+- `node --check` on the inline script passes. Argument, Sources and the camera case render in headless Chromium with no console errors. All 16 object photos still have title, author, licence and link in the credits table.
+
+Not verified
+- Which printing of Berman the course excerpt comes from. Its pages (14–37) match the 1982 Simon and Schuster edition already cited, but the excerpt has no copyright page.
