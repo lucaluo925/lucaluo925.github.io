@@ -274,3 +274,7 @@ Checked
 
 Not verified
 - Which printing of Berman the course excerpt comes from. Its pages (14–37) match the 1982 Simon and Schuster edition already cited, but the excerpt has no copyright page.
+
+## 2026-12-07 then-again Made by contributions line
+- Change: added one <p> under "Made by" naming each member's contribution (CDM rubric asks the team to be listed with contributions). Text only, no script or style touched.
+- Review: plain HTML text diff, checked by reading the diff; no logic to review. Nothing else changed.
