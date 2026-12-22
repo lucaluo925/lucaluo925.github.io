@@ -154,6 +154,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.7vw,54px);l
 .text[data-face="0"] #b2,.text[data-face="1"] #b1{opacity:.42}
 .credit{font-family:var(--mono);font-size:12px;margin:0;opacity:.7}
 .pager{display:flex;flex-wrap:wrap;gap:10px}
+.storylink{display:inline-block;margin:4px 0 14px;background:var(--ink);color:#fff}
 .btn{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:11px 16px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;cursor:pointer}
 .btn:hover{background:var(--lime)}
 .btn.solid{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -596,7 +597,7 @@ label.btn{display:inline-block}
       <h2 id="introTitle" aria-label="Then, Again"></h2>
     </div>
     <div class="gate-r">
-      <p>Eight old objects, each one sold again. Turn them over, then put a photo of your own through the same years in the darkroom.</p>
+      <p>Nine old objects, each one sold again. Turn them over, then put a photo of your own through the same years in the darkroom.</p>
       <div class="pager">
         <button class="btn solid" id="enterMusic">Enter with music</button>
         <button class="btn" id="enterQuiet">Enter</button>
@@ -612,7 +613,7 @@ label.btn{display:inline-block}
   <span>Open the darkroom</span>
 </a>
 
-<main id="shelf" aria-label="Eight objects. Each one opens a case."></main>
+<main id="shelf" aria-label="Nine objects. Each one opens a case."></main>
 
 <section class="page" id="case" hidden>
   <div class="case">
@@ -644,6 +645,7 @@ label.btn{display:inline-block}
         <p id="sP"></p>
         <dl class="glance" id="sG"></dl>
       </div>
+      <a class="btn solid storylink" id="storyLink" href="walkman/" hidden>Scroll the whole story &rarr;</a>
       <a class="trylook" id="tryLook" href="#machine">
         <span class="tl-img" id="tryImg"></span>
         <span class="tl-txt"><b id="tryTitle"></b><span id="trySub"></span></span>
@@ -821,7 +823,7 @@ label.btn{display:inline-block}
     </div>
     <h2>Made by</h2>
     <p><a href="../then-again.html">About this project</a>. Katherine Liao and Haoyuan Luo. CDM 002 A04, Professor Finn Brunton, UC Davis, Fall 2026.</p>
-    <p>Katherine Liao researched the eight cases and wrote the project's text. Haoyuan Luo designed and coded the website, including the darkroom photo filter.</p>
+    <p>Katherine Liao researched the eight cases and wrote the project's text. Haoyuan Luo designed and coded the website, including the darkroom photo filter. He later added the ninth case, the cassette player, with its own scroll page.</p>
     <p>Photos were cut out and recoloured for this site. Where a photo carries a share-alike licence, our changed version is offered under the same licence.</p>
     <h2>How it was built</h2>
     <p>One page of HTML, CSS and JavaScript with no framework. The darkroom changes your photo pixel by pixel on a canvas, in your own browser. Its two steps, film first and then the print, follow the idea behind <a href="https://github.com/andreavolpato/spektrafilm">spektrafilm</a> by Andrea Volpato and the <a href="https://github.com/JamesQiu2005/SpektraLab">SpektraLab</a> app. The colour of every film look is computed in this page. Light is followed through 81 wavelengths, first into the film and then through the enlarger onto the paper, using the spektrafilm film and paper profiles that Andrea Volpato publishes under CC BY-SA 4.0. The four black and white films and the Multigrade paper are profiles the SpektraLab project traced from the makers' data sheets. We wrote our own simplified version of the calculation, so the results are close to the real engine but not identical. Grain and halation use the particle sizes and reflection strengths that spektrafilm sets for each film, scaled to the size of the frame.</p>
@@ -881,7 +883,13 @@ const CASES = [
   now:`<ellipse cx="100" cy="156" rx="40" ry="3.5" fill="#c5cbd4"/><rect x="68" y="6" width="64" height="148" rx="10" fill="#14171c"/><rect x="73" y="12" width="54" height="124" rx="6" fill="url(#gPhoto)"/><circle cx="100" cy="60" r="12" fill="#ffe2a8"/><path d="M73 96c12-10 22-4 30 0s14-8 24-2v36a6 6 0 0 1-6 6H79a6 6 0 0 1-6-6z" fill="#1f4f58"/><path d="M73 80H127" stroke="#fff" stroke-opacity=".45" stroke-width="1.2"/><rect x="68" y="138" width="64" height="16" rx="8" fill="#3b3d45"/><circle cx="100" cy="146" r="3" fill="#8b8e98"/>${TAG(58,22,'$1,499')}`,
   l1:'In its time', p1:'Motorola launched the Razr V3 in 2004. It was very thin and it snapped shut to end a call. For a few years it was the phone people wanted.',
   l2:'Brought back', p2:'In November 2019 Motorola showed a new Razr. It folds the same way, but the inside is one 6.2-inch screen that bends. The price was $1,499. It even has a hidden mode that makes the screen look like the 2004 keypad.',
-  p3:'Jameson writes that companies need goods that seem new (56). The folding screen is new technology. Motorola still sold it inside a 2004 shape, because the old name made people look.'}
+  p3:'Jameson writes that companies need goods that seem new (56). The folding screen is new technology. Motorola still sold it inside a 2004 shape, because the old name made people look.'},
+ {id:'walkman', title:'Music you carry', y1:'1979', y2:'2019', story:'walkman/',
+  then:`<g class="bp"><rect x="62" y="22" width="76" height="116" rx="6"/><rect x="126" y="22" width="14" height="116" rx="3"/><rect x="72" y="40" width="44" height="88" rx="3"/><rect x="84" y="62" width="20" height="44" rx="2"/><circle cx="94" cy="72" r="5"/><circle cx="94" cy="96" r="5"/><rect x="70" y="14" width="10" height="8" rx="2"/><rect x="104" y="15" width="8" height="7"/><rect x="114" y="15" width="8" height="7"/><path d="M40 60C40 20 160 20 160 60"/><rect x="34" y="58" width="12" height="26" rx="4"/><rect x="154" y="58" width="12" height="26" rx="4"/><path class="dim" d="M54 22v116M50 22h8M50 138h8"/></g>`,
+  now:`<ellipse cx="100" cy="150" rx="48" ry="4" fill="#c5cbd4"/><rect x="66" y="14" width="68" height="132" rx="10" fill="#1d2230"/><rect x="72" y="22" width="56" height="88" rx="4" fill="#0e1018"/><rect x="77" y="44" width="46" height="30" rx="3" fill="#e9dfc4"/><rect x="77" y="44" width="46" height="7" fill="#ff5b14"/><circle cx="89" cy="62" r="6" fill="#14171c"/><circle cx="111" cy="62" r="6" fill="#14171c"/><circle cx="89" cy="62" r="2" fill="#e9dfc4"/><circle cx="111" cy="62" r="2" fill="#e9dfc4"/><rect x="82" y="84" width="36" height="3" rx="1.5" fill="#b8ff5a"/><circle cx="100" cy="128" r="8" fill="none" stroke="#4a4f60" stroke-width="2"/>${TAG(140,30,'')}`,
+  l1:'In its time', p1:'Sony sold the first personal cassette player in Tokyo in July 1979. You pushed a tape in behind a small lid and watched it turn through the window while you walked.',
+  l2:'Brought back', p2:'For the fortieth birthday in 2019 Sony sold the NW-A100TPS. It came in a case shaped like the 1979 player, and its screen shows a cassette turning while music plays. It cannot play a tape. It streams over Wi-Fi.',
+  p3:'Jameson calls this pastiche, an older style copied without making fun of it (64). The turning cassette is now a picture of the old machine’s working part. The look came back and the tape did not.'}
 ];
 const EXTRA = {
  'console':{lk:'1985',lk2:'2026',co:'Nintendo',d:[{f:'The 1985 shape',k:'look',r:'keep',w:'Nintendo sold it as a small copy of the old box.'},{f:'Cartridges',k:'works',r:'change',w:'The 30 games are built in. Nothing slots in.'}],n1:1985,n2:2016,
@@ -923,12 +931,17 @@ const EXTRA = {
   g:[['Launched','2004','November 2019'],['Inside','A keypad and a small screen','One 6.2-inch folding screen'],['Hidden extra','None','A mode that imitates the 2004 keypad']],
   look:'The newest technology on this site sits inside one of the oldest shapes. Motorola could have sold a folding screen under a new name. It chose the name people already missed.',
   q:'Would the folding screen have sold without the old name?',
-  qa:"Probably not as well. A folding screen was a new and costly idea, and the old name told buyers what it was for before they read anything."}
+  qa:"Probably not as well. A folding screen was a new and costly idea, and the old name told buyers what it was for before they read anything."},
+ 'walkman':{lk:'1977',lk2:'2026',co:'Sony',d:[{f:'The cassette in the window',k:'look',r:'keep',w:'It came back as a drawing that turns on the screen.'},{f:'The tape itself',k:'works',r:'change',w:'The new player streams music and takes no tapes.'}],n1:1979,n2:2019,
+  g:[['Came out','July 1979','2019'],['Plays','One cassette tape','Files and streams over Wi-Fi'],['The cassette','Inside, turning','On the screen, drawn']],
+  look:'This case has its own long page. Scroll it to load the tape, look inside the machine and switch on the old TV in the corner.',
+  q:'Why draw a tape on a player that cannot play one?',
+  qa:"Because the turning reels were the part people watched. The drawing gives buyers that minute of watching without the hiss and the rewinding."}
 };
 const READINGS = [
  {who:'Fredric Jameson', work:'Postmodernism, or, The Cultural Logic of Late Capitalism',
   ideas:[['Pastiche','Copying an older style without making fun of it (64).'],['Goods that seem new','Companies need a steady supply of them, so design has an economic job (56).'],['The past as images','The past now reaches us as a collection of images (66).']],
-  cases:['camera','console','flying-car','flip-phone']},
+  cases:['camera','console','flying-car','flip-phone','walkman']},
  {who:'Marshall Berman', work:'All That Is Solid Melts into Air',
   ideas:[['Breaking down and renewing','Modern life keeps taking old things apart and building them again (15).'],['Going back to go forward','Remembering earlier modern moments can help people make new ones (36).']],
   cases:['tomorrow','record']},
@@ -937,7 +950,7 @@ const READINGS = [
   cases:['console','instant','television']}
 ];
 
-const PHOTOS = {"console": {"then": {"file": "console-then.webp", "title": "NES-Console-Set", "author": "Evan-Amos", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:NES-Console-Set.png", "raw": "raw-console-then.webp"}, "now": {"file": "console-now.webp", "title": "NES Classic Edition front right corner view", "author": "DemonDays64", "lic": "CC BY 4.0", "url": "https://commons.wikimedia.org/wiki/File:NES_Classic_Edition_front_right_corner_view.jpg", "raw": "raw-console-now.webp"}}, "tomorrow": {"now": {"file": "tomorrow-now.webp", "title": "Astro Orbiter", "author": "SolarSurfer", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Astro_Orbiter.JPG", "raw": "raw-tomorrow-now.webp"}, "then": {"file": "tomorrow-then.webp", "title": "Moonliner, the 1955 rocket rebuilt", "author": "HarshLight from San Jose, CA, USA", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Moonliner_(7492778336).jpg", "raw": "raw-tomorrow-then.webp"}}, "television": {"then": {"file": "television-then.webp", "title": "Mister Donut \u014chori shop The Wurlitzer jukebox \u014chorik\u014den Ch\u016b\u014d-ku Fukuok", "author": "Hirho", "lic": "CC BY 4.0", "url": "https://commons.wikimedia.org/wiki/File:Mister_Donut_%C5%8Chori_shop_The_Wurlitzer_jukebox_%C5%8Chorik%C5%8Den_Ch%C5%AB%C5%8D-ku_Fukuoka_20260629_170529.jpg", "raw": "raw-television-then.webp"}, "now": {"file": "television-now.webp", "title": "Philco-Ford Orange Retro TV (1970s)", "author": "Housing Works Thrift Shops", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Philco-Ford_Orange_Retro_TV_(1970s).jpg", "raw": "raw-television-now.webp"}}, "flying-car": {"then": {"file": "flying-car-then.webp", "title": "Aerocar 2024", "author": "Cullen328", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Aerocar_2024.jpg", "raw": "raw-flying-car-then.webp"}, "now": {"file": "flying-car-now.webp", "title": "Tin toy flying jet car (24826488783)", "author": "Thomas Quine", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Tin_toy_flying_jet_car_(24826488783).jpg", "raw": "raw-flying-car-now.webp"}}, "record": {"then": {"file": "record-then.webp", "title": "Technics SL-1200MK2-2", "author": "32bitmaschine", "lic": "CC BY-SA 2.5", "url": "https://commons.wikimedia.org/wiki/File:Technics_SL-1200MK2-2.jpg", "raw": "raw-record-then.webp"}, "now": {"file": "record-now.webp", "title": "Audio-Technica turntable playing coloured vinyl", "author": "M. Johnson", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Audio-Technica_turntable_playing_coloured_vinyl.jpg", "raw": "raw-record-now.webp"}}, "instant": {"then": {"file": "instant-then.webp", "title": "2023 Aparat Polaroid Land Camera Supercolor 1000 (3)", "author": "Jacek Halicki", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:2023_Aparat_Polaroid_Land_Camera_Supercolor_1000_(3).jpg", "raw": "raw-instant-then.webp"}, "now": {"file": "instant-now.webp", "title": "Polaroid Now Gen 3 Black Camera", "author": "TaurusEmerald", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Polaroid_Now_Gen_3_Black_Camera.jpg", "raw": "raw-instant-now.webp"}}, "flip-phone": {"then": {"file": "flip-phone-then.webp", "title": "Motorola RAZR V3-4900", "author": "Raimond Spekking", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Motorola_RAZR_V3-4900.jpg", "raw": "raw-flip-phone-then.webp"}, "now": {"file": "flip-phone-now.webp", "title": "Moto Razr 2020", "author": "Booredatwork.com", "lic": "CC BY 3.0", "url": "https://commons.wikimedia.org/wiki/File:Moto_Razr_2020.png", "raw": "raw-flip-phone-now.webp"}}, "camera": {"then": {"file": "camera-then.webp", "title": "Kodak disposable camera, front view - IMG 0992", "author": "Rept0n1x", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Kodak_disposable_camera,_front_view_-_IMG_0992.JPG", "raw": "raw-camera-then.webp"}, "now": {"file": "camera-now.webp", "title": "Lady taking photo with smartphone, Shenzhen Art Museum", "author": "TANNMY NAISZE Wanguo", "lic": "CC0", "url": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF_Longhua_%E6%B7%B1%E5%9C%B3%E7%BE%8E%E8%A1%93%E9%A4%A8_Shenzhen_Art_Museum_lady_taking_photo_with_smartphone_May_2024_R12S_01.jpg", "raw": "raw-camera-now.webp"}}};
+const PHOTOS = {"console": {"then": {"file": "console-then.webp", "title": "NES-Console-Set", "author": "Evan-Amos", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:NES-Console-Set.png", "raw": "raw-console-then.webp"}, "now": {"file": "console-now.webp", "title": "NES Classic Edition front right corner view", "author": "DemonDays64", "lic": "CC BY 4.0", "url": "https://commons.wikimedia.org/wiki/File:NES_Classic_Edition_front_right_corner_view.jpg", "raw": "raw-console-now.webp"}}, "tomorrow": {"now": {"file": "tomorrow-now.webp", "title": "Astro Orbiter", "author": "SolarSurfer", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Astro_Orbiter.JPG", "raw": "raw-tomorrow-now.webp"}, "then": {"file": "tomorrow-then.webp", "title": "Moonliner, the 1955 rocket rebuilt", "author": "HarshLight from San Jose, CA, USA", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Moonliner_(7492778336).jpg", "raw": "raw-tomorrow-then.webp"}}, "television": {"then": {"file": "television-then.webp", "title": "Mister Donut \u014chori shop The Wurlitzer jukebox \u014chorik\u014den Ch\u016b\u014d-ku Fukuok", "author": "Hirho", "lic": "CC BY 4.0", "url": "https://commons.wikimedia.org/wiki/File:Mister_Donut_%C5%8Chori_shop_The_Wurlitzer_jukebox_%C5%8Chorik%C5%8Den_Ch%C5%AB%C5%8D-ku_Fukuoka_20260629_170529.jpg", "raw": "raw-television-then.webp"}, "now": {"file": "television-now.webp", "title": "Philco-Ford Orange Retro TV (1970s)", "author": "Housing Works Thrift Shops", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Philco-Ford_Orange_Retro_TV_(1970s).jpg", "raw": "raw-television-now.webp"}}, "flying-car": {"then": {"file": "flying-car-then.webp", "title": "Aerocar 2024", "author": "Cullen328", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Aerocar_2024.jpg", "raw": "raw-flying-car-then.webp"}, "now": {"file": "flying-car-now.webp", "title": "Tin toy flying jet car (24826488783)", "author": "Thomas Quine", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Tin_toy_flying_jet_car_(24826488783).jpg", "raw": "raw-flying-car-now.webp"}}, "record": {"then": {"file": "record-then.webp", "title": "Technics SL-1200MK2-2", "author": "32bitmaschine", "lic": "CC BY-SA 2.5", "url": "https://commons.wikimedia.org/wiki/File:Technics_SL-1200MK2-2.jpg", "raw": "raw-record-then.webp"}, "now": {"file": "record-now.webp", "title": "Audio-Technica turntable playing coloured vinyl", "author": "M. Johnson", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Audio-Technica_turntable_playing_coloured_vinyl.jpg", "raw": "raw-record-now.webp"}}, "instant": {"then": {"file": "instant-then.webp", "title": "2023 Aparat Polaroid Land Camera Supercolor 1000 (3)", "author": "Jacek Halicki", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:2023_Aparat_Polaroid_Land_Camera_Supercolor_1000_(3).jpg", "raw": "raw-instant-then.webp"}, "now": {"file": "instant-now.webp", "title": "Polaroid Now Gen 3 Black Camera", "author": "TaurusEmerald", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Polaroid_Now_Gen_3_Black_Camera.jpg", "raw": "raw-instant-now.webp"}}, "flip-phone": {"then": {"file": "flip-phone-then.webp", "title": "Motorola RAZR V3-4900", "author": "Raimond Spekking", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Motorola_RAZR_V3-4900.jpg", "raw": "raw-flip-phone-then.webp"}, "now": {"file": "flip-phone-now.webp", "title": "Moto Razr 2020", "author": "Booredatwork.com", "lic": "CC BY 3.0", "url": "https://commons.wikimedia.org/wiki/File:Moto_Razr_2020.png", "raw": "raw-flip-phone-now.webp"}}, "camera": {"then": {"file": "camera-then.webp", "title": "Kodak disposable camera, front view - IMG 0992", "author": "Rept0n1x", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Kodak_disposable_camera,_front_view_-_IMG_0992.JPG", "raw": "raw-camera-then.webp"}, "now": {"file": "camera-now.webp", "title": "Lady taking photo with smartphone, Shenzhen Art Museum", "author": "TANNMY NAISZE Wanguo", "lic": "CC0", "url": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF_Longhua_%E6%B7%B1%E5%9C%B3%E7%BE%8E%E8%A1%93%E9%A4%A8_Shenzhen_Art_Museum_lady_taking_photo_with_smartphone_May_2024_R12S_01.jpg", "raw": "raw-camera-now.webp"}}, "walkman": {"then": {"file": "walkman-then.webp", "title": "Walkman TPS-L2", "author": "Anna Gerdén", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Walkman_TPS-L2.jpg", "raw": "raw-walkman-then.webp"}}};
 /* SPK: the film and print engine, run in the browser.
    It is our own simplified spectral pipeline (the same maths as tools/bake_luts.py), driven by the measured
    profiles in data/profiles.json. Light is followed through 81 wavelengths: scene to film, film to paper, paper to eye.
@@ -1102,7 +1115,7 @@ CASES.forEach((c,i)=>{
   const a=document.createElement('a'); a.className='obj'; a.href='#'+c.id; a.dataset.i=i;
   a.setAttribute('aria-label',`${c.title}. ${c.y1}.`); a.style.setProperty('--i',i);
   a.innerHTML=`<svg class="halo" viewBox="-100 -100 200 200">${burst(34,66,30,16)}</svg><div class="card"><div class="face f-then">${faceThen(c)}</div><div class="face f-now">${faceNow(c)}</div></div><span class="badge">${STAR.replace('COL','#b8ff5a')}</span>`;
-  a.addEventListener('pointerenter',()=>{lastTouch=performance.now();blip([392,440,494,523,587,659,740,784][i],.14);});
+  a.addEventListener('pointerenter',()=>{lastTouch=performance.now();blip([392,440,494,523,587,659,740,784,880][i%9],.14);});
   a.addEventListener('click',e=>{ if(reduce||e.metaKey||e.ctrlKey) return; e.preventDefault();
     const r=a.getBoundingClientRect(); a.style.translate=`${innerWidth*.3-(r.left+r.width/2)}px ${innerHeight*.5-(r.top+r.height/2)}px`;
     a.classList.add('chosen'); shelf.classList.add('leaving'); blip(392,.14); setTimeout(()=>blip(587,.2),90);
@@ -1222,13 +1235,14 @@ function paintLock(){ const u=unlocked(cur), p=playing();
   $('hint').textContent=u?'Drag to turn it over':'Make your choices first';
   if(!u){ $('gAsk').textContent=`You run ${cur.co}. Bring it back.`; drawRows(); }
   const res=$('gRes'); res.hidden=!(p&&done(cur)); res.innerHTML=resultHTML(cur);
-  if(p&&done(cur)&&turned()===N) res.innerHTML+='<a class="rlink" href="#pattern">All eight launched. See the pattern.</a>'; }
+  if(p&&done(cur)&&turned()===N) res.innerHTML+='<a class="rlink" href="#pattern">All nine launched. See the pattern.</a>'; }
 function creditLine(c){ const one=s=>{ const p=ph(c,s); return p?`${p.author}, ${p.lic}`:'drawn for this site'; };
   const a=one('then'), b=one('now'); return a===b?`Images: ${a}.`:`Images: then, ${a}. Now, ${b}.`; }
 function openCase(i){ cur=CASES[i];
   $('aThen').innerHTML=faceThen(cur); $('aNow').innerHTML=faceNow(cur);
   $('yThen').textContent=cur.y1; $('cNum').textContent=`Case ${String(i+1).padStart(2,'0')} of ${String(N).padStart(2,'0')}`;
   $('cTitle').textContent=cur.title; $('pLook').textContent=cur.look; $('p3').textContent=cur.p3; $('pQ').textContent=cur.q; $('pA').textContent=cur.qa||''; document.querySelectorAll('#after details').forEach(d=>d.open=false);
+  $('storyLink').hidden=!cur.story; if(cur.story) $('storyLink').href=cur.story;
   $('prev').href='#'+CASES[(i-1+N)%N].id; $('next').href='#'+CASES[(i+1)%N].id;
   pick=[];
   paintLock(); ang=reduce?0:-70; target=0; setFace(0,true); $('case').scrollTop=0; $('cTitle').focus({preventScroll:true}); }

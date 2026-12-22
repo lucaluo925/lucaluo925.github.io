@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Case 09 of Then, Again: the 1979 personal cassette player, told as one long scroll.">
+<title>Music you carry · Then, Again</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@900&text=%E6%AD%A9%E3%81%8D%E3%81%AA%E3%81%8C%E3%82%89%E8%81%B4%E3%81%8F%E3%80%81&display=swap" rel="stylesheet">
+<style>
+/* Same ground as the main site: silver paper, blue halftone for the past, lime for what is sold now.
+   One WebGL player stays fixed behind the page; each section moves it to a new spot, so scrolling reads as one camera move. */
+:root{
+  color-scheme: light;
+  --silver:#dfe2e6; --paper:#eef0f2; --ink:#0d1020; --blue:#1438d6; --lime:#b8ff5a; --mint:#7dffc4; --orange:#ff5b14;
+  --display:"Syne","Arial Black",Impact,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"IBM Plex Serif",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --jp:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--silver);color:var(--ink);font-family:var(--body);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:3px}
+[hidden]{display:none!important}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+
+/* the fixed 3D stage */
+#stage{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none;display:block}
+#dots{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(rgba(20,56,214,.22) 1.1px,transparent 1.3px);background-size:9px 9px;
+  -webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 0,transparent 70%);mask-image:radial-gradient(ellipse at 70% 40%,#000 0,transparent 70%)}
+main{position:relative;z-index:2}
+
+/* top bar */
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(14px,3vw,34px);pointer-events:none}
+.bar>*{pointer-events:auto}
+.mark{font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:-.01em;text-decoration:none;text-transform:uppercase;line-height:1}
+.mark i{font-style:normal;color:var(--blue)}
+.nav{display:flex;gap:6px;align-items:center}
+.nav a{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.7);backdrop-filter:blur(6px)}
+.nav a:hover{background:var(--ink);color:#fff}
+.dark .nav a{background:rgba(255,255,255,.12);color:#fff}
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--blue);z-index:21;width:0}
+
+/* 1 · hero, pinned while the lid opens */
+#hero{height:420vh;position:relative}
+#hero .pin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:0 clamp(18px,5vw,72px)}
+.hero-t{max-width:560px}
+.hero-t h1{font-family:var(--display);font-weight:800;font-size:clamp(46px,8.4vw,128px);line-height:.86;letter-spacing:-.045em;margin:.18em 0 .22em;text-transform:uppercase}
+.hero-t h1 span{display:block}
+.hero-t h1 .lime{color:var(--blue)}
+.hero-t p{font-size:clamp(16px,1.35vw,19px);line-height:1.5;max-width:30em;margin:0}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:8px;max-width:340px}
+.steps li{display:flex;gap:12px;align-items:center;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;opacity:.38;transition:opacity .3s}
+.steps li b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;font-weight:500;font-size:11px}
+.steps li.on{opacity:1}
+.steps li.on b{background:var(--blue);border-color:var(--blue);color:#fff}
+.scrollcue{position:absolute;left:50%;bottom:26px;translate:-50% 0;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;display:flex;gap:10px;align-items:center;transition:opacity .4s}
+.scrollcue i{width:1.5px;height:34px;background:var(--ink);transform-origin:top;animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{0%{scale:1 0}50%{scale:1 1}100%{scale:1 0;transform-origin:bottom}}
+.playbtn{margin-top:26px;display:inline-flex;align-items:center;gap:12px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:500 14px var(--mono);letter-spacing:.06em;padding:12px 20px 12px 14px;cursor:pointer;opacity:0;translate:0 10px;transition:opacity .4s,translate .4s,background .2s;pointer-events:none}
+.playbtn.ready{opacity:1;translate:0 0;pointer-events:auto}
+.playbtn:hover{background:var(--blue)}
+.playbtn .tri{width:26px;height:26px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
+.playbtn .tri svg{width:10px;height:10px;fill:#fff}
+.playbtn[aria-pressed="true"] .tri{background:var(--lime)}
+.playbtn[aria-pressed="true"] .tri svg{fill:var(--ink)}
+
+/* 2 · magazine spread */
+#mag{position:relative;padding:18vh clamp(18px,5vw,72px) 14vh;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,.9fr);gap:clamp(18px,3vw,48px);align-items:start}
+.vert{writing-mode:vertical-rl;font-family:var(--jp);font-weight:900;font-size:clamp(70px,11vw,170px);line-height:1;letter-spacing:.02em;margin:0;color:var(--ink);position:sticky;top:8vh}
+.vert small{display:block;font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.16em;writing-mode:horizontal-tb;margin-top:10px}
+.col h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.6vw,54px);line-height:1;letter-spacing:-.025em;margin:.25em 0 .6em;text-transform:uppercase}
+.col p{font-family:var(--serif);font-size:clamp(16px,1.25vw,18.5px);line-height:1.62;margin:0 0 1em;max-width:34em}
+.col p:first-of-type::first-letter{font-family:var(--display);font-weight:800;float:left;font-size:4.1em;line-height:.8;margin:.06em .08em 0 0;color:var(--blue)}
+.pull{font-family:var(--display);font-weight:800;font-size:clamp(22px,2.2vw,32px);line-height:1.12;letter-spacing:-.015em;border-left:5px solid var(--blue);padding:4px 0 4px 18px;margin:30px 0}
+.pull cite{display:block;font:400 12.5px var(--mono);letter-spacing:.06em;margin-top:10px;font-style:normal}
+.figs{display:grid;gap:18px;margin-top:10vh}
+figure{margin:0}
+.ph{position:relative;overflow:hidden;background:#cfd3d8;border-radius:4px}
+.ph img{display:block;width:100%;height:auto}
+figcaption{font-family:var(--mono);font-size:11.5px;line-height:1.45;margin-top:8px;letter-spacing:.02em}
+figcaption a{text-decoration-thickness:1px;text-underline-offset:2px}
+.figs .tilt{rotate:-2.2deg;box-shadow:10px 12px 0 rgba(20,56,214,.9)}
+.figs .tilt2{rotate:1.6deg;width:78%;justify-self:end;box-shadow:-10px 12px 0 rgba(13,16,32,.85)}
+
+/* 3 · close-ups, pinned while the player turns */
+#fly{height:460vh;position:relative}
+#fly .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.line{position:absolute;left:clamp(18px,5vw,72px);bottom:13vh;max-width:min(560px,86vw);font-family:var(--display);font-weight:800;font-size:clamp(26px,3.8vw,56px);line-height:1.02;letter-spacing:-.025em;text-transform:uppercase;opacity:0;translate:0 30px;transition:opacity .45s,translate .45s}
+.line small{display:block;font:400 13.5px/1.45 var(--mono);letter-spacing:.03em;text-transform:none;margin-top:14px;max-width:30em}
+.line.on{opacity:1;translate:0 0}
+.line .hl{background:var(--lime);padding:0 .12em}
+.tick{position:absolute;right:clamp(18px,5vw,72px);top:50%;translate:0 -50%;display:grid;gap:10px}
+.tick i{display:block;width:26px;height:3px;background:rgba(13,16,32,.25);transition:background .3s,width .3s}
+.tick i.on{background:var(--blue);width:40px}
+
+/* 4 · into the window, then the photo */
+#inside{height:340vh;position:relative}
+#inside .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.inphoto{position:absolute;inset:0;opacity:0;background:#000}
+.inphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.25;transform-origin:50% 50%}
+.inphoto::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0,rgba(0,0,0,.25) 45%,transparent 70%)}
+.inphoto .halftone{position:absolute;inset:0;background-image:radial-gradient(rgba(20,56,214,.55) 1.2px,transparent 1.6px);background-size:7px 7px;mix-blend-mode:screen;opacity:.7}
+.intext{position:absolute;left:clamp(18px,5vw,72px);bottom:10vh;max-width:min(520px,88vw);color:#fff;opacity:0;translate:0 24px;transition:opacity .5s,translate .5s}
+.intext.on{opacity:1;translate:0 0}
+.intext h2{font-family:var(--display);font-weight:800;font-size:clamp(34px,5vw,72px);line-height:.95;letter-spacing:-.03em;margin:.2em 0 .35em;text-transform:uppercase}
+.intext p{font-size:clamp(15px,1.2vw,18px);line-height:1.55;margin:0 0 .6em;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.intext .cr{font:400 11.5px var(--mono);opacity:.8}
+
+/* 5 · year cards, dark */
+.dark{background:#1d1410;color:#f1e6c8}
+#years{position:relative;padding:16vh 0 14vh;overflow:hidden}
+#years .head{padding:0 clamp(18px,5vw,72px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+#years h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.6vw,54px);line-height:1;letter-spacing:-.025em;margin:.2em 0 0;text-transform:uppercase}
+.year{font-family:var(--serif);font-size:clamp(90px,17vw,260px);line-height:.8;text-align:center;color:#c9a463;margin:6vh 0 3vh;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.ring{position:relative;height:min(52vh,460px);perspective:1100px}
+.card{position:absolute;left:50%;top:0;width:min(40vw,380px);height:100%;margin-left:calc(min(40vw,380px)/-2);transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.15,.4,1),opacity .5s,filter .5s;cursor:pointer}
+.card .in{position:absolute;inset:0;background:#f6f1e3;border-radius:6px;padding:10px 10px 0;display:flex;flex-direction:column;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.card .im{flex:1;background:#fff center/contain no-repeat;border-radius:3px}
+.card .cap{font-family:var(--mono);font-size:11.5px;color:var(--ink);padding:10px 2px 12px;text-align:center;letter-spacing:.04em}
+.card.on .in{outline:5px solid #f2c94c;outline-offset:0}
+.card.drawn .im{background:var(--ink);display:grid;place-items:center}
+.card.drawn svg{width:78%;height:auto}
+.ctrl{display:flex;justify-content:center;gap:14px;margin-top:22px}
+.ctrl button{border:0;border-radius:999px;padding:9px 18px;font:500 13px var(--mono);letter-spacing:.06em;background:#f6d7c8;color:var(--ink);cursor:pointer}
+.ctrl button:hover{background:#f2c94c}
+.ynote{max-width:560px;margin:22px auto 0;padding:0 20px;text-align:center;font-size:15.5px;line-height:1.55;min-height:3.2em}
+.ynote small{display:block;font:400 11px var(--mono);opacity:.6;margin-top:6px}
+
+/* 6 · gallery wall */
+#wall{position:relative;padding:12vh clamp(10px,2vw,24px) 10vh;overflow:hidden}
+#wall h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,3.6vw,54px);line-height:1;letter-spacing:-.025em;margin:0 0 8vh clamp(8px,3vw,48px);text-transform:uppercase}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);height:150vh;overflow:hidden}
+.colw{display:grid;gap:clamp(10px,1.6vw,22px);align-content:start;will-change:transform}
+.colw button{all:unset;cursor:zoom-in;display:block;border-radius:5px;overflow:hidden;background:#2a2019}
+.colw button:focus-visible{outline:2.5px solid #f2c94c;outline-offset:3px}
+.colw img{display:block;width:100%;height:auto;transition:scale .5s}
+.colw button:hover img{scale:1.05}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(10,8,6,.92);display:grid;place-items:center;padding:4vmin}
+.lb figure{max-width:min(1100px,94vw);color:#f1e6c8}
+.lb img{max-width:100%;max-height:80vh;display:block;margin:auto;border-radius:4px}
+.lb button{position:absolute;top:18px;right:18px;border:0;border-radius:999px;padding:9px 16px;font:500 13px var(--mono);background:#f1e6c8;cursor:pointer}
+
+/* 7 · brought back */
+#again{position:relative;padding:20vh clamp(18px,5vw,72px) 16vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;min-height:120vh}
+#again .blk{max-width:560px}
+#again h2{font-family:var(--display);font-weight:800;font-size:clamp(34px,4.6vw,68px);line-height:.95;letter-spacing:-.03em;margin:.2em 0 .5em;text-transform:uppercase}
+#again p{font-size:clamp(16px,1.25vw,18.5px);line-height:1.58;margin:0 0 1em}
+.lab{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;display:flex;gap:8px;align-items:center;margin:26px 0 10px}
+.lab i{width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.lab i.n{background:var(--lime);box-shadow:0 0 0 1.5px var(--ink)}
+.reading{background:#fff;border-radius:6px;padding:18px 20px;border-left:5px solid var(--blue);font-size:16px;line-height:1.55}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 18px;font:500 13.5px var(--mono);letter-spacing:.04em;text-decoration:none;border:1.5px solid var(--ink);background:transparent;cursor:pointer}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.lime{background:var(--lime);border-color:var(--ink)}
+.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* 8 · sources */
+#sources{position:relative;background:var(--ink);color:#e9ebf0;padding:12vh clamp(18px,5vw,72px) 14vh}
+#sources h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,3vw,42px);letter-spacing:-.02em;margin:0 0 .8em;text-transform:uppercase}
+#sources ol,#sources ul{font-size:14.5px;line-height:1.6;max-width:900px;padding-left:1.2em}
+#sources a{color:var(--lime)}
+.tbl{width:100%;max-width:1100px;border-collapse:collapse;font-size:13px;margin-top:10px}
+.tbl th,.tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid #2c3040;vertical-align:top}
+.tbl th{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#9aa3b8}
+
+/* the small TV in the corner */
+#tvdock{position:fixed;left:clamp(10px,2vw,22px);bottom:clamp(10px,2vw,22px);z-index:30;width:150px;height:128px;border:0;padding:0;background:none;cursor:pointer;transition:transform .3s}
+#tvdock:hover{transform:translateY(-4px) rotate(-2deg)}
+#tvdock canvas{width:100%;height:100%;display:block}
+#tvdock .tag{position:absolute;left:50%;top:-8px;translate:-50% -100%;white-space:nowrap;font:500 11px var(--mono);letter-spacing:.06em;background:var(--ink);color:#fff;padding:5px 9px;border-radius:999px;opacity:0;transition:opacity .3s}
+#tvdock:hover .tag,#tvdock:focus-visible .tag{opacity:1}
+#tvroom{position:fixed;inset:0;z-index:70;background:radial-gradient(ellipse at 50% 45%,#2a2420 0,#0b0908 70%);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .45s}
+#tvroom.on{opacity:1;pointer-events:auto}
+#tvbig{width:min(92vw,128vh);height:min(80vh,72vw);display:block}
+.tvbar{position:absolute;left:50%;bottom:4vh;translate:-50% 0;display:flex;gap:10px}
+.tvbar button{width:42px;height:34px;border-radius:5px;border:1.5px solid #c24a2c;background:#2a1612;color:#f1c8b8;font:500 13px var(--mono);cursor:pointer;display:grid;place-items:center}
+.tvbar button:hover{background:#c24a2c;color:#fff}
+.tvcap{position:absolute;left:50%;top:4vh;translate:-50% 0;text-align:center;color:#f1e6c8;max-width:min(680px,90vw)}
+.tvcap b{display:block;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#c9a463;margin-bottom:6px}
+.tvcap span{font-size:15px;line-height:1.45}
+.tvcap small{display:block;font:400 11px var(--mono);opacity:.65;margin-top:6px}
+
+@media (max-width:820px){
+  #hero .pin{grid-template-columns:1fr;align-items:start;padding-top:84px}
+  .hero-t h1{font-size:clamp(42px,13vw,76px)}
+  #mag{grid-template-columns:1fr;padding-top:12vh}
+  .vert{position:relative;top:0;writing-mode:horizontal-tb;font-size:clamp(44px,13vw,80px)}
+  .figs{margin-top:2vh}
+  #again{grid-template-columns:1fr;min-height:0}
+  .cols{grid-template-columns:repeat(2,minmax(0,1fr));height:130vh}
+  .card{width:58vw;margin-left:-29vw}
+  .nav a.hm{display:none}
+  .line{bottom:9vh;right:clamp(18px,5vw,72px);background:rgba(223,226,230,.9);padding:14px 16px;border-radius:6px}
+  #tvdock{left:auto;right:10px;width:84px;height:72px}
+  .tick{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .scrollcue i,.card,.line,.intext{transition:none;animation:none}
+}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div id="dots" aria-hidden="true"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header class="bar" id="bar">
+  <a class="mark" href="../#shelf">Then, <i>Again</i></a>
+  <nav class="nav" aria-label="Page">
+    <a class="hm" href="#mag">Story</a>
+    <a class="hm" href="#years">Models</a>
+    <a class="hm" href="#wall">Gallery</a>
+    <a href="../#shelf">All objects</a>
+  </nav>
+</header>
+
+<main>
+<section id="hero" aria-label="The player opens and takes a tape">
+  <div class="pin">
+    <div class="hero-t">
+      <div class="eyebrow">Case 09 &middot; 1979 &rarr; 2019</div>
+      <h1><span>Music</span><span class="lime">you carry</span></h1>
+      <p>In 1979 a tape player small enough for a pocket went on sale in Tokyo. Forty years later it came back as a picture on a screen. Scroll, and the player loads its tape.</p>
+      <ol class="steps" id="steps">
+        <li><b>1</b>Open the lid</li>
+        <li><b>2</b>Put in the tape</li>
+        <li><b>3</b>Close it</li>
+        <li><b>4</b>Press play</li>
+      </ol>
+      <button class="playbtn" id="play" type="button" aria-pressed="false"><span class="tri"><svg viewBox="0 0 10 10"><path d="M1 0l9 5-9 5z"/></svg></span><span id="playLab">Play the tape</span></button>
+    </div>
+    <div></div>
+    <div class="scrollcue" id="cue"><i></i>Scroll</div>
+  </div>
+</section>
+
+<section id="mag" aria-labelledby="magH">
+  <p class="vert" aria-label="Aruki nagara, kiku: listen while you walk">歩きながら、聴く<small>Listen while you walk</small></p>
+  <div class="col">
+    <div class="eyebrow">1979 &middot; Tokyo</div>
+    <h2 id="magH">A recorder with the speaker taken out</h2>
+    <p>Early in 1979 Masaru Ibuka, one of Sony's founders, wanted to hear music on long flights. His engineers started from the Pressman, a small tape recorder sold to reporters. They took out the speaker and the recording parts and put in a stereo amplifier and light headphones.</p>
+    <p>The player went on sale in Japan on July 1, 1979, as the TPS-L2, for 33,000 yen. Hardly anyone had listened to their own music in the street before, so the first weeks were slow. The company sent young staff out with players on their belts to let strangers try them.</p>
+    <blockquote class="pull">“Don't you think a stereo cassette player that you can listen to while walking around is a good idea?”<cite>Ibuka to Akio Morita, as reported by Time</cite></blockquote>
+    <p>It reached American shops in 1980. A Durham shop ran the newspaper ad shown on the right, with the player printed at its actual size: five inches tall, three and a half wide, one inch thin.</p>
+  </div>
+  <div class="figs">
+    <figure class="tilt"><div class="ph"><img src="../img/walkman/tpsl2-a.webp" alt="The first player, blue with a silver side, on a pink cloth" loading="lazy" width="1280" height="960"></div>
+      <figcaption>The 1979 player. Photo: Alexander Svensson, <a href="https://commons.wikimedia.org/wiki/File:Original_Sony_TPS-L2_Walkman.jpg">CC BY 2.0</a></figcaption></figure>
+    <figure class="tilt2"><div class="ph"><img src="../img/walkman/ad-1980.webp" alt="1980 newspaper ad: a private stereo system you can carry in your pocket, $249 complete" loading="lazy" width="544" height="903"></div>
+      <figcaption>Newspaper ad, The Chronicle (Duke University), 17 January 1980. <a href="https://commons.wikimedia.org/wiki/File:Duke_Chronicle_1980-01-17_page_14.jpg">Public domain</a></figcaption></figure>
+  </div>
+</section>
+
+<section id="fly" aria-label="Close-ups of the player">
+  <div class="pin">
+    <div class="line" data-i="0">No screen.<br>No app.<br>No <span class="hl">shuffle.</span><small>One side of one tape, in the order it was recorded. To skip a song you held fast-forward and guessed.</small></div>
+    <div class="line" data-i="1">Two holes for <span class="hl">two</span> headphones<small>The first player had a second headphone jack, so two people could share one tape.</small></div>
+    <div class="line" data-i="2">An orange <span class="hl">talk</span> button<small>It turned the music down and switched on a small microphone, so the two listeners could talk without taking the headphones off.</small></div>
+    <div class="line" data-i="3">Actual size,<br>said the <span class="hl">ad</span><small>Five inches tall, three and a half wide, one inch thin. In January 1980 a shop in Durham sold it for $249 with a pouch, a charger and the headphones.</small></div>
+    <div class="tick" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section id="inside" aria-label="Inside the player">
+  <div class="pin">
+    <div class="inphoto" id="inphoto"><img src="../img/walkman/inside-3.webp" alt="The 1979 player opened up: gears, a tape motor and a circuit board" loading="lazy"><div class="halftone"></div></div>
+    <div class="intext" id="intext">
+      <div class="eyebrow">Behind the window</div>
+      <h2>Nothing in it was new</h2>
+      <p>Open the case and you find a tape motor, a playback head, belts and a board of small parts. Every one of them already existed in other Sony machines. The new part was the idea of wearing it while you walked.</p>
+      <p class="cr">Teardown photo: Dave Jones, <a href="https://commons.wikimedia.org/wiki/File:Original_1979_Sony_TPS-L2_Walkman_Teardown_(18639086286).jpg">CC BY 2.0</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="years" class="dark" aria-labelledby="yearsH">
+  <div class="head">
+    <div><div class="eyebrow">Forty-four years in one name</div><h2 id="yearsH">What came after</h2></div>
+    <div class="eyebrow" aria-live="polite" id="yCount">1 / 8</div>
+  </div>
+  <div class="year" id="yBig" aria-hidden="true">1979</div>
+  <div class="ring" id="ring" role="listbox" aria-label="Models by year"></div>
+  <div class="ctrl"><button type="button" id="yPrev">Prev</button><button type="button" id="yNext">Next</button></div>
+  <p class="ynote" id="yNote" aria-live="polite"></p>
+</section>
+
+<section id="wall" class="dark" aria-labelledby="wallH">
+  <h2 id="wallH">The wall</h2>
+  <div class="cols" id="cols"></div>
+</section>
+
+<section id="again" aria-labelledby="againH">
+  <div></div>
+  <div class="blk">
+    <div class="eyebrow">Brought back &middot; 2019</div>
+    <h2 id="againH">A cassette you can only look at</h2>
+    <div class="lab"><i></i>In its time</div>
+    <p>The 1979 player did one job. You pushed a tape in behind the lid and watched it turn through the window.</p>
+    <div class="lab"><i class="n"></i>Brought back</div>
+    <p>For the fortieth birthday in 2019, Sony sold the NW-A100TPS. It came in a soft case shaped like the 1979 player, and while music plays its screen shows a cassette turning. It cannot play a tape. It runs Android and streams over Wi-Fi.</p>
+    <div class="reading"><b>The reading.</b> Jameson calls this pastiche: an older style copied without making fun of it (64). The turning cassette is now a picture of the old working part. As in the other cases, the look was kept and the working part was changed.</div>
+    <div class="cta">
+      <a class="btn lime" href="../#machine/1977">Make a photo look like the late 1970s</a>
+      <a class="btn solid" href="../#walkman">Open the case card</a>
+      <a class="btn" href="../#pattern">See the pattern</a>
+    </div>
+  </div>
+</section>
+
+<section id="sources" aria-labelledby="srcH">
+  <h2 id="srcH">Sources and credits</h2>
+  <ol>
+    <li>Time, “The Walkman,” 1 July 2009: launch date, the second headphone jack, the Ibuka quote, U.S. launch in 1980.</li>
+    <li>Network World, “Happy birthday, the Walkman turns 30,” 2009: price of 33,000 yen and the orange hotline button.</li>
+    <li>History.com, “The first Sony Walkman goes on sale”: the Pressman starting point and parts already in production.</li>
+    <li>Make Tech Easier, on Nobutoshi Kihara's prototype and the street demonstrations in the summer of 1979.</li>
+    <li>Wikipedia, “Walkman” and “List of Sony Walkman products”: WM-2 in 1981, end of cassette production in Japan in 2010.</li>
+    <li>Engadget, “My first Sony was My First Sony”: the children's line from 1987. Minidisc.org: MZ-E35, October 1997. The Register, 8 September 2005: the A series drops the word Network.</li>
+    <li>Sony Japan press release, 11 January 2023: NW-ZX707 on sale 27 January 2023 with Android 12. Sony Hong Kong press release and Designboom, 2019: the NW-A100TPS, its soft case and cassette screen.</li>
+    <li>Fredric Jameson, “Postmodernism, or The Cultural Logic of Late Capitalism,” New Left Review 146 (1984), p. 64.</li>
+  </ol>
+  <h2 style="margin-top:1.4em">Pictures</h2>
+  <table class="tbl" id="credits"><tr><th>Picture</th><th>By</th><th>Licence</th></tr></table>
+  <p style="font-size:13.5px;line-height:1.6;max-width:900px;margin-top:2em;opacity:.85">The 3D player and the TV are drawn for this site in code. They are not models of any real product and carry no brand. The music is the same recording the main site uses. Layout idea after a fan-made Walkman tribute site seen on a design channel; no code or picture from it is used.</p>
+  <p class="cta"><a class="btn lime" href="../#shelf">Back to all objects</a></p>
+</section>
+</main>
+
+<button id="tvdock" type="button" aria-label="Turn on the old TV in the corner"><canvas id="tvsmall" width="300" height="256"></canvas><span class="tag">Turn me on</span></button>
+<div id="tvroom" role="dialog" aria-modal="true" aria-label="Old TV" hidden>
+  <div class="tvcap" id="tvcap"></div>
+  <canvas id="tvbig"></canvas>
+  <div class="tvbar">
+    <button type="button" id="tvMute" aria-label="Sound on or off" title="Sound">&#9834;</button>
+    <button type="button" id="tvPrev" aria-label="Previous channel" title="Previous">&#9664;&#9664;</button>
+    <button type="button" id="tvPause" aria-label="Pause" title="Pause">&#10074;&#10074;</button>
+    <button type="button" id="tvNext" aria-label="Next channel" title="Next">&#9654;&#9654;</button>
+    <button type="button" id="tvOff" aria-label="Turn the TV off" title="Off">&#10005;</button>
+  </div>
+</div>
+<div class="lb" id="lb" hidden><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure><button type="button" id="lbX">Close</button></div>
+<audio id="track" src="../rach2-adagio.mp3" loop preload="none"></audio>
+
+<script type="module">
+import * as THREE from '../lib/three/three.module.min.js';
+
+const $=id=>document.getElementById(id);
+const still=/[?&]still\b/.test(location.search); // test hook: no easing, so a screenshot shows the exact pose
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||still;
+const small=matchMedia('(max-width:820px)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ramp=(p,a,b)=>clamp((p-a)/(b-a));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const lerp=(a,b,t)=>a+(b-a)*t;
+
+/* ---------- pictures: one list feeds the year cards, the wall and the credits ---------- */
+const C='https://commons.wikimedia.org/wiki/File:';
+const PICS={
+ 'tpsl2-a':['The 1979 player','Alexander Svensson','CC BY 2.0',C+'Original_Sony_TPS-L2_Walkman.jpg'],
+ 'tpsl2-b':['The 1979 player, front','Binarysequence','CC BY-SA 4.0',C+'Original_Sony_Walkman_TPS-L2.JPG'],
+ 'tpsl2-c':['The 1979 player on black','Anna Gerdén','CC BY-SA 3.0',C+'Walkman_TPS-L2.jpg'],
+ 'tpsl2-museum':['The 1979 player in a museum case','Kanesue','CC BY 4.0',C+'Sony_Walkman_TPS-L2_(1979)_%E2%80%93_The_Birth_of_Personal_Music_(55665847272).jpg'],
+ 'ad-1980':['Newspaper ad, January 1980','The Chronicle, Duke University','Public domain',C+'Duke_Chronicle_1980-01-17_page_14.jpg'],
+ 'demo-tape':['The demonstration tape for the first player','Mike','CC BY-SA 2.0',C+'Sony_Demonstration_Cassette_for_TPS-L2_Stowaway_(9664778168).jpg'],
+ 'inside-1':['Teardown, the board','Dave Jones','CC BY 2.0',C+'Original_1979_Sony_TPS-L2_Walkman_Teardown_(18042739434).jpg'],
+ 'inside-2':['Teardown, batteries in place','Dave Jones','CC BY 2.0',C+'Original_1979_Sony_TPS-L2_Walkman_Teardown_(18477686270).jpg'],
+ 'inside-3':['Teardown, gears and motor','Dave Jones','CC BY 2.0',C+'Original_1979_Sony_TPS-L2_Walkman_Teardown_(18639086286).jpg'],
+ 'inside-4':['A later cassette mechanism','Accurimbono','CC BY-SA 4.0',C+'Sony_Walkman_WM-2013_2.jpg'],
+ 'wm2-1981':['Walkman II, WM-2','Birmingham Museums Trust','CC BY-SA 4.0',C+'Thinktank_Birmingham_-_object_1986S03911.00001(1).jpg'],
+ 'wmf15':['WM-F15, with radio','Dillan Payne','CC BY-SA 4.0',C+'Sony_Walkman_WM-F15.jpg'],
+ 'wm41':['WM-41','Dillan Payne','CC BY-SA 4.0',C+'Sony_Walkman_WM-41.jpg'],
+ 'wmfx151':['WM-FX151','YoloBoscaiolo','CC BY-SA 4.0',C+'Sony_Walkman_WM-FX151_Personal_Cassette_Tape_Portable_Stereo_Radio_FM_AM_Tuner.jpg'],
+ 'sports':['A yellow sports model, WM-SXF33','Designproduct','CC BY-SA 4.0',C+'Walkman_WM-SXF33.jpg'],
+ 'myfirstsony':['My First Sony','Joost J. Bakker','CC BY 2.0',C+'My_first_Sony.jpg'],
+ 'museum-80s':['1980s players in a museum case','Georges Seguin (Okki)','CC BY-SA 4.0',C+'Generation_80_Experience_audio_devices.jpg'],
+ 'md-1997':['MiniDisc player MZ-E35','Ippukucho','CC BY 3.0',C+'Walkman_MZ-E35_1.JPG'],
+ 'a1000-2005':['NW-A1000','liwi.s','CC BY-SA 2.0',C+'SONY_Walkman_NW-A1000.jpg'],
+ 'w202':['NWD-W202, worn around the neck','Lombroso','CC BY-SA 3.0',C+'SONY_WALKMAN_NWD-W202.jpg'],
+ 's765-2015':['NWZ-S765','Jacek Halicki','CC BY-SA 4.0',C+'2015_Sony_Walkman_NWZ-S765.JPG'],
+ 'walkman-screen':['A touch-screen player at night','些細な日常','CC BY-SA 4.0',C+'Walkman-1.jpg'],
+ 'zx707-2023':['NW-ZX707','斎藤隼佑','CC BY-SA 4.0',C+'NW-ZX707.png']
+};
+const src=k=>`../img/walkman/${k}.webp`;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('credits').innerHTML+=Object.entries(PICS).map(([k,p])=>`<tr><td><a href="${esc(p[3])}">${esc(p[0])}</a></td><td>${esc(p[1])}</td><td>${esc(p[2])}</td></tr>`).join('');
+
+/* ---------- year cards: pictures plus CSS 3D, no model needed ---------- */
+const A100=`<svg viewBox="0 0 120 170" aria-hidden="true"><rect x="10" y="6" width="100" height="158" rx="12" fill="#1d2230"/><rect x="18" y="16" width="84" height="104" rx="4" fill="#0e1018"/><rect x="26" y="34" width="68" height="44" rx="4" fill="#e9dfc4"/><rect x="26" y="34" width="68" height="10" fill="#ff5b14"/><circle cx="44" cy="62" r="8" fill="#14171c"/><circle cx="76" cy="62" r="8" fill="#14171c"/><circle cx="44" cy="62" r="3" fill="#e9dfc4"/><circle cx="76" cy="62" r="3" fill="#e9dfc4"/><rect x="36" y="86" width="48" height="4" rx="2" fill="#b8ff5a"/><rect x="36" y="96" width="30" height="4" rx="2" fill="#4a4f60"/><circle cx="60" cy="142" r="12" fill="none" stroke="#4a4f60" stroke-width="3"/></svg>`;
+const YEARS=[
+ {y:1979,k:'tpsl2-a',m:'TPS-L2',t:'The first one. Blue and silver, two headphone jacks, an orange button to talk over the music.'},
+ {y:1981,k:'wm2-1981',m:'WM-2',t:'Walkman II. Far smaller than the first, with soft buttons along the front.'},
+ {y:1987,k:'myfirstsony',m:'My First Sony',t:'A line made for children, with round shapes and big buttons that could survive a drop.'},
+ {y:1997,k:'md-1997',m:'MZ-E35',t:'The tape became a MiniDisc. On sale in Japan in October 1997 for 40,000 yen.'},
+ {y:2005,k:'a1000-2005',m:'NW-A1000',t:'A 6 GB hard disk player. From this series on, the players were simply called Walkman again.'},
+ {y:2010,k:'wmfx151',m:'The last cassettes',t:'Cassette players stopped being made for Japan in 2010. Pictured: a later cassette model, the WM-FX151.'},
+ {y:2019,draw:A100,m:'NW-A100TPS',t:'The fortieth birthday. A screen that shows a cassette turning, in a case shaped like 1979. Drawing made for this site, as no free photo exists.'},
+ {y:2023,k:'zx707-2023',m:'NW-ZX707',t:'A 5-inch touch screen and Android 12. On sale in Japan on 27 January 2023.'}
+];
+const ring=$('ring'); let yi=0;
+ring.innerHTML=YEARS.map((o,i)=>`<div class="card${o.draw?' drawn':''}" role="option" data-i="${i}" tabindex="-1" aria-label="${o.y}, ${esc(o.m)}"><div class="in"><div class="im"${o.k?` style="background-image:url(${src(o.k)})"`:''}>${o.draw||''}</div><div class="cap">${o.y} &middot; ${esc(o.m)}</div></div></div>`).join('');
+const cards=[...ring.children];
+function setYear(i){ yi=(i+YEARS.length)%YEARS.length;
+  cards.forEach((c,j)=>{ const d=j-yi, a=Math.abs(d);
+    c.style.transform=`translateX(${d*(small?62:44)}%) translateZ(${-a*140}px) rotateY(${clamp(-d*28,-60,60)}deg)`;
+    c.style.opacity=a>3?0:1-a*.18; c.style.zIndex=10-a; c.style.filter=a?`brightness(${1-a*.15})`:'none';
+    c.classList.toggle('on',!d); c.setAttribute('aria-selected',!d); });
+  const o=YEARS[yi]; $('yBig').textContent=o.y; $('yCount').textContent=`${yi+1} / ${YEARS.length}`;
+  const p=o.k&&PICS[o.k]; $('yNote').innerHTML=`${esc(o.t)}${p?`<small>Photo: ${esc(p[1])}, ${esc(p[2])}</small>`:''}`; }
+$('yPrev').onclick=()=>setYear(yi-1); $('yNext').onclick=()=>setYear(yi+1);
+ring.addEventListener('click',e=>{ const c=e.target.closest('.card'); if(c) setYear(+c.dataset.i); });
+ring.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft') setYear(yi-1); if(e.key==='ArrowRight') setYear(yi+1); });
+let sx=null; ring.addEventListener('pointerdown',e=>sx=e.clientX); addEventListener('pointerup',e=>{ if(sx===null) return; const d=e.clientX-sx; sx=null; if(Math.abs(d)>40) setYear(yi+(d<0?1:-1)); });
+setYear(0);
+
+/* ---------- gallery wall: four columns drifting at different speeds ---------- */
+const WALL=['tpsl2-museum','demo-tape','inside-1','wmf15','tpsl2-b','museum-80s','sports','w202','ad-1980','wm41','inside-2','s765-2015','tpsl2-c','inside-4','walkman-screen','myfirstsony'];
+const ncol=small?2:4, colsEl=$('cols');
+colsEl.innerHTML=Array.from({length:ncol},(_,c)=>`<div class="colw" data-c="${c}">`+WALL.filter((_,i)=>i%ncol===c).concat(WALL.filter((_,i)=>i%ncol===(c+1)%ncol)).map(k=>`<button type="button" data-k="${k}" aria-label="Open: ${esc(PICS[k][0])}"><img src="${src(k)}" alt="${esc(PICS[k][0])}" loading="lazy"></button>`).join('')+'</div>').join('');
+const colEls=[...colsEl.children];
+colsEl.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const p=PICS[b.dataset.k];
+  $('lbImg').src=src(b.dataset.k); $('lbImg').alt=p[0]; $('lbCap').innerHTML=`${esc(p[0])}. ${esc(p[1])}, <a href="${esc(p[3])}">${esc(p[2])}</a>`; $('lb').hidden=false; $('lbX').focus(); });
+const lbClose=()=>{$('lb').hidden=true;}; $('lbX').onclick=lbClose; $('lb').addEventListener('click',e=>{ if(e.target.id==='lb') lbClose(); });
+
+/* ---------- 3D: shared helpers ---------- */
+function rrect(w,h,r){ const s=new THREE.Shape(), x=-w/2, y=-h/2;
+  s.moveTo(x+r,y); s.lineTo(x+w-r,y); s.quadraticCurveTo(x+w,y,x+w,y+r); s.lineTo(x+w,y+h-r); s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  s.lineTo(x+r,y+h); s.quadraticCurveTo(x,y+h,x,y+h-r); s.lineTo(x,y+r); s.quadraticCurveTo(x,y,x+r,y); return s; }
+function rbox(w,h,d,r=.08,bev=.04,hole){ const s=rrect(w-bev*2,h-bev*2,Math.max(.01,r-bev)); if(hole) s.holes.push(hole);
+  const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-bev*2),bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:3,curveSegments:8});
+  g.translate(0,0,-(d-bev*2)/2); g.computeVertexNormals(); return g; }
+function tex(w,h,draw){ const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'),w,h); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; return t; }
+function envFor(renderer){ // a small lit room, baked once, so the metal and the clear plastic have something to reflect
+  const sc=new THREE.Scene(); sc.add(new THREE.Mesh(new THREE.BoxGeometry(20,20,20),new THREE.MeshBasicMaterial({color:0x8a8f99,side:THREE.BackSide})));
+  const panel=(x,y,z,w,h,c)=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c})); m.position.set(x,y,z); m.lookAt(0,0,0); sc.add(m); };
+  panel(0,9,0,12,6,0xffffff); panel(-9,2,4,5,9,0xf2f4ff); panel(9,1,-3,4,8,0xd8e0ff); panel(0,-2,9.5,10,3,0xf4f6fa);
+  const pm=new THREE.PMREMGenerator(renderer); const rt=pm.fromScene(sc,.03); pm.dispose(); return rt.texture; }
+
+/* ---------- the player: drawn for this site, no brand ---------- */
+function makePlayer(){
+  const g=new THREE.Group();
+  const blue=new THREE.MeshPhysicalMaterial({color:0x1d44c9,roughness:.42,metalness:.05,clearcoat:.8,clearcoatRoughness:.25});
+  const silver=new THREE.MeshStandardMaterial({color:0xc9ced6,roughness:.28,metalness:.9});
+  const dark=new THREE.MeshStandardMaterial({color:0x14171c,roughness:.6,metalness:.2});
+  const orange=new THREE.MeshPhysicalMaterial({color:0xff5b14,roughness:.35,clearcoat:.6});
+  // body 3.5 x 5 x 1.05 (inches, as the 1980 ad gives the size)
+  // the body has a real opening behind the lid, so the tape shows through the window
+  const wellHole=new THREE.Path(); { const w=2.5,h=4.02,cx=-.32,cy=-.06,r=.06,x=cx-w/2,y=cy-h/2; wellHole.moveTo(x+r,y); wellHole.lineTo(x+w-r,y); wellHole.quadraticCurveTo(x+w,y,x+w,y+r); wellHole.lineTo(x+w,y+h-r); wellHole.quadraticCurveTo(x+w,y+h,x+w-r,y+h); wellHole.lineTo(x+r,y+h); wellHole.quadraticCurveTo(x,y+h,x,y+h-r); wellHole.lineTo(x,y+r); wellHole.quadraticCurveTo(x,y,x+r,y); }
+  const body=new THREE.Mesh(rbox(3.5,5,1.05,.16,.06,wellHole),blue); g.add(body);
+  const back=new THREE.Mesh(rbox(3.3,4.8,.12,.12,.03),blue); back.position.z=-.46; g.add(back);
+  const side=new THREE.Mesh(rbox(.78,5.04,1.09,.1,.04),silver); side.position.x=1.38; g.add(side);
+  for(let i=0;i<7;i++){ const r=new THREE.Mesh(new THREE.BoxGeometry(.04,4.2,1.1),new THREE.MeshStandardMaterial({color:0x9aa1ad,roughness:.35,metalness:.9})); r.position.set(1.05+i*.11,0,0); r.scale.y=.98; if(i===0) g.add(r); }
+  // keys on top
+  const keys=[]; ['stop','rew','ff','play'].forEach((n,i)=>{ const k=new THREE.Mesh(rbox(.24,.32,.62,.05,.02),silver); k.position.set(1.05+i*.21-.1,2.62,0); k.userData.n=n; g.add(k); keys.push(k); });
+  const talk=new THREE.Mesh(rbox(.36,.18,.32,.06,.03),orange); talk.position.set(-.55,2.56,.08); g.add(talk);
+  [-1.35,-1.0].forEach(x=>{ const j=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.08,20),silver); j.position.set(x,2.54,.05); g.add(j);
+    const h=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.09,16),dark); h.position.set(x,2.56,.05); g.add(h); });
+  // volume wheels on the silver side
+  [.6,-.1].forEach(y=>{ const w=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.12,40),new THREE.MeshStandardMaterial({color:0x7c838f,roughness:.45,metalness:.8})); w.rotation.z=Math.PI/2; w.position.set(1.8,y,0); g.add(w); });
+  // tape well behind the lid
+  const well=new THREE.Mesh(new THREE.PlaneGeometry(2.6,4.1),new THREE.MeshStandardMaterial({color:0x0b0d12,roughness:.9})); well.position.set(-.32,-.06,-.2); g.add(well);
+  // the lid: hinged on its left edge, with a window cut through it
+  const hinge=new THREE.Group(); hinge.position.set(-.32-1.34,-.06,.56); g.add(hinge);
+  const win=new THREE.Path(); { const w=.95,h=2.35,r=.12,x=-w/2,y=-h/2+.05; win.moveTo(x+r,y); win.lineTo(x+w-r,y); win.quadraticCurveTo(x+w,y,x+w,y+r); win.lineTo(x+w,y+h-r); win.quadraticCurveTo(x+w,y+h,x+w-r,y+h); win.lineTo(x+r,y+h); win.quadraticCurveTo(x,y+h,x,y+h-r); win.lineTo(x,y+r); win.quadraticCurveTo(x,y,x+r,y); }
+  const lid=new THREE.Mesh(rbox(2.68,4.3,.12,.1,.03,win),blue); lid.position.x=1.34; hinge.add(lid);
+  const glass=new THREE.Mesh(new THREE.PlaneGeometry(.98,2.38),new THREE.MeshPhysicalMaterial({color:0x223344,roughness:.05,transmission:0,transparent:true,opacity:.22,clearcoat:1})); glass.position.set(1.34,.05,.0); hinge.add(glass);
+  const decal=new THREE.Mesh(new THREE.PlaneGeometry(2.4,4.1),new THREE.MeshStandardMaterial({transparent:true,roughness:.5,map:tex(512,876,(x,w,h)=>{
+    x.clearRect(0,0,w,h); x.fillStyle='#e9edf5'; x.font='800 54px Syne, Arial Black, sans-serif'; x.textAlign='center'; x.fillText('STEREO',w/2,110);
+    x.strokeStyle='#e9edf5'; x.lineWidth=6; x.beginPath(); x.moveTo(w*.79,h*.62); x.lineTo(w*.79,h*.46); x.moveTo(w*.74,h*.51); x.lineTo(w*.79,h*.46); x.lineTo(w*.84,h*.51); x.stroke();
+    x.font='500 26px "IBM Plex Mono", monospace'; x.fillText('CASSETTE PLAYER  ·  1979',w/2,h-60); })}));
+  decal.position.set(1.34,0,.065); hinge.add(decal);
+  // the tape
+  const tape=new THREE.Group(); g.add(tape);
+  const shell=new THREE.Mesh(rbox(2.42,3.9,.46,.08,.03),new THREE.MeshPhysicalMaterial({color:0x2a2d36,roughness:.2,metalness:0,transparent:true,opacity:.92,clearcoat:.6})); tape.add(shell);
+  const label=new THREE.Mesh(new THREE.PlaneGeometry(2.2,3.6),new THREE.MeshStandardMaterial({roughness:.8,map:tex(440,720,(x,w,h)=>{
+    x.fillStyle='#efe6cf'; x.fillRect(0,0,w,h); x.fillStyle='#ff5b14'; x.fillRect(0,0,70,h); x.fillStyle='#1438d6'; x.fillRect(70,0,26,h);
+    x.fillStyle='#0d1020'; x.fillRect(150,200,240,320); // window through the label
+    x.save(); x.translate(w-40,h/2); x.rotate(Math.PI/2); x.fillStyle='#0d1020'; x.font='800 44px Syne, Arial Black, sans-serif'; x.textAlign='center'; x.fillText('SIDE A',0,0); x.restore();
+    x.save(); x.translate(122,h/2); x.rotate(Math.PI/2); x.font='italic 34px "IBM Plex Serif", Georgia, serif'; x.fillStyle='#0d1020'; x.textAlign='center'; x.fillText('for the flight  ·  summer 79',0,0); x.restore(); })}));
+  label.position.z=.235; tape.add(label);
+  const reels=[], packs=[];
+  [-.78,.78].forEach(y=>{ const r=new THREE.Group(); r.position.set(.25,y,.25);
+    const hub=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.1,6),new THREE.MeshStandardMaterial({color:0xf3f0e6,roughness:.5})); hub.rotation.x=Math.PI/2; r.add(hub);
+    for(let i=0;i<6;i++){ const t=new THREE.Mesh(new THREE.BoxGeometry(.05,.12,.12),dark); const a=i/6*Math.PI*2; t.position.set(Math.cos(a)*.12,Math.sin(a)*.12,0); t.rotation.z=a; r.add(t); }
+    const pack=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.06,48),new THREE.MeshStandardMaterial({color:0x3a2416,roughness:.55})); pack.rotation.x=Math.PI/2; pack.position.z=-.04; r.add(pack);
+    tape.add(r); reels.push(r); packs.push(pack); });
+  // belt clip on the back
+  const clip=new THREE.Mesh(rbox(1.2,3.2,.08,.12,.02),silver); clip.position.set(-.2,.2,-.6); g.add(clip);
+  return {g,hinge,tape,reels,packs,keys,talk};
+}
+
+/* ---------- the stage ---------- */
+const canvas=$('stage');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio, small?1.25:1.6));
+renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+const scene=new THREE.Scene(); scene.environment=envFor(renderer);
+const cam=new THREE.PerspectiveCamera(28,1,.1,200); cam.position.set(0,0,22);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8090a0,.6));
+const key=new THREE.DirectionalLight(0xffffff,1.6); key.position.set(-6,8,10); scene.add(key);
+const rim=new THREE.DirectionalLight(0xe6ffd0,.45); rim.position.set(8,-3,-6); scene.add(rim);
+const P=makePlayer(); const root=new THREE.Group(); root.add(P.g); scene.add(root);
+const shadow=new THREE.Mesh(new THREE.CircleGeometry(3.2,48),new THREE.MeshBasicMaterial({color:0x0d1020,transparent:true,opacity:.14})); shadow.rotation.x=-Math.PI/2; shadow.position.y=-3.6; scene.add(shadow);
+
+function size(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); }
+size(); addEventListener('resize',()=>{size(); measure();});
+
+/* ---------- scroll map: every section gives the player a target pose ---------- */
+// pose: x,y in "screen halves" (-1..1), s scale, rx/ry/rz radians, lid 0..1 open, tape 0..1 seated, spin, op
+const SEC=['hero','mag','fly','inside','years','wall','again','sources'].map(id=>({id,el:$(id),top:0,h:0}));
+function measure(){ SEC.forEach(s=>{ const r=s.el.getBoundingClientRect(); s.top=r.top+scrollY; s.h=s.el.offsetHeight; }); }
+measure(); addEventListener('load',measure); document.fonts&&document.fonts.ready.then(measure);
+new ResizeObserver(()=>measure()).observe(document.querySelector('main'));
+const pinP=s=>clamp((scrollY-s.top)/Math.max(1,s.h-innerHeight));     // progress while a pinned section is stuck
+const flowP=s=>clamp((scrollY+innerHeight-s.top)/(s.h+innerHeight));     // progress of a normal section through the view
+const sx0=()=>small?0:.42;
+
+function pose(){
+  const y=scrollY, hero=SEC[0], mag=SEC[1], fly=SEC[2], ins=SEC[3], years=SEC[4], again=SEC[6];
+  let o;
+  if(y<mag.top-innerHeight*.35){
+    const p=pinP(hero);
+    const open=ease(ramp(p,.1,.3)), seat=ease(ramp(p,.32,.58)), shut=ease(ramp(p,.62,.78));
+    o={x:sx0(),y:small?-.46:-.08,s:small?.6:.86,rx:.12-p*.1,ry:-.55+p*.95,rz:.04,lid:open*(1-shut),tape:seat,spin:p>.82?1:0,op:1};
+    stepsOn(p);
+  } else if(y<fly.top){
+    const p=ease(ramp(y,mag.top-innerHeight*.35,fly.top));
+    o={x:lerp(sx0(),small?.55:.62,p),y:lerp(small?-.46:-.08,small?.55:.15,p),s:lerp(small?.6:.86,small?.42:.62,p),rx:lerp(.02,.25,p),ry:lerp(.4,1.1,p),rz:lerp(.04,-.12,p),lid:0,tape:1,spin:1,op:1-ramp(y,mag.top-innerHeight*.35,mag.top+innerHeight*.15)};
+  } else if(y<ins.top){
+    const p=pinP(fly), seg=[
+      {x:.15,y:.2,s:1.6,rx:-.05,ry:-.3,rz:0},            // full front, no screen
+      {x:.05,y:-.55,s:3.8,rx:1.0,ry:-.25,rz:.1},        // looking down at the top: the jacks
+      {x:.25,y:-.45,s:4.4,rx:.85,ry:.35,rz:-.05},       // the orange button
+      {x:.38,y:.1,s:1.15,rx:.1,ry:.55,rz:-.08},         // back to actual size
+      {x:0,y:0,s:1.6,rx:0,ry:0,rz:0}];
+    const f=p*4, i=Math.min(3,Math.floor(f)), t=ease(clamp(f-i)), a=seg[i], b=seg[i+1];
+    o={x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t),s:lerp(a.s,b.s,t),rx:lerp(a.rx,b.rx,t),ry:lerp(a.ry,b.ry,t),rz:lerp(a.rz,b.rz,t),lid:0,tape:1,spin:1,op:1};
+    if(small){ o.x*=.3; o.y=o.y*.6-.2; o.s*=.7; }
+    lines(p);
+  } else if(y<years.top){
+    const p=pinP(ins), z=ease(ramp(p,0,.4));
+    // dolly into the window: the window centre sits at player x=-.32, y=0
+    o={x:0,y:0,s:lerp(1.6,30,z),rx:0,ry:0,rz:0,lid:0,tape:1,spin:1,op:1-ramp(p,.34,.42),aim:true};
+    inside(p);
+  } else if(y<again.top-innerHeight*.6){ o={x:.5,y:0,s:1,rx:0,ry:0,rz:0,lid:0,tape:1,spin:1,op:0}; }
+  else {
+    const p=flowP(again), q=ease(ramp(p,.12,.45)), ej=ease(ramp(p,.45,.75));
+    o={x:-.5,y:0,s:1.05,rx:.08,ry:lerp(-.9,-.35,q),rz:.05,lid:ej*.9,tape:1-ej*.55,spin:0,op:small?0:q};
+  }
+  return o;
+}
+const stepEls=[...$('steps').children]; let played=false;
+function stepsOn(p){ const st=[p>.1,p>.32,p>.62,p>.82]; stepEls.forEach((li,i)=>li.classList.toggle('on',st[i]&&!st[i+1])); $('cue').style.opacity=p>.04?0:1; $('play').classList.toggle('ready',p>.8); }
+const lineEls=[...document.querySelectorAll('#fly .line')], tickEls=[...document.querySelectorAll('#fly .tick i')];
+function lines(p){ const i=Math.min(3,Math.floor(p*4)), f=p*4-i; lineEls.forEach((l,j)=>l.classList.toggle('on',j===i&&f>.15&&f<.92)); tickEls.forEach((t,j)=>t.classList.toggle('on',j===i)); }
+function inside(p){ const v=ramp(p,.3,.42); $('inphoto').style.opacity=v; $('inphoto').querySelector('img').style.scale=lerp(1.35,1.02,ramp(p,.4,1)); $('intext').classList.toggle('on',p>.48); }
+
+/* ---------- play: the real recording, run through a little tape wobble ---------- */
+const track=$('track'); let actx=null, wob=null;
+$('play').addEventListener('click',()=>{
+  const on=$('play').getAttribute('aria-pressed')!=='true';
+  if(on){ track.preservesPitch=false; track.play().catch(()=>{}); if(!actx){ try{ actx=new AudioContext(); const s=actx.createMediaElementSource(track), lp=actx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=7500; s.connect(lp).connect(actx.destination); }catch(e){} }
+    actx&&actx.resume(); wob=setInterval(()=>{ track.playbackRate=1+Math.sin(performance.now()/380)*.004+Math.sin(performance.now()/47)*.0015; },60); }
+  else { track.pause(); clearInterval(wob); }
+  $('play').setAttribute('aria-pressed',on); $('playLab').textContent=on?'Stop':'Play the tape'; played=on; });
+
+/* ---------- frame loop ---------- */
+const cur={x:0,y:0,s:1,rx:0,ry:-.55,rz:0,lid:0,tape:0,op:1}; let spinV=0, tapeT=0;
+let mx=0,my=0; addEventListener('pointermove',e=>{ mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5; });
+function tick(){
+  const t=pose(), k=reduce?1:.11;
+  for(const n of ['x','y','s','rx','ry','rz','lid','tape','op']) cur[n]+=(t[n]-cur[n])*((n==='lid'||n==='tape')&&!reduce?.16:k);
+  // place the player: x,y are fractions of the half-screen at the player's depth
+  const hh=Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*cam.position.z, hw=hh*cam.aspect;
+  root.scale.setScalar(cur.s);
+  P.g.rotation.set(cur.rx+my*.08,cur.ry+mx*.18,cur.rz);
+  if(t.aim){ // keep the window centre on screen centre while we dolly in
+    root.position.set(.32*cur.s,0,0);
+  } else root.position.set(cur.x*hw,cur.y*hh,0);
+  shadow.position.set(root.position.x,root.position.y-3.1*cur.s,0); shadow.scale.setScalar(cur.s); shadow.material.opacity=.14*cur.op*(t.aim?0:1);
+  P.hinge.rotation.y=-cur.lid*1.95;
+  // tape path: from in front and above, turning, into the well
+  const a=1-cur.tape; P.tape.position.set(-.32+a*3.6, a*1.2, .2+a*2.2); P.tape.rotation.set(-a*.35,-a*.9,-a*.25);
+  const want=(t.spin||played)?(played?.09:.05):0; spinV+=(want-spinV)*.05; tapeT+=spinV;
+  P.reels[0].rotation.z+=spinV; P.reels[1].rotation.z+=spinV*.8;
+  const tw=(Math.sin(tapeT*.004)+1)/2; P.packs[0].scale.setScalar(.6+.4*tw); P.packs[1].scale.setScalar(1-.4*tw);
+  P.keys[3].position.y=2.62-(played?.07:0);
+  P.talk.material.emissive.setHex(played?0x441100:0x000000);
+  canvas.style.opacity=cur.op.toFixed(3);
+  if(cur.op>.01) renderer.render(scene,cam);
+  // page chrome
+  const H=document.documentElement.scrollHeight-innerHeight; $('prog').style.width=(scrollY/H*100).toFixed(2)+'%';
+  const dk=scrollY+60>=SEC[4].top&&scrollY+60<SEC[6].top; $('bar').classList.toggle('dark',dk);
+  const wp=flowP(SEC[5]); colEls.forEach((c,i)=>{ const sp=[.0,-.35,.12,-.22][i%4]; c.style.transform=`translateY(${((wp-.5)*sp*120).toFixed(1)}vh)`; });
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+/* ---------- the TV in the corner: a cabinet drawn in code, its screen a little CRT shader ---------- */
+const CH=[
+ {k:'ad-1980',h:'Channel 1 · January 1980',t:'A newspaper ad from Durham, North Carolina: a private stereo system you can carry in your pocket, $249 complete.'},
+ {k:'demo-tape',h:'Channel 2 · Summer 1979',t:'Shops played this demonstration tape so customers could hear the player before they bought one.'},
+ {k:'tpsl2-museum',h:'Channel 3 · Today',t:'The first player now sits in a museum case, next to the tapes people carried with it.'},
+ {draw:true,h:'Channel 4 · 2019',t:'Forty years on, the cassette came back as a picture that turns on a touch screen.'}
+];
+function makeTV(){
+  const g=new THREE.Group();
+  const wood=new THREE.MeshStandardMaterial({color:0x6b3f22,roughness:.55,metalness:.05});
+  const face=new THREE.MeshStandardMaterial({color:0x3a3632,roughness:.5,metalness:.4});
+  const cab=new THREE.Mesh(rbox(6.4,4.6,3.4,.3,.12),wood); g.add(cab);
+  const front=new THREE.Mesh(rbox(6.0,4.2,.2,.18,.05),face); front.position.z=1.62; g.add(front);
+  const scrU={tMap:{value:null},uTime:{value:0},uNoise:{value:0},uOn:{value:0}};
+  const scr=new THREE.Mesh(new THREE.PlaneGeometry(4.1,3.3,1,1),new THREE.ShaderMaterial({uniforms:scrU,vertexShader:`varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+   fragmentShader:`uniform sampler2D tMap; uniform float uTime,uNoise,uOn; varying vec2 vUv;
+   float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+uTime*43.)*43758.5453);}
+   void main(){ vec2 c=vUv-.5; float r=dot(c,c); vec2 uv=.5+c*(1.+.22*r);            // bulge of the glass
+     vec2 q=abs(c)-vec2(.5-.1); if(length(max(q,0.))>.1||uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.){gl_FragColor=vec4(0.,0.,0.,1.);return;}
+     float off=.0028+.002*uNoise;
+     vec3 col=vec3(texture2D(tMap,uv+vec2(off,0.)).r,texture2D(tMap,uv).g,texture2D(tMap,uv-vec2(off,0.)).b); // colour fringe
+     col*=.86+.14*sin(uv.y*900.);                                                     // scan lines
+     col+=(h(uv*vec2(320.,240.))-.5)*(.07+uNoise*.9);                                 // snow
+     col*=1.-r*1.25; col*=.96+.04*sin(uTime*60.);                                     // dark corners, flicker
+     col=mix(vec3(0.),col,uOn); gl_FragColor=vec4(col,1.); }`}));
+  scr.position.set(-.75,0,1.74); g.add(scr);
+  const hole=new THREE.Path(); { const w=4.06,h=3.26,r=.42,x=-w/2,y=-h/2; hole.moveTo(x+r,y); hole.lineTo(x+w-r,y); hole.quadraticCurveTo(x+w,y,x+w,y+r); hole.lineTo(x+w,y+h-r); hole.quadraticCurveTo(x+w,y+h,x+w-r,y+h); hole.lineTo(x+r,y+h); hole.quadraticCurveTo(x,y+h,x,y+h-r); hole.lineTo(x,y+r); hole.quadraticCurveTo(x,y,x+r,y); }
+  const bez=new THREE.Mesh(rbox(4.6,3.8,.22,.5,.06,hole),new THREE.MeshStandardMaterial({color:0x2a2724,roughness:.4,metalness:.5})); bez.position.set(-.75,0,1.8); g.add(bez);
+  [.9,-.1].forEach(y=>{ const k=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.24,24),new THREE.MeshStandardMaterial({color:0xd7d2c6,metalness:.6,roughness:.3})); k.rotation.x=Math.PI/2; k.position.set(2.15,y,1.8); g.add(k); });
+  for(let i=0;i<6;i++){ const s=new THREE.Mesh(new THREE.BoxGeometry(.9,.05,.05),new THREE.MeshStandardMaterial({color:0x1b1916})); s.position.set(2.15,-1+-.16*i,1.75); g.add(s); }
+  [[-1.5,2.6],[1.0,2.6]].forEach(([x],i)=>{ const a=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1.8,6),new THREE.MeshStandardMaterial({color:0xcfd3da,metalness:.9,roughness:.2})); a.position.set(i?.8:-.05,2.95,0); a.rotation.z=i?-.5:.5; g.add(a); });
+  [-2.6,2.6].forEach(x=>{ const l=new THREE.Mesh(new THREE.CylinderGeometry(.09,.06,1.3,8),wood); l.position.set(x,-2.8,.8); l.rotation.z=x<0?.25:-.25; g.add(l); });
+  return {g,scrU};
+}
+const tvC=document.createElement('canvas'); tvC.width=640; tvC.height=480; const tvX=tvC.getContext('2d');
+const tvTex=new THREE.CanvasTexture(tvC); tvTex.colorSpace=THREE.SRGBColorSpace;
+const imgs={}; const getImg=k=>imgs[k]||(imgs[k]=Object.assign(new Image(),{src:src(k)}));
+function drawChan(i,t){ const c=CH[i], x=tvX, W=640, H=480;
+  x.fillStyle='#14110e'; x.fillRect(0,0,W,H);
+  if(c.draw){ // a cassette turning on a screen, drawn here
+    x.fillStyle='#e9dfc4'; x.fillRect(150,150,340,190); x.fillStyle='#ff5b14'; x.fillRect(150,150,340,40);
+    [230,410].forEach((cx,j)=>{ x.save(); x.translate(cx,265); x.rotate(t*1.6*(j?1:1.2)); x.fillStyle='#14171c'; x.beginPath(); x.arc(0,0,44,0,7); x.fill(); x.fillStyle='#e9dfc4';
+      for(let s=0;s<6;s++){ x.rotate(Math.PI/3); x.fillRect(-4,-24,8,14); } x.beginPath(); x.arc(0,0,10,0,7); x.fill(); x.restore(); });
+    x.fillStyle='#b8ff5a'; x.fillRect(200,370,240*((t*.05)%1),8); x.fillStyle='#e9dfc4'; x.font='500 22px "IBM Plex Mono", monospace'; x.textAlign='center'; x.fillText('NOW PLAYING',W/2,120);
+  } else { const im=getImg(c.k); if(im.complete&&im.naturalWidth){ const s=Math.min(W/im.naturalWidth,H/im.naturalHeight)*(1+.04*Math.sin(t*.4)); const w=im.naturalWidth*s,h=im.naturalHeight*s; x.drawImage(im,(W-w)/2,(H-h)/2,w,h); } }
+  tvTex.needsUpdate=true; }
+let tvSmall=null, tvBig=null;
+function tvRenderer(cv,w,h){ const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}); r.setPixelRatio(Math.min(devicePixelRatio,1.5)); r.setSize(w,h,false); r.outputColorSpace=THREE.SRGBColorSpace;
+  const sc=new THREE.Scene(); sc.environment=envFor(r); sc.add(new THREE.HemisphereLight(0xfff2e0,0x302018,.9)); const d=new THREE.DirectionalLight(0xffffff,1.4); d.position.set(-4,6,8); sc.add(d);
+  const tv=makeTV(); tv.scrU.tMap.value=tvTex; sc.add(tv.g); const c=new THREE.PerspectiveCamera(30,w/h,.1,100); c.position.set(0,.4,19); return {r,sc,tv,c}; }
+tvSmall=tvRenderer($('tvsmall'),300,256); tvSmall.tv.g.rotation.y=.35; tvSmall.tv.scrU.uOn.value=1; tvSmall.tv.scrU.uNoise.value=.6;
+let lastSmall=0, ch=0, tvOn=false, paused=false, chT=0, noise=0, sound=true, hiss=null;
+function tvLoop(now){
+  const t=now/1000;
+  if(!tvOn){ if(now-lastSmall<50){ requestAnimationFrame(tvLoop); return; } lastSmall=now; drawChan(3,t); tvSmall.tv.scrU.uTime.value=t; tvSmall.tv.g.rotation.y=.35+Math.sin(t*.7)*.06; tvSmall.r.render(tvSmall.sc,tvSmall.c); }
+  else { if(!paused&&now-chT>7000) setChan(ch+1); drawChan(ch,t); noise*=.9; const u=tvBig.tv.scrU; u.uTime.value=t; u.uNoise.value=noise; u.uOn.value=Math.min(1,u.uOn.value+.05);
+    tvBig.tv.g.rotation.y=Math.sin(t*.3)*.04; tvBig.r.render(tvBig.sc,tvBig.c); }
+  requestAnimationFrame(tvLoop);
+}
+function setChan(i){ ch=(i+CH.length)%CH.length; chT=performance.now(); noise=1; const c=CH[ch];
+  const p=c.k&&PICS[c.k]; $('tvcap').innerHTML=`<b>${esc(c.h)}</b><span>${esc(c.t)}</span>${p?`<small>${esc(p[1])}, ${esc(p[2])}</small>`:'<small>Drawn for this site</small>'}`;
+  if(sound&&actx2){ const n=actx2.createBufferSource(), b=actx2.createBuffer(1,actx2.sampleRate*.35,actx2.sampleRate), d=b.getChannelData(0); for(let j=0;j<d.length;j++) d[j]=(Math.random()*2-1)*(1-j/d.length)*.25; n.buffer=b; n.connect(actx2.destination); n.start(); } }
+let actx2=null;
+function tvOpen(){ const room=$('tvroom'); room.hidden=false; requestAnimationFrame(()=>room.classList.add('on')); tvOn=true;
+  if(!tvBig){ const cv=$('tvbig'); const r=cv.getBoundingClientRect(); tvBig=tvRenderer(cv,Math.max(320,r.width),Math.max(240,r.height)); tvBig.c.position.set(-.5,1.0,15.5); tvBig.c.lookAt(-.5,.3,0); }
+  tvBig.tv.scrU.uOn.value=0; try{ actx2=actx2||new AudioContext(); actx2.resume(); }catch(e){} setChan(0); $('tvOff').focus(); }
+function tvClose(){ $('tvroom').classList.remove('on'); tvOn=false; setTimeout(()=>{$('tvroom').hidden=true;},450); $('tvdock').focus(); }
+$('tvdock').onclick=tvOpen; $('tvOff').onclick=tvClose; $('tvNext').onclick=()=>setChan(ch+1); $('tvPrev').onclick=()=>setChan(ch-1);
+$('tvPause').onclick=()=>{ paused=!paused; $('tvPause').innerHTML=paused?'&#9654;':'&#10074;&#10074;'; $('tvPause').setAttribute('aria-label',paused?'Play':'Pause'); };
+$('tvMute').onclick=()=>{ sound=!sound; $('tvMute').style.opacity=sound?1:.45; };
+addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(tvOn) tvClose(); if(!$('lb').hidden) lbClose(); }
+  if(tvOn&&e.key==='ArrowRight') setChan(ch+1); if(tvOn&&e.key==='ArrowLeft') setChan(ch-1); });
+addEventListener('resize',()=>{ if(tvBig){ const r=$('tvbig').getBoundingClientRect(); tvBig.r.setSize(r.width,r.height,false); tvBig.c.aspect=r.width/r.height; tvBig.c.updateProjectionMatrix(); } });
+requestAnimationFrame(tvLoop);
+</script>
+</body>
+</html>

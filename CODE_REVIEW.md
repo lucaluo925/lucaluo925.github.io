@@ -278,3 +278,26 @@ Not verified
 ## 2026-12-07 then-again Made by contributions line
 - Change: added one <p> under "Made by" naming each member's contribution (CDM rubric asks the team to be listed with contributions). Text only, no script or style touched.
 - Review: plain HTML text diff, checked by reading the diff; no logic to review. Nothing else changed.
+
+## 2026-12-22 · then-again/: ninth case (cassette player) and its scroll page walkman/
+
+Reviewed with `ocr delegate` (workspace mode, default rule group). Reviewable: `then-again/index.html`, `then-again/walkman/index.html`, `then-again/lib/three/LICENSE`. Images are binary and were checked by eye.
+
+Added
+- `walkman/index.html`: one long scroll page. A fixed WebGL player (three.js r171, vendored in `lib/three/`, MIT) takes a pose per section: hero opens the lid, seats the tape and closes it; close-ups; dolly into the window then crossfade to a teardown photo; year cards (CSS 3D); four-column gallery with parallax; "brought back" section; sources and picture credits. A small 3D TV sits in the bottom-left corner; clicking it opens a room with a CRT shader (bulge, colour fringe, scan lines, snow) that cycles four channels.
+- The player and TV are drawn in code and carry no brand. Photos: Wikimedia Commons, each with author and licence in the page's credits table. The 1980 newspaper ad is the public-domain Duke Chronicle page.
+- `index.html`: case `walkman` in CASES, EXTRA and PHOTOS; Jameson's reading lists it; "eight objects" text changed to nine; shelf hover tone uses `i%9`; case card shows a "Scroll the whole story" link when a case has `story`. The Made by line says the ninth case was added later by Haoyuan; Katherine's line about the eight cases is unchanged.
+
+Fixed during review
+- Section offsets were measured only on load and resize. Fonts and lazy images change heights, so added `document.fonts.ready` and a ResizeObserver on `main`.
+- The corner TV re-rendered every frame. Throttled to about 20 fps while closed.
+- Tape wobble changed playbackRate with pitch locked, so it had no audible effect. Set `preservesPitch=false` while playing.
+
+Checked
+- `node --check` on both inline scripts. Headless Chromium (SwiftShader) at 1440×900 and 390×844: every section and the TV room render; no page errors (only a missing favicon 404). Shelf shows nine objects, case 09 opens, its story link and darkroom link work, timeline/pattern/readings/sources/darkroom render.
+- `?still` query turns off easing so screenshots show exact poses. Not linked anywhere.
+
+Not verified
+- Frame rate on a real phone GPU. The pixel ratio is capped at 1.25 on narrow screens.
+- The TV room has no focus trap; Escape and the X button close it.
+- Model years: WM-F15 and WM-41 dates conflict between sources, so they appear in the gallery without a year.
