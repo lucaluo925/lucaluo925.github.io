@@ -619,6 +619,8 @@ body{color:var(--ink);-webkit-font-smoothing:antialiased}
 .krow,.srow{cursor:grab;-webkit-user-select:none;user-select:none;scrollbar-width:none;-ms-overflow-style:none}.krow::-webkit-scrollbar,.srow::-webkit-scrollbar{display:none;width:0;height:0}
 .krow.pull,.srow.pull{cursor:grabbing;scroll-snap-type:none!important;scroll-behavior:auto!important}
 .krow img,.srow img{-webkit-user-drag:none}
+.crumbt{display:none!important}
+.topbar.insub .cta{display:none}   /* the page inside has its own bar with the one blue action */
 .hpp{position:absolute;right:18px;top:18px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(210,210,215,.64);cursor:pointer;display:grid;place-items:center;transition:opacity .1s linear,transform .2s ease}
 .hpp:active{transform:scale(.92)}.hpp svg{width:16px;height:16px;fill:none;stroke:rgba(0,0,0,.72);stroke-width:2.4;stroke-linecap:round}
 .hpp .pl{display:none;fill:rgba(0,0,0,.72);stroke:none}.hpp[aria-pressed="true"] .pl{display:block}.hpp[aria-pressed="true"] .pa{display:none}
@@ -726,7 +728,7 @@ body{color:var(--ink);-webkit-font-smoothing:antialiased}
 .dkstrip b,.tl-txt b{font-family:var(--body);font-weight:600}
 .dkrow output{font-size:12px}
 </style>
-<link rel="stylesheet" href="o/chrome.css?v=20">
+<link rel="stylesheet" href="o/chrome.css?v=22">
 </head>
 <body>
 
@@ -1901,12 +1903,12 @@ const subF=$('sub'); let subT=0;
 function navMark(bp,dark){ document.querySelectorAll('.bnav a[data-p]').forEach(a=>{ if(a.dataset.p===bp) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }); $('bar').classList.toggle('dark',!!dark); }
 function subReveal(){ clearTimeout(subT); if(subF.hidden) return; subF.classList.add('in'); $('hw').hidden=true; shelf.hidden=true; PAGES.forEach(p=>$(p).hidden=true);
   shelf.classList.remove('leaving'); objs.forEach(o=>{o.classList.remove('chosen');o.style.translate='';}); }
-function subOpen(url,mark){ navMark(mark,false); { const c=mark==='shelf'&&CASES.find(x=>url.startsWith('o/'+x.id+'/')); $('crumbt').textContent=c?c.title:''; } $('menu').hidden=true; $('menuBtn').setAttribute('aria-expanded','false'); lastPage='sub';
+function subOpen(url,mark){ navMark(mark,false); $('bar').classList.add('insub'); { const c=mark==='shelf'&&CASES.find(x=>url.startsWith('o/'+x.id+'/')); $('crumbt').textContent=c?c.title:''; } $('menu').hidden=true; $('menuBtn').setAttribute('aria-expanded','false'); lastPage='sub';
   if(subF.dataset.url===url&&!subF.hidden) return;
   if(subF.dataset.url&&url.split('#')[0]===subF.dataset.url.split('#')[0]&&!subF.hidden){ subF.dataset.url=url; try{ subF.contentWindow.location.replace(url); }catch(e){} return; }   // same page, other anchor
   subF.dataset.url=url; subF.classList.remove('in'); subF.hidden=false; clearTimeout(subT); subT=setTimeout(subReveal,2500);
   try{ subF.contentWindow.location.replace(url); }catch(e){ subF.src=url; } }
-function subClose(){ $('crumbt').textContent=''; if(subF.hidden) return; clearTimeout(subT); subF.hidden=true; subF.classList.remove('in'); subF.dataset.url=''; try{ subF.contentWindow.location.replace('about:blank'); }catch(e){} document.title='Then, Again'; }
+function subClose(){ $('crumbt').textContent=''; $('bar').classList.remove('insub'); if(subF.hidden) return; clearTimeout(subT); subF.hidden=true; subF.classList.remove('in'); subF.dataset.url=''; try{ subF.contentWindow.location.replace('about:blank'); }catch(e){} document.title='Then, Again'; }
 const subSay=m=>{ try{ subF.contentWindow.postMessage(m,location.origin); }catch(e){} };
 addEventListener('message',e=>{ if(e.origin!==location.origin||e.source!==subF.contentWindow) return; const d=e.data||{};
   if(d.ta==='ready'){ subReveal(); subSay({ta:'musicState',on:musOn}); if(d.title) document.title=d.title; }
@@ -1916,7 +1918,7 @@ function show(){
   let h=location.hash.slice(1); if(h==='about') h='sources'; const parts=h.split('/'), sub=parts[1]||'', from=parts[2]||''; h=parts[0];
   if(CASES.some(c=>c.id===h)){ location.replace('#o/'+h); return; }   // old links
   // object pages and the darkroom's own page open inside this one, so the music never stops and nothing reloads
-  let subUrl=''; if(h==='o'&&CASES.some(c=>c.id===sub)) subUrl='o/'+sub+'/?embed&v=20'; else if(h==='darkroom') subUrl='darkroom/?embed&v=20'+(sub?'#'+sub:'');
+  let subUrl=''; if(h==='o'&&CASES.some(c=>c.id===sub)) subUrl='o/'+sub+'/?embed&v=22'; else if(h==='darkroom') subUrl='darkroom/?embed&v=22'+(sub?'#'+sub:'');
   if(subUrl){ subOpen(subUrl,h==='o'?'shelf':'darkroom'); return; } subClose();
   const i=-1, isCase=false, page=PAGES.includes(h)?h:null;
   shelf.hidden=isCase||!!page; $('hw').hidden=shelf.hidden; if(!shelf.hidden&&page!==lastPage) $('hw').scrollTop=0; lastPage=page; $('case').hidden=!isCase; PAGES.forEach(p=>$(p).hidden=p!==page); $('home').hidden=!(isCase||page);

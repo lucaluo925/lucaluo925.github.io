@@ -161,3 +161,17 @@ h2{font-size:clamp(32px,4vw,56px);line-height:1.07}
 .look{transition:box-shadow .4s cubic-bezier(.28,.11,.32,1),transform .4s cubic-bezier(.28,.11,.32,1)}
 .look .pic img{transition:opacity .35s,transform .8s cubic-bezier(.28,.11,.32,1)}.look:hover .pic img{transform:scale(1.04)}
 .cta.big,.btn.ghost{transition:background .25s,color .25s}
+
+/* ---- first screen as on an Apple product page: picture in the middle, name and headline bottom left, one action bottom right ---- */
+.hero{display:block!important;position:relative;min-height:calc(100vh - 52px)!important;padding:0!important;margin-top:-52px}
+.hero .hero-ba{position:absolute;left:50%;top:calc(52px + 4vh);translate:-50% 0;height:min(62vh,640px);width:auto!important;aspect-ratio:2/3;max-height:none}
+.hero .ht{position:absolute;left:var(--gut);bottom:clamp(26px,6vh,60px);max-width:64vw}
+.hero .pname{font:600 clamp(19px,1.9vw,28px) var(--display);margin:0 0 6px}
+.hero h1{font-size:clamp(34px,5.2vw,68px)!important;line-height:1.05!important;margin:0!important}
+.hero-buy{position:absolute;right:var(--gut);bottom:clamp(26px,6vh,60px);display:flex;align-items:center;gap:14px;padding:8px 8px 8px 20px;border-radius:980px;background:rgba(245,245,247,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);font:400 17px var(--body)}
+.hero-buy .cta.big{height:36px;padding:0 16px;display:inline-flex;align-items:center;text-decoration:none}.hero-buy .cta.big i{display:none}
+.looks{padding:clamp(70px,12vh,140px) 0 clamp(40px,8vh,90px)!important}
+.lnote{font:400 12px/1.4 var(--body);color:var(--grey);padding:22px var(--gut) 0;margin:0;max-width:none}
+@media (max-width:820px){ .hero-buy{display:none} .hero .ht{right:18px;max-width:none;bottom:22px} .hero .hero-ba{height:min(54vh,520px)} }
+.hero .ht{max-width:calc(100% - 2*var(--gut) - 440px)}
+@media (max-width:820px){ .hero .ht{max-width:none} }

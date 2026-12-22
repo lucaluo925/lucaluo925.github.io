@@ -657,3 +657,24 @@ ocr delegate preview: 7 files reviewable (assets/doc.css, enclosure-3.html, reco
 
 测试：视频 `duration` 9.2 秒、地址为 `hero-walkman-2.webm`；首页卡片行从 “+” 按钮上起手横拖 300px，滚动 50→442，没有卡片被展开，之后单击 “+” 正常展开；物件页图片行横拖 450px 后滚动并吸附；`shell.py` 通过。
 没验证：推送后的线上页面要等 Pages 部署和 10 分钟的 HTML 缓存过期后才能确认；真手机触摸；Safari。
+
+## 2026-12-22 then-again 物件页和暗房页加 Apple 产品页那样的本页导航条；暗房介绍页首屏和效果卡片按同一套重做
+
+范围：`o/chrome.css`（卡片行和本页导航条的共用样式）、`o/story.js`、`o/story.css`、`darkroom/dr.js`、`darkroom/dr.css`、`index.html`；全部 `?v=` 升到 22。参照：apple.com/airpods-pro。
+
+做了什么
+- 本页导航条 `.lnav`：贴在站点顶栏下面，52px 高，磨砂底。左边是当前页名字（物件标题或 “Darkroom”），右边是本页的几个段落链接和唯一的蓝色按钮（物件页 “Try the look”，暗房页 “Open the darkroom”）。手机上只留名字和蓝色按钮。
+- 站点顶栏：进入物件页或暗房页时隐藏顶栏里那颗蓝色 “Open the darkroom”（`.topbar.insub .cta`），避免同屏两颗一样的按钮；顶栏里物件标题的面包屑不再显示，由本页导航条承担。
+- 暗房介绍页首屏：对比图居中，“The darkroom / Seven years. One photo.” 在左下，右下磨砂胶囊 “Free, in your browser / Open the darkroom”。原来的说明段落和 “See the looks” 按钮去掉。
+- 暗房介绍页的七个效果：从白色卡片网格改成和首页同一套灰色圆角卡片行，“+” 展开说明、出处物件和 “Open this look”；最后一张是 “Your own photo”。卡片行可用手拖，带防误触。卡片下方保留一行说明和来源脚注。
+- 卡片行样式从 `index.html` 内联抽了一份到 `o/chrome.css` 给暗房页用。
+
+审查结论（ocr delegate preview，手工看）
+- High：无。
+- Medium：卡片行样式现在 `index.html` 内联一份、`o/chrome.css` 一份。首页没有加载 `chrome.css`，所以不冲突，但改样式要两处一起改。
+- Medium：物件页左下标题和右下胶囊在窄桌面宽度会顶到一起。给标题块加了 `max-width: calc(100% - 2*gut - 360px)`（暗房页 440px），1300 / 1024 / 390 三个宽度下检测不相交。
+- Low：暗房介绍页每张卡片里原来的 “Before” 切换按钮随网格一起去掉了，卡片上现在只看得到处理后的图；前后对比只在首屏那一张上。
+- Low：测试脚本 `shell.py` 里点击 “Open this look” 的选择器随改版更新。
+
+测试：15 个页面 × 3 个宽度无 JS 报错、无横向溢出、标题不压胶囊；进入物件页后顶栏蓝色按钮隐藏、回首页恢复；本页导航条的段落链接能滚动到对应位置且不改变外层地址；`shell.py` 全部步骤通过。
+没验证：线上；真手机触摸；Safari；真机 GPU。

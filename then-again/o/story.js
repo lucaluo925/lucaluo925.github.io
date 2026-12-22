@@ -1,7 +1,7 @@
 // One engine for all nine object pages. Each page sets <body data-id="...">.
 import * as THREE from '../lib/three/three.module.min.js';
 import { buildModel, envFor, rbox, hole, ramp, ease } from './models.js';
-import { bar, foot, music, embed, embedInit, reveal, compare, dragScroll } from './chrome.js?v=20';
+import { bar, foot, music, embed, embedInit, reveal, compare, dragScroll } from './chrome.js?v=22';
 
 const C='https://commons.wikimedia.org/wiki/File:';
 const ORDER=['console','camera','tomorrow','television','flying-car','record','instant','flip-phone','walkman'];
@@ -138,6 +138,7 @@ document.body.insertAdjacentHTML('afterbegin',`
 ${has3d?'<canvas id="stage" aria-hidden="true"></canvas>':''}
 ${bar('../../',{cta:`../../#machine/${D.lk}/${id}`,here:'objects',crumb:esc(D.t)})}
 <main>
+<nav class="lnav" aria-label="On this page"><b>${esc(D.t)}</b><a href="#hStory">Pictures</a><a href="#hSpec">Then and now</a><a href="#dk">Darkroom</a><a class="lbuy" href="../../#machine/${D.lk}/${id}">Try the look</a></nav>
 <section id="hero" class="${has3d?'':'nosteps'}" aria-label="${esc(D.t)}">
   <div class="pin">
     <div class="hero-t">
