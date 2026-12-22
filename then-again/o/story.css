@@ -72,7 +72,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(36px,min(5.2vw,10.
 .f-now img,.f-now svg{filter:drop-shadow(0 0 16px rgba(184,255,90,.85)) drop-shadow(0 0 2px rgba(60,120,20,.6));border-radius:14px}
 .f-now svg{width:86%;height:auto}
 .stamp{position:absolute;right:16%;bottom:24%;font:500 clamp(18px,2.4vw,34px) var(--mono);color:#ff8a1e;text-shadow:0 0 8px rgba(255,120,20,.8);letter-spacing:.08em;opacity:0;transform:translateZ(2px)}
-.trail{position:absolute;left:-30%;top:58%;width:60%;height:3px;background:repeating-linear-gradient(90deg,var(--blue) 0 14px,transparent 14px 24px);opacity:0}
+.glow{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,60,.55),rgba(255,170,60,0));opacity:0;pointer-events:none}
 
 /* 2, 3 · then and now */
 .sec{position:relative;padding:18vh clamp(18px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;min-height:100vh}
@@ -115,7 +115,8 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(32px,4.2vw,62px);l
 .slider input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:ew-resize;margin:0}
 
 /* 5 · darkroom */
-#dk{position:relative;background:#14110e;color:#efeae0;padding:16vh clamp(18px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+/* fade into the dark room and back out, instead of a hard edge */
+#dk{position:relative;background:linear-gradient(to bottom,rgba(20,17,14,0) 0,rgba(20,17,14,.55) 12vh,#14110e 30vh,#14110e calc(100% - 26vh),rgba(20,17,14,.55) calc(100% - 12vh),rgba(20,17,14,0) 100%);color:#efeae0;padding:34vh clamp(18px,5vw,72px) 32vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
 #dk h2{color:#fff}
 #dk p{font-size:clamp(16px,1.25vw,18.5px);line-height:1.6;margin:0 0 1em;max-width:32em}
 .dkprev{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#000}
@@ -169,6 +170,7 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(32px,4.2vw,62px);l
   .steps{display:none}
   .obj{right:50%;translate:50% 0;top:auto;bottom:4vh;width:min(86vw,46vh)}
   .sec,#dk{grid-template-columns:1fr;min-height:0;padding:12vh 18px}
+  #dk{padding:30vh 18px 30vh}
   .sec.flip .txt{order:0}
   #next{grid-template-columns:1fr}
   #next a+a{border-left:0;border-top:1.5px solid var(--ink)}

@@ -323,3 +323,12 @@ Checked
 Not verified
 - Frame rate on real phones.
 - The instant camera's print uses the 1955 rocket photo from the Tomorrowland object as its picture, by choice.
+
+## 2026-12-22 · then-again/o/: three fixes from Haoyuan's review
+
+- Camera, "now" side: the photo showed a person. Removed `camera-now.webp` and `raw-camera-now.webp`; the shelf card, the object page and the corner TV now use a drawing of a phone photo with grain, a light leak and a '98 date (`DRAW.phoneapp`). The compare slider is skipped when there is no "now" photo. `then-again.html` now says two of the eighteen object pictures are drawings.
+- Television: scrolling did not turn the card. Cause: a CSS `filter` on the turning card flattens 3D, so the back face never showed. The glow is now a separate element behind the card.
+- Flying car: removed the dashed trail line.
+- The darkroom block on each object page fades in and out of the dark background over about 30vh instead of a hard edge.
+
+Checked: headless Chromium screenshots of camera, television and flying car before and after the turn, the faded edges above and below the darkroom block, the corner TV showing the drawing, and the shelf card. `node --check` passes.
