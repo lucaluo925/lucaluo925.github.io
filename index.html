@@ -4,28 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Haoyuan Luo — Side A</title>
+<title>Haoyuan Luo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="assets/log.css">
 </head>
 <body class="sheet">
-<a class="skip" href="#book"><span lang="en">Skip to the positions</span><span lang="zh">跳到持仓</span></a>
+<a class="skip" href="#top"><span lang="en">Skip to content</span><span lang="zh">跳到正文</span></a>
 
 <header class="head">
   <div class="wrap">
     <p class="idline">
-      <b>Haoyuan Luo</b>
-      <span>罗灏元</span>
-      <span>UC Davis · Economics</span>
-      <span>Davis, California</span>
-      <span>Side A</span>
+      <b>Haoyuan Luo</b><span>罗灏元</span>
+      <span>UC Davis · Economics</span><span>Davis, California</span>
     </p>
-    <h1 class="name"><span lang="en">Haoyuan Luo</span><span lang="zh" class="zh">罗灏元</span></h1>
-    <p class="sub">
-      <span lang="en">Economics undergraduate. Quantitative research, policy analysis, and the software underneath both.</span>
-      <span lang="zh">经济学本科在读。量化研究、政策分析，以及支撑这两件事的软件。</span>
-    </p>
+    <div class="mast">
+      <div class="face"><img src="assets/portrait.webp" width="900" height="882" alt="Haoyuan Luo" loading="eager" decoding="async"></div>
+      <div>
+        <h1 class="name"><span lang="en">Haoyuan Luo</span><span lang="zh" class="zh">罗灏元</span></h1>
+        <p class="sub">
+          <span lang="en">Economics undergraduate. Quantitative research, policy analysis, and the software underneath both.</span>
+          <span lang="zh">经济学本科在读。量化研究、政策分析，以及支撑这两件事的软件。</span>
+        </p>
+      </div>
+    </div>
     <div class="toolbar">
       <button class="btn" id="lang" type="button">中文 / EN</button>
       <button class="btn" id="theme" type="button" aria-label="Toggle colour scheme">Light / Dark</button>
@@ -36,401 +38,84 @@
   </div>
 </header>
 
-<main id="book">
+<main id="top">
 <section class="band">
   <div class="wrap">
+    <dl class="sum">
+      <div><dt><span lang="en">As of</span><span lang="zh">截至</span></dt><dd>2026.12.22</dd></div>
+      <div><dt><span lang="en">Positions</span><span lang="zh">笔数</span></dt><dd>21</dd></div>
+      <div><dt><span lang="en">Settled</span><span lang="zh">已结算</span></dt><dd class="up">18</dd></div>
+      <div><dt><span lang="en">Open</span><span lang="zh">未平仓</span></dt><dd class="oc">3</dd></div>
+    </dl>
 
-    <div class="toolbar" role="group" aria-label="Filter positions">
-      <button class="btn f" type="button" data-f="all" aria-pressed="true"><span lang="en">All</span><span lang="zh">全部</span></button>
-      <button class="btn f" type="button" data-f="research" aria-pressed="false"><span lang="en">Research</span><span lang="zh">研究</span></button>
-      <button class="btn f" type="button" data-f="comp" aria-pressed="false"><span lang="en">Competition</span><span lang="zh">竞赛</span></button>
-      <button class="btn f" type="button" data-f="build" aria-pressed="false"><span lang="en">Software</span><span lang="zh">软件</span></button>
-      <button class="btn f" type="button" data-f="work" aria-pressed="false"><span lang="en">Work</span><span lang="zh">实习</span></button>
-    </div>
-
-    <div class="tape" aria-hidden="true">
-      <span>Ref</span><span>Position</span><span>Line</span><span>Settled</span><span>&nbsp;</span>
-    </div>
-
-    <div id="entries">
-
+    <div class="blot">
+      <div class="trow thead" aria-hidden="true">
+        <span>Code</span><span>Position</span><span>Line</span><span>Settled</span><span>&nbsp;</span>
+      </div>
+      <div id="entries">
     <details class="pos entry" data-s="open" data-k="research build comp">
-      <summary>
-        <span class="id">021</span>
-        <span class="nm">CriterionTrace
-          <span class="vn">TrialScreen Challenge · Track 3</span></span>
+      <summary><div class="trow">
+        <span class="cd">CRTR</span>
+        <span class="nm">CriterionTrace <i>TrialScreen Challenge · Track 3</i></span>
         <span class="ln"><span lang="en">submit by 8 Jan 27</span><span lang="zh">1 月 8 日前提交</span></span>
         <span class="st">Q 0.9980</span>
-        <span class="fl"><i>Open</i></span>
-      </summary>
-      <div class="slip">
-        <h4><span lang="en">Position</span><span lang="zh">这笔是什么</span></h4>
-        <p><span lang="en">Decide whether a patient record meets each written eligibility criterion of a trial, and make every decision traceable to the exact characters in the note or table it came from. Pre-screening only. Investigators decide enrolment.</span><span lang="zh">判断一份病历是否满足试验的每一条书面入组标准，并让每个判断都能追溯到它所依据的病历或表格里的确切字符位置。只做预筛，入组由研究者决定。</span></p>
-        <h4><span lang="en">How it is being run</span><span lang="zh">怎么跑的</span></h4>
-        <p><span lang="en">Fifty-five numbered rounds so far, R10 through R64. Each round gets a written record and its own ablation, which means the new rule is switched off and the run repeated. A change that did nothing shows up as an output identical to the one before it, and gets dropped instead of kept.</span><span lang="zh">到现在五十五轮，R10 到 R64。每一轮有自己的记录和自己的消融，就是把新规则关掉再跑一遍。没起作用的改动会表现为输出和上一版一模一样，于是被丢掉，而不是留下。</span></p>
-        <h4><span lang="en">Marks</span><span lang="zh">读数</span></h4>
-        <div class="src">offline development run · organizer's own scorer
+        <span class="fl">Open</span>
+      </div></summary>
+      <div class="slip"><div class="in"><h4><span lang="en">Position</span><span lang="zh">这笔是什么</span></h4>
+<p><span lang="en">Decide whether a patient record meets each written eligibility criterion of a trial, and make every decision traceable to the exact characters in the note or table it came from. Pre-screening only. Investigators decide enrolment.</span><span lang="zh">判断一份病历是否满足试验的每一条书面入组标准，并让每个判断都能追溯到它所依据的病历或表格里的确切字符位置。只做预筛，入组由研究者决定。</span></p>
+<h4><span lang="en">How it is run</span><span lang="zh">怎么跑的</span></h4>
+<p><span lang="en">Fifty-five numbered rounds so far, R10 through R64. Each round gets a written record and its own ablation, which means the new rule is switched off and the run repeated. A change that did nothing shows up as an output identical to the one before it, and gets dropped instead of kept.</span><span lang="zh">到现在五十五轮，R10 到 R64。每一轮有自己的记录和自己的消融，就是把新规则关掉再跑一遍。没起作用的改动会表现为输出和上一版一模一样，于是被丢掉，而不是留下。</span></p>
+<h4><span lang="en">Marks</span><span lang="zh">读数</span></h4>
+<div class="src">offline development run · organizer's own scorer
 Q                 <b>0.9980</b>
 evidence F1       <b>0.9983</b>
 screening agree   <b>400 / 400</b>
 tests             <b>314 passed</b>
 <em>development marks do not predict the hidden ranking</em></div>
-        <span class="from"><span lang="en">Source — private repository, round record R64</span><span lang="zh">来源，私有仓库 R64 轮次记录</span></span>
-        <p><span lang="en">No patient data, model calls or keys sit in the repository.</span><span lang="zh">仓库内不含患者数据、模型调用或密钥。</span></p>
-      </div>
+<span class="from"><span lang="en">Source — private repository, round record R64</span><span lang="zh">来源，私有仓库 R64 轮次记录</span></span>
+<p><span lang="en">No patient data, model calls or keys sit in the repository.</span><span lang="zh">仓库内不含患者数据、模型调用或密钥。</span></p></div></div>
     </details>
-
-    <details class="pos entry" data-s="open" data-k="build research">
-      <summary>
-        <span class="id">020</span>
-        <span class="nm"><span lang="en">Crisis communications, the hard cases</span><span lang="zh">公关疑难局面处理系统</span>
-          <span class="vn"><span lang="en">Private · case library, solution library, registry</span><span lang="zh">私有 · 案例库、解法库、登记簿</span></span></span>
-        <span class="ln">≥ 80%</span>
-        <span class="st"><span lang="en">in validation</span><span lang="zh">校验中</span></span>
-        <span class="fl"><i>Open</i></span>
-      </summary>
-      <div class="slip">
-        <h4><span lang="en">Position</span><span lang="zh">这笔是什么</span></h4>
-        <p><span lang="en">Only the situations the standard playbook cannot reach. Several agents work one case at once, each holding a different department's view, and the case is read again from a competitor's seat. Cases are drawn from both Chinese and English-language markets, with historical, military and diplomatic precedent attached.</span><span lang="zh">只做常规流程够不着的局面。多个 agent 同时处理一个案子，各自持有不同部门的视角，然后再从竞争者的位置读一遍。案例取自中英双市场，并挂上历史、兵法与外交原型。</span></p>
-        <h4><span lang="en">The line</span><span lang="zh">线开在哪</span></h4>
-        <p><span lang="en">A method counts only if it holds at 80% on cases the system has not seen. Public reaction is read from the top comments under the original posts, not from a search engine's summary of them.</span><span lang="zh">一个方法只有在没见过的新案例上仍能达到 80% 才算数。公众风向直接看原帖下的高赞评论，不看搜索引擎对它们的汇总。</span></p>
-        <h4><span lang="en">The registry</span><span lang="zh">登记簿</span></h4>
-        <p><span lang="en">Before a real case is handled, the judgment and the recommendation are written down and dated. Thirty days later they are checked against what actually happened. The recommendation is advice; the decision stays with the person whose case it is.</span><span lang="zh">处理真实案件前，先把判断和建议写下来并记上日期。三十天后拿去和实际发生的事情核对。建议只是建议，决定权在当事人自己。</span></p>
-      </div>
+    <details class="pos entry" data-s="settled" data-k="comp research">
+      <summary><div class="trow">
+        <span class="cd">YSP</span>
+        <span class="nm">Youth for Sustainable Policy <i><span lang="en">Policy Brief Competition · Open category</span><span lang="zh">政策简报竞赛 · 公开组</span></i></span>
+        <span class="ln"><span lang="en">top 3</span><span lang="zh">前三</span></span>
+        <span class="st up">2nd</span>
+        <span class="fl">Settled</span>
+      </div></summary>
+      <div class="slip"><div class="in"><div class="src">category   Open
+field      <b>100+ entries, 40 countries</b>
+result     <b>2nd place</b>
+brief      published on the organiser's site</div>
+<p><span lang="en">A policy brief is judged on whether the recommendation survives its own evidence base, which is a narrower test than it sounds and the reason most briefs lose points.</span><span lang="zh">政策简报的评判标准是建议能否经得起自己引用的证据，这个要求比听上去窄，也是多数简报失分的地方。</span></p>
+<a class="out" href="https://youthforsustainablepolicy.org/pbc-2026-haoyuan-luo" rel="noopener"><span lang="en">Read the brief</span><span lang="zh">看简报</span></a></div></div>
     </details>
-
-    <details class="pos entry" data-s="settled" data-k="build">
-      <summary>
-        <span class="id">019</span>
-        <span class="nm">Then Again
-          <span class="vn"><span lang="en">Browser darkroom · from coursework</span><span lang="zh">浏览器暗房 · 课程项目起步</span></span></span>
-        <span class="ln"><span lang="en">a working tool</span><span lang="zh">做成能用的工具</span></span>
-        <span class="st up"><span lang="en">shipped</span><span lang="zh">已上线</span></span>
-        <span class="fl"><i>Settled</i></span>
-      </summary>
-      <div class="slip">
-        <h4><span lang="en">The rule it is built on</span><span lang="zh">立的规矩</span></h4>
-        <p><span lang="en">Every film look comes from published film data, not from curves nudged until they looked about right. An effect with no data behind it does not ship, so the data gets found first.</span><span lang="zh">每一种胶片效果都来自公开的胶片数据，不是把曲线推到看着差不多为止。没有数据支撑的效果不上线，所以先去把数据找到。</span></p>
-        <a class="out" href="then-again/#shelf"><span lang="en">Open the shelf</span><span lang="zh">打开片架</span></a>
-        <a class="out" href="then-again.html"><span lang="en">How it was built</span><span lang="zh">怎么做出来的</span></a>
-      </div>
-    </details>
-
-    <details class="pos entry" data-s="settled" data-k="research">
-      <summary>
-        <span class="id">018</span>
-        <span class="nm">PAIEC 2026
-          <span class="vn">Predictive AI Evaluation Competition · Sydney</span></span>
-        <span class="ln"><span lang="en">acceptance</span><span lang="zh">录用</span></span>
-        <span class="st up"><span lang="en">accepted · poster</span><span lang="zh">录用 · 海报</span></span>
-        <span class="fl"><i>Settled</i></span>
-      </summary>
-      <div class="slip">
-        <h4><span lang="en">Question</span><span lang="zh">问题</span></h4>
-        <p><span lang="en">How far does a model's confidence track its actual accuracy once the evaluation set stops resembling the training distribution?</span><span lang="zh">当评测集不再像训练分布时，模型的置信度还能不能跟上它的真实准确率。</span></p>
-        <div class="src">OpenReview        <b>25BV7FneB3</b>
-session           11 Dec 2026, Sydney
-outcome           report accepted, <b>selected for poster</b></div>
-        <a class="out" href="https://github.com/lucaluo925/paiec-2026" rel="noopener">paiec-2026</a>
-        <a class="out" href="paiec.html"><span lang="en">Project page</span><span lang="zh">项目页</span></a>
-      </div>
-    </details>
-
-    <details class="pos entry" data-s="settled" data-k="comp">
-      <summary>
-        <span class="id">017</span>
-        <span class="nm">Kaggriculture
-          <span class="vn">Kaggle × Google · farm-simulation agent</span></span>
-        <span class="ln"><span lang="en">medal</span><span lang="zh">奖牌</span></span>
-        <span class="st up">Silver</span>
-        <span class="fl"><i>Settled</i></span>
-      </summary>
-      <div class="slip">
-        <h4><span lang="en">Where the work went</span><span lang="zh">功夫花在哪</span></h4>
-        <p><span lang="en">An agent that plants, irrigates and sells across a simulated growing season on a fixed budget. Most of the effort went into reading the scoring rules properly. The live board and the final standing were computed differently, and that difference decided the submission strategy.</span><span lang="zh">在固定预算下，让 agent 在模拟生长季里完成种植、灌溉与出售。大部分功夫花在把计分规则读透。实时榜和最终排名的算法不一样，这个差别决定了提交策略。</span></p>
-        <p><span lang="en">The medal sits on a different account from the one linked above. Certificate on request.</span><span lang="zh">奖牌在另一个账号上，不是上面挂的那个。要看奖状可以问我。</span></p>
-      </div>
-    </details>
-
-    <details class="pos entry" data-s="settled" data-k="comp">
-      <summary>
-        <span class="id">016</span>
-        <span class="nm">MIT Policy Hackathon 2026
-          <span class="vn">Cambridge MA · 20–22 Nov 2026</span></span>
-        <span class="ln"><span lang="en">acceptance</span><span lang="zh">录取</span></span>
-        <span class="st up"><span lang="en">in from the waitlist</span><span lang="zh">候补转正</span></span>
-        <span class="fl"><i>Settled</i></span>
-      </summary>
-      <div class="slip">
-        <p><span lang="en">Forty-eight hours from an open policy question to a recommendation that had to survive questioning, in front of judges holding domain data we did not have. Attended in person at MIT.</span><span lang="zh">四十八小时内从一个开放的政策问题做到一份经得起追问的建议，评委手里有我们没有的领域数据。到场参加。</span></p>
-      </div>
-    </details>
-
-    <details class="pos entry" data-s="open" data-k="research">
-      <summary>
-        <span class="id">015</span>
-        <span class="nm">Frame-Graph Exploration
-          <span class="vn">ARC Prize 2026 · Paper Track</span></span>
-        <span class="ln"><span lang="en">submit by 6 Nov</span><span lang="zh">11 月 6 日前提交</span></span>
-        <span class="st"><span lang="en">submitted</span><span lang="zh">已提交</span></span>
-        <span class="fl"><i>Open</i></span>
-      </summary>
-      <div class="slip">
-        <h4><span lang="en">Hypothesis</span><span lang="zh">假设</span></h4>
-        <p><span lang="en">An interactive-reasoning agent does better by building an explicit graph of reachable game states than by predicting the next action directly. Frames become graph nodes, actions become edges, and search runs over the graph instead of the raw frame sequence.</span><span lang="zh">交互推理的 agent，显式建立可达状态图会比直接预测下一步动作更有效。把帧当作图节点、动作当作边，搜索在图上进行，不在原始帧序列上进行。</span></p>
-        <a class="out" href="https://github.com/lucaluo925/arc3-graph-explorer" rel="noopener">arc3-graph-explorer</a>
-      </div>
-    </details>
-
     <details class="pos entry" data-s="settled" data-k="build research">
-      <summary>
-        <span class="id">014</span>
-        <span class="nm"><span lang="en">Numerical correctness review</span><span lang="zh">数值正确性复查</span>
-          <span class="vn">transformers · narwhals · dowhy</span></span>
+      <summary><div class="trow">
+        <span class="cd">OSSNC</span>
+        <span class="nm"><span lang="en">Numerical correctness review</span><span lang="zh">数值正确性复查</span> <i>transformers · narwhals · dowhy</i></span>
         <span class="ln"><span lang="en">maintainer merge</span><span lang="zh">维护者合并</span></span>
         <span class="st up"><span lang="en">4 merged</span><span lang="zh">4 个合并</span></span>
-        <span class="fl"><i>Settled</i></span>
-      </summary>
-      <div class="slip">
-        <h4><span lang="en">What was being looked for</span><span lang="zh">在找什么</span></h4>
-        <p><span lang="en">The numerical paths of libraries I actually depend on, and specifically the places where a result comes out silently wrong rather than loudly broken.</span><span lang="zh">自己真正依赖的库的数值路径，特别是那种不会报错、只是结果悄悄算错的地方。</span></p>
-        <div class="src">transformers  <b>#49117</b>   merged
+        <span class="fl">Settled</span>
+      </div></summary>
+      <div class="slip"><div class="in"><h4><span lang="en">What was being looked for</span><span lang="zh">在找什么</span></h4>
+<p><span lang="en">The numerical paths of libraries I actually depend on, and specifically the places where a result comes out silently wrong rather than loudly broken.</span><span lang="zh">自己真正依赖的库的数值路径，特别是那种不会报错、只是结果悄悄算错的地方。</span></p>
+<div class="src">transformers  <b>#49117</b>   merged
 narwhals      <b>#4011</b>    merged
 narwhals      <b>#4043</b>    merged
 dowhy         <b>#1826</b>    merged
 <em>a further 16 issues filed were confirmed and fixed by maintainers</em></div>
-        <a class="out" href="https://github.com/huggingface/transformers/pull/49117" rel="noopener">transformers #49117</a>
-        <a class="out" href="https://github.com/narwhals-dev/narwhals/pull/4011" rel="noopener">narwhals #4011</a>
-        <a class="out" href="https://github.com/narwhals-dev/narwhals/pull/4043" rel="noopener">narwhals #4043</a>
-        <a class="out" href="https://github.com/py-why/dowhy/pull/1826" rel="noopener">dowhy #1826</a>
-        <a class="out" href="open-source.html"><span lang="en">Project page</span><span lang="zh">项目页</span></a>
-      </div>
+<a class="out" href="https://github.com/huggingface/transformers/pull/49117" rel="noopener">transformers #49117</a>
+<a class="out" href="https://github.com/narwhals-dev/narwhals/pull/4011" rel="noopener">narwhals #4011</a>
+<a class="out" href="https://github.com/narwhals-dev/narwhals/pull/4043" rel="noopener">narwhals #4043</a>
+<a class="out" href="https://github.com/py-why/dowhy/pull/1826" rel="noopener">dowhy #1826</a>
+<a class="out" href="open-source.html"><span lang="en">Project page</span><span lang="zh">项目页</span></a></div></div>
     </details>
-
-    <details class="pos entry" data-s="settled" data-k="comp research">
-      <summary>
-        <span class="id">013</span>
-        <span class="nm">Youth for Sustainable Policy
-          <span class="vn"><span lang="en">Policy Brief Competition · Open category</span><span lang="zh">政策简报竞赛 · 公开组</span></span></span>
-        <span class="ln"><span lang="en">top 3</span><span lang="zh">前三</span></span>
-        <span class="st up">2nd</span>
-        <span class="fl"><i>Settled</i></span>
-      </summary>
-      <div class="slip">
-        <div class="src">category      Open
-field         <b>100+ entries, 40 countries</b>
-result        <b>2nd place</b>
-brief         published on the organiser's site</div>
-        <p><span lang="en">A policy brief is judged on whether the recommendation survives its own evidence base, which is a narrower test than it sounds and the reason most briefs lose points.</span><span lang="zh">政策简报的评判标准是建议能否经得起自己引用的证据，这个要求比听上去窄，也是多数简报失分的地方。</span></p>
-        <a class="out" href="https://youthforsustainablepolicy.org/pbc-2026-haoyuan-luo" rel="noopener"><span lang="en">Read the brief</span><span lang="zh">看简报</span></a>
       </div>
-    </details>
-
-    <details class="pos entry" data-s="settled" data-k="research">
-      <summary>
-        <span class="id">012</span>
-        <span class="nm">Agenthon @ NeurIPS 2026
-          <span class="vn"><span lang="en">Workshop · forecasting track</span><span lang="zh">工作坊 · 预测赛道</span></span></span>
-        <span class="ln"><span lang="en">acceptance</span><span lang="zh">录用</span></span>
-        <span class="st up"><span lang="en">accepted · poster</span><span lang="zh">录用 · 海报</span></span>
-        <span class="fl"><i>Settled</i></span>
-      </summary>
-      <div class="slip">
-        <p><span lang="en">The submission was built around a question I kept running into elsewhere. When an agent's forecast is wrong, is it wrong because the world moved or because the agent reasoned badly, and can those two be told apart after the fact?</span><span lang="zh">投稿围绕一个在别处反复碰到的问题。当 agent 的预测出错，是世界变了还是推理错了，事后能不能把这两者分开。</span></p>
-        <a class="out" href="papers.html"><span lang="en">Abstract</span><span lang="zh">摘要</span></a>
-      </div>
-    </details>
-
-    <details class="pos entry" data-s="settled" data-k="research comp">
-      <summary>
-        <span class="id">011</span>
-        <span class="nm">FinReason Cup 2026
-          <span class="vn">IEEE Big Data Cup · Challenge 03 · XBRL audit verification</span></span>
-        <span class="ln"><span lang="en">acceptance</span><span lang="zh">录用</span></span>
-        <span class="st up"><span lang="en">accepted · 4/4, 4/4</span><span lang="zh">录用 · 4/4、4/4</span></span>
-        <span class="fl"><i>Settled</i></span>
-      </summary>
-      <div class="slip">
-        <h4><span lang="en">Hypothesis</span><span lang="zh">假设</span></h4>
-        <p><span lang="en">Rule-based extraction from the filing, cross-checked by a language model, verifies audit items more reliably than either method on its own.</span><span lang="zh">从报表做规则抽取，再用语言模型交叉复核，比任何一种单独使用都更可靠。</span></p>
-        <div class="src">development phase accuracy   <b>98.38%</b>
-development leaderboard      <b>1st of 10 teams</b>
-working-notes paper          accepted
-reviewer scores              <b>4/4</b>, <b>4/4</b>
-<em>98.38% is the development figure, not the final test score</em></div>
-        <a class="out" href="finreason.html"><span lang="en">Project page</span><span lang="zh">项目页</span></a>
-        <a class="out" href="papers.html#finreason"><span lang="en">Abstract</span><span lang="zh">摘要</span></a>
-      </div>
-    </details>
-
-    <details class="pos entry" data-s="settled" data-k="comp">
-      <summary>
-        <span class="id">010</span>
-        <span class="nm">Hull Tactical
-          <span class="vn"><span lang="en">Market prediction</span><span lang="zh">市场方向预测</span></span></span>
-        <span class="ln"><span lang="en">medal</span><span lang="zh">奖牌</span></span>
-        <span class="st up">Silver</span>
-        <span class="fl"><i>Settled</i></span>
-      </summary>
-      <div class="slip">
-        <p><span lang="en">Daily market-direction prediction under a scoring rule that punishes a confident wrong call far more than a cautious one. Position sizing mattered more than the signal did.</span><span lang="zh">每日市场方向预测，计分规则对自信的错判惩罚远重于谨慎的错判。仓位大小比信号本身更要紧。</span></p>
-        <p><span lang="en">On a different account from the one linked above. Certificate on request.</span><span lang="zh">在另一个账号上，不是上面挂的那个。要看奖状可以问我。</span></p>
-      </div>
-    </details>
-
-    <details class="pos entry" data-s="settled" data-k="work">
-      <summary>
-        <span class="id">009</span>
-        <span class="nm"><span lang="en">Huayuan Securities — Quantitative Research</span><span lang="zh">华源证券，金融工程部量化研究</span>
-          <span class="vn"><span lang="en">Shanghai · Aug–Nov 2026</span><span lang="zh">上海 · 2026.08–11</span></span></span>
-        <span class="ln">—</span>
-        <span class="st"><span lang="en">4 months</span><span lang="zh">四个月</span></span>
-        <span class="fl"><i>Settled</i></span>
-      </summary>
-      <div class="slip">
-        <p><span lang="en">Screened 49 candidate stock-selection signals, stress-tested the survivors under realistic trading constraints, and built the data-quality and reproducibility tooling the screening ran on.</span><span lang="zh">筛选 49 个候选选股信号，在真实交易约束下对存活者做稳健性检验，并搭建了筛选所依赖的数据质量与可复现工具链。</span></p>
-      </div>
-    </details>
-
-    <details class="pos entry" data-s="settled" data-k="research build">
-      <summary>
-        <span class="id">008</span>
-        <span class="nm"><span lang="en">Alpha research framework — A-share</span><span lang="zh">A 股 Alpha 因子研究框架</span>
-          <span class="vn"><span lang="en">Dec 2024 – Aug 2026</span><span lang="zh">2024.12–2026.08</span></span></span>
-        <span class="ln"><span lang="en">pre-registered, one round</span><span lang="zh">预注册，一轮定</span></span>
-        <span class="st"><span lang="en">21 formulas · 73 weeks</span><span lang="zh">21 个公式 · 73 周</span></span>
-        <span class="fl"><i>Settled</i></span>
-      </summary>
-      <div class="slip">
-        <h4><span lang="en">Protocol</span><span lang="zh">协议</span></h4>
-        <p><span lang="en">Every candidate formula, its mechanism hypothesis and its pass threshold go into a frozen file before the first run. One round decides. Thresholds are not moved afterwards and seeds are not added.</span><span lang="zh">每个候选公式、它的机制假设和通过门槛，在第一次运行前写进冻结文件。一轮定胜负。事后不挪门槛，不加种子。</span></p>
-        <h4><span lang="en">Why bother</span><span lang="zh">为什么要这样</span></h4>
-        <p><span lang="en">The alternative is deciding what counts as success after seeing the numbers, which produces a backtest that cannot be wrong and therefore cannot be informative.</span><span lang="zh">另一种做法是看完数字再决定什么算成功，那会产出一个不可能错的回测，也就不可能有信息量。</span></p>
-        <a class="out" href="frozen-protocol.html"><span lang="en">The frozen protocol</span><span lang="zh">冻结协议</span></a>
-        <a class="out" href="broad-universe.html"><span lang="en">Project page</span><span lang="zh">项目页</span></a>
-      </div>
-    </details>
-
-    <details class="pos entry" data-s="settled" data-k="work">
-      <summary>
-        <span class="id">007</span>
-        <span class="nm"><span lang="en">Huayuan Securities — Investment Banking</span><span lang="zh">华源证券，投资银行部</span>
-          <span class="vn"><span lang="en">Shanghai · Jul–Aug 2026</span><span lang="zh">上海 · 2026.07–08</span></span></span>
-        <span class="ln">—</span>
-        <span class="st"><span lang="en">1 IPO</span><span lang="zh">1 个 IPO</span></span>
-        <span class="fl"><i>Settled</i></span>
-      </summary>
-      <div class="slip">
-        <p><span lang="en">Supported one IPO in semiconductor memory. Collected and reconciled public industry and competitor data into comparable-company tables and research workpapers.</span><span lang="zh">支持一个半导体存储行业的 IPO 项目。收集并核对行业与竞品公开数据，整理成竞品对比表与研究底稿。</span></p>
-      </div>
-    </details>
-
-    <details class="pos entry" data-s="settled" data-k="research">
-      <summary>
-        <span class="id">006</span>
-        <span class="nm"><span lang="en">US personal-audio market entry</span><span lang="zh">美国个人音频市场进入研究</span>
-          <span class="vn"><span lang="en">Independent research</span><span lang="zh">独立研究</span></span></span>
-        <span class="ln">—</span>
-        <span class="st"><span lang="en">16 pp · 55 sources</span><span lang="zh">16 页 · 55 条来源</span></span>
-        <span class="fl"><i>Settled</i></span>
-      </summary>
-      <div class="slip">
-        <p><span lang="en">Where a mid-priced audio brand could enter the US market, and at what price. Five price bands, seven local institutions cross-checked, and a 90-day pilot plan. The study stopped at the recommendation and was never taken into commercial execution.</span><span lang="zh">一个中价位音频品牌可以从美国市场的哪个位置切入、定价多少。五档价格带，七家本地机构交叉核验，一份 90 天试点方案。研究止于建议，未进入商务执行阶段。</span></p>
-        <a class="out" href="market-entry.html"><span lang="en">Project page</span><span lang="zh">项目页</span></a>
-      </div>
-    </details>
-
-    <details class="pos entry" data-s="settled" data-k="comp">
-      <summary>
-        <span class="id">005</span>
-        <span class="nm">Zindi × Nedbank
-          <span class="vn"><span lang="en">Transaction volume forecasting</span><span lang="zh">交易量预测</span></span></span>
-        <span class="ln"><span lang="en">top 10%</span><span lang="zh">前 10%</span></span>
-        <span class="st up">9 / 251</span>
-        <span class="fl"><i>Settled</i></span>
-      </summary>
-      <div class="slip">
-        <div class="src">field         <b>251 teams</b>
-placing       <b>9th</b>  <em>(top 10%)</em>
-certificate   3 May 2026</div>
-        <p><span lang="en">Forecasting daily transaction volume for a South African bank. The hard part was the calendar. Paydays, public holidays and month-end all move, and a model that learns the shape without the dates fails on exactly the days the bank cares about.</span><span lang="zh">预测一家南非银行的日交易量。难点在日历。发薪日、公众假期和月末都会移动，只学到形状而没学到日期的模型，恰好会在银行最在意的那几天失手。</span></p>
-      </div>
-    </details>
-
-    <details class="pos entry" data-s="settled" data-k="comp">
-      <summary>
-        <span class="id">004</span>
-        <span class="nm">Zindi AI4EAC
-          <span class="vn"><span lang="en">Loan default prediction</span><span lang="zh">贷款违约预测</span></span></span>
-        <span class="ln"><span lang="en">top 25%</span><span lang="zh">前 25%</span></span>
-        <span class="st up">6 / 39</span>
-        <span class="fl"><i>Settled</i></span>
-      </summary>
-      <div class="slip">
-        <p><span lang="en">Credit default on a heavily imbalanced panel. Threshold choice, not model choice, decided the standings.</span><span lang="zh">高度不平衡面板上的信用违约预测。决定名次的是阈值选择，不是模型选择。</span></p>
-      </div>
-    </details>
-
-    <details class="pos entry" data-s="settled" data-k="build">
-      <summary>
-        <span class="id">003</span>
-        <span class="nm">PolicyOS
-          <span class="vn">Next.js · TypeScript · Prisma · PostgreSQL</span></span>
-        <span class="ln">—</span>
-        <span class="st"><span lang="en">12 jurisdictions</span><span lang="zh">12 个辖区</span></span>
-        <span class="fl"><i>Settled</i></span>
-      </summary>
-      <div class="slip">
-        <p><span lang="en">Thirteen collection pipelines watching climate, trade and immigration policy across twelve countries and regions, normalised into one schema so a change in one jurisdiction can be read against the others.</span><span lang="zh">十三条采集管线，追踪十二个国家和地区的气候、贸易与移民政策，归一到同一套结构，使某个辖区的变化可以和其他辖区对读。</span></p>
-        <a class="out" href="policyos.html"><span lang="en">Project page</span><span lang="zh">项目页</span></a>
-      </div>
-    </details>
-
-    <details class="pos entry" data-s="settled" data-k="build">
-      <summary>
-        <span class="id">002</span>
-        <span class="nm">CareerAgent
-          <span class="vn"><span lang="en">Python · ~50 CLI commands · 88 test modules</span><span lang="zh">Python · 约 50 条命令 · 88 个测试模块</span></span></span>
-        <span class="ln">—</span>
-        <span class="st"><span lang="en">fail-closed gate</span><span lang="zh">失败即关闭的闸门</span></span>
-        <span class="fl"><i>Settled</i></span>
-      </summary>
-      <div class="slip">
-        <h4><span lang="en">The constraint it is built around</span><span lang="zh">它围绕的约束</span></h4>
-        <p><span lang="en">The agent may draft and prepare, but the submission gate reads no configuration and cannot be switched off, and a test asserts that it cannot be bypassed. Every generated claim must cite a resolvable, authorised fact id, and the numbers are compared against the evidence before anything leaves the machine.</span><span lang="zh">agent 可以起草和准备，但提交闸门不读任何配置、无法关闭，并由测试断言它不可绕过。每条生成的表述都必须引用可解析且已授权的事实 id，数字在离开本机前先与证据精确比对。</span></p>
-        <a class="out" href="careeragent.html"><span lang="en">Project page</span><span lang="zh">项目页</span></a>
-      </div>
-    </details>
-
-    <details class="pos entry" data-s="settled" data-k="build">
-      <summary>
-        <span class="id">001</span>
-        <span class="nm">FuelWorth
-          <span class="vn">iOS</span></span>
-        <span class="ln">—</span>
-        <span class="st"><span lang="en">break-even model</span><span lang="zh">盈亏平衡模型</span></span>
-        <span class="fl"><i>Settled</i></span>
-      </summary>
-      <div class="slip">
-        <p><span lang="en">Whether driving further for cheaper fuel actually pays. Price spread against detour cost, a break-even threshold, and a go/no-go. The output is an estimate and excludes time and vehicle wear.</span><span lang="zh">为了便宜的油价多开一段路到底值不值。价差收益对绕行成本，给出盈亏平衡阈值和 go/no-go。输出是估算，不含时间成本与车辆磨损。</span></p>
-        <a class="out" href="fuelworth.html"><span lang="en">Project page</span><span lang="zh">项目页</span></a>
-      </div>
-    </details>
-
     </div>
-    <p class="empty" hidden id="empty"><span lang="en">Nothing in this book under that filter.</span><span lang="zh">这个筛选下没有持仓。</span></p>
-  </div>
-</section>
 
-<section class="band">
-  <div class="wrap">
-    <h2><span lang="en">Elsewhere</span><span lang="zh">其他</span></h2>
-    <div class="rows">
-      <a href="papers.html"><span class="t"><span lang="en">Papers and submissions</span><span lang="zh">论文与投稿</span></span><span class="m"><span lang="en">Index</span><span lang="zh">索引</span></span></a>
-      <a href="projects.html"><span class="t"><span lang="en">All projects</span><span lang="zh">全部项目</span></span><span class="m"><span lang="en">Index</span><span lang="zh">索引</span></span></a>
-      <a href="research.html"><span class="t"><span lang="en">Research notes</span><span lang="zh">研究笔记</span></span><span class="m"><span lang="en">Notes</span><span lang="zh">笔记</span></span></a>
-      <a href="tower/"><span class="t"><span lang="en">A Christmas tree you conduct with your hands</span><span lang="zh">用手势指挥的圣诞树</span></span><span class="m"><span lang="en">Toy</span><span lang="zh">小玩意</span></span></a>
-      <a href="http://sbti-rap.com/" rel="noopener"><span class="t"><span lang="en">Rapper Personality Test</span><span lang="zh">说唱人格测试</span></span><span class="m"><span lang="en">Live</span><span lang="zh">线上</span></span></a>
+    <div class="rows" style="margin-top:22px">
+      <a href="book.html"><span class="t"><span lang="en">Open the book — all 21 positions</span><span lang="zh">打开账簿，全部 21 笔</span></span><span class="m">&rarr;</span></a>
     </div>
   </div>
 </section>
@@ -446,10 +131,10 @@ certificate   3 May 2026</div>
         <a href="https://www.linkedin.com/in/lucaluo" rel="me noopener">linkedin.com/in/lucaluo</a>
       </div>
       <div>
-        <h4><span lang="en">The book</span><span lang="zh">账簿</span></h4>
+        <h4><span lang="en">Indexes</span><span lang="zh">索引</span></h4>
+        <a href="book.html"><span lang="en">The book</span><span lang="zh">账簿</span></a>
         <a href="papers.html"><span lang="en">Papers</span><span lang="zh">论文</span></a>
         <a href="projects.html"><span lang="en">Projects</span><span lang="zh">项目</span></a>
-        <a href="research.html"><span lang="en">Notes</span><span lang="zh">笔记</span></a>
       </div>
       <div>
         <h4><span lang="en">Method</span><span lang="zh">方法</span></h4>
@@ -459,7 +144,7 @@ certificate   3 May 2026</div>
     </div>
     <p class="fine">
       <span>Haoyuan Luo · 罗灏元 · Davis, California</span>
-      <span><span lang="en">Side A · 21 positions</span><span lang="zh">A 面 · 21 笔</span></span>
+      <span>Side A</span>
     </p>
   </div>
 </footer>
