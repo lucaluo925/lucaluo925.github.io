@@ -589,3 +589,23 @@ ocr delegate preview: 1 file reviewable (record/index.html, modified), reviewed.
 - A language link sits at the right of the title bar. It reads and writes the shared key `luca.lang` inside try/catch, relabels the title, tabs, back link and status bar, then rebuilds the grid and restores the selected cell and scroll position.
 - The grid is still built with innerHTML from the page's own static data. The patch script asserted that no Chinese value contains `<`, `>` or `&`.
 - Checked: Chromium at 1345 px and 390 px, both languages, no console errors, no cell text wider than its cell in either language, hash deep link, language kept on reload. Not covered: Firefox, Safari, automated tests.
+## 2026-12-22 then-again 物件页按 Apple 产品页版式重排；首页九宫格加对比行；关掉角落小电视
+
+范围：`then-again/o/story.js`、`then-again/o/story.css`（末尾追加一段）、`then-again/index.html`；全部 `?v=` 升到 18。参照页：apple.com/airpods-pro（首屏、图片卡片行）和 apple.com/airpods（对比栏）。
+
+做了什么
+- 物件页首屏：物件居中偏上；年份和大标题在左下；右下一个磨砂胶囊，写着对应的暗房效果和 “Try the look” 按钮。去掉了 “Object 01 of 9” 和底部的 “Scroll” 提示。3D 物件的位置从右侧改到居中（`root.position.set(0, hh*.2 …)`）。
+- 原来上下两段 “In its time / Brought back”（居中标题 + 整宽大图）合成一段：左对齐大标题 “1985 and 2016.”，下面一行圆角图片卡片，图下是 “**粗体小标题。** 正文”，再下一行小字是图片署名。有附图的页面卡片多于两张，可横向滑动，右下有翻页键；只有两张时翻页键隐藏。
+- 角落小电视：`#tvdock`、`#tvroom` 用 CSS 隐藏，`TVDOCK=false` 让它不再每帧绘制；代码保留。来源说明里关于小电视和网点处理的句子已改成符合现状。
+- 首页九宫格：每件物件下加两行 “过去 / Now: 现在”，数据是各物件页 then/now 表（`story.js` 的 `g` 字段）的前两行，复制成 `index.html` 里的 `FACTS`。
+
+审查结论（ocr delegate preview，手工看）
+- High：无。
+- Medium：`FACTS` 是 `story.js` 里 `g` 的副本，两处要同步改。`index.html` 是内联脚本，`story.js` 是带 DOM 副作用的模块，没法直接 import；已在 `FACTS` 上方写了来源注释。
+- Medium：图片卡片统一 4:3 裁切，竖幅照片（火箭、点唱机、翻盖手机）会被裁掉上下。图片署名仍然逐张显示在卡片下方，没有因为改版丢失。
+- Low：小电视里用到的图片署名还列在来源里，现在页面上看不到这些图。
+- Low：`story.css` 这段覆盖用了很多 `!important`，是“样式层叠待压平”的延续。
+- 已证伪：去掉 `.wide`、`.mh` 元素会不会让旧代码报错——不会，相关查询只是返回空集，九个页面无 JS 报错。
+
+测试：九个物件页 1300 宽无报错；五个图片页首屏图片底边 519–544px，文字块顶边 645px，不重叠；四个 3D 页无报错；390 宽看了 console 和 television；首页九宫格对比行截图检查；`shell.py` 通过。
+没验证：四个 3D 页在手机宽度下物件和文字是否重叠只看了 walkman；Safari；线上；真机 GPU。

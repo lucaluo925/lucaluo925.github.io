@@ -1,7 +1,7 @@
 // One engine for all nine object pages. Each page sets <body data-id="...">.
 import * as THREE from '../lib/three/three.module.min.js';
 import { buildModel, envFor, rbox, hole, ramp, ease } from './models.js';
-import { bar, foot, music, embed, embedInit, reveal } from './chrome.js?v=15';
+import { bar, foot, music, embed, embedInit, reveal } from './chrome.js?v=18';
 
 const C='https://commons.wikimedia.org/wiki/File:';
 const ORDER=['console','camera','tomorrow','television','flying-car','record','instant','flip-phone','walkman'];
@@ -141,27 +141,25 @@ ${bar('../../',{cta:`../../#machine/${D.lk}/${id}`,here:'objects',crumb:esc(D.t)
 <section id="hero" class="${has3d?'':'nosteps'}" aria-label="${esc(D.t)}">
   <div class="pin">
     <div class="hero-t">
-      <div class="eyebrow case-n"><i></i>Object ${String(I+1).padStart(2,'0')} of ${ORDER.length}</div>
       <div class="years"><span class="t">${D.y1}</span><span class="ar">&rarr;</span><span class="n" id="yN">${D.y2}</span></div>
       <h1>${esc(D.t)}</h1>
       <ol class="steps" id="steps">${(D.steps||[D.y1,'Scroll to turn it over',D.y2]).map((s,i)=>`<li><b>${i+1}</b>${esc(s)}</li>`).join('')}</ol>
       ${D.act?`<button class="act" id="act" type="button" aria-pressed="false"><span class="dot"><svg viewBox="0 0 10 10"><path d="M1 0l9 5-9 5z"/></svg></span><span id="actLab">${esc(D.act)}</span></button>`:''}
     </div>
     ${has3d?'':`<div class="obj" id="obj"><svg class="halo" viewBox="-100 -100 200 200">${burst(34,66,30,16)}</svg>${D.hero==='glow'?'<div class="glow" id="glow"></div>':''}<div class="card" id="card"><div class="face f-then"><img src="${img('cut-'+id)}" alt="${esc(D.ph.then[0])}"></div><div class="face f-now">${nowFace}</div>${D.hero==='stamp'?`<div class="stamp" id="stamp">'98 11 12</div>`:''}</div></div>`}
+    <div class="hero-buy"><span>${esc(L[1])}, ${esc(L[0])}</span><a class="btn lime" href="../../#machine/${D.lk}/${id}">Try the look</a></div>
     <div class="cue" id="cue"><i></i>Scroll</div>
   </div>
 </section>
 
-<section class="mod then" aria-labelledby="hThen">
-  <div class="mh"><div class="lab"><i></i>In its time &middot; ${D.y1}</div><h2 id="hThen">${esc(D.th)}</h2><p>${esc(D.tp)}</p></div>
-  <figure class="wide"><div class="ph"><img src="${img('raw-'+id+'-then')}" alt="${esc(D.ph.then[0])}" loading="lazy" decoding="async"></div><figcaption>${credit(D.ph.then)}</figcaption></figure>
-  ${D.extra?`<div class="extra">${D.extra.map(e=>`<figure class="wide sm"><div class="ph"><img src="${img(e[0])}" alt="${esc(e[1])}" loading="lazy" decoding="async"></div><figcaption>${esc(e[1])}. ${esc(e[2])}, <a href="${esc(e[4])}">${esc(e[3])}</a></figcaption></figure>`).join('')}</div>`:''}
-</section>
-
-<section class="mod now" aria-labelledby="hNow">
-  <div class="mh"><div class="lab"><i class="n"></i>Brought back &middot; ${D.y2}</div><h2 id="hNow">${esc(D.nh)}</h2><p>${esc(D.np)}${fn}</p></div>
-  ${D.ph.now?`<figure class="wide"><div class="ph"><img src="${img('raw-'+id+'-now')}" alt="${esc(D.ph.now[0])}" loading="lazy" decoding="async"></div><figcaption>${credit(D.ph.now)}</figcaption></figure>`
-   :`<figure class="wide drawn"><div class="ph">${DR}</div><figcaption>${esc(D.drawNote)}</figcaption></figure>`}
+<section class="story" aria-labelledby="hStory">
+  <div class="sh"><h2 id="hStory">${D.y1} and ${String(D.y2).toLowerCase()}.</h2></div>
+  <div class="srow" id="srow">
+    <figure class="sc"><div class="ph"><img src="${img('raw-'+id+'-then')}" alt="${esc(D.ph.then[0])}" loading="lazy" decoding="async"></div><figcaption><p><b>${esc(D.th)}.</b> ${esc(D.tp)}</p><small>${credit(D.ph.then)}</small></figcaption></figure>
+    <figure class="sc ${D.ph.now?'':'drawn'}"><div class="ph">${D.ph.now?`<img src="${img('raw-'+id+'-now')}" alt="${esc(D.ph.now[0])}" loading="lazy" decoding="async">`:DR}</div><figcaption><p><b>${esc(D.nh)}.</b> ${esc(D.np)}${fn}</p><small>${D.ph.now?credit(D.ph.now):esc(D.drawNote)}</small></figcaption></figure>
+    ${(D.extra||[]).map(e=>`<figure class="sc"><div class="ph"><img src="${img(e[0])}" alt="${esc(e[1])}" loading="lazy" decoding="async"></div><figcaption><p>${esc(e[1])}.</p><small>${esc(e[2])}, <a href="${esc(e[4])}">${esc(e[3])}</a></small></figcaption></figure>`).join('')}
+  </div>
+  <div class="spad" id="spad"><button type="button" id="sPrev" aria-label="Previous picture">&#8249;</button><button type="button" id="sNext" aria-label="Next picture">&#8250;</button></div>
 </section>
 
 <section class="spec" aria-labelledby="hSpec">
@@ -185,7 +183,7 @@ ${bar('../../',{cta:`../../#machine/${D.lk}/${id}`,here:'objects',crumb:esc(D.t)
 <details id="src"><summary>Sources and picture credits</summary>
   ${D.src.length?`<h3>Notes</h3><ol>${D.src.map((s,k)=>`<li id="n${k+1}"><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('')}</ol>`:''}
   <h3>Pictures</h3><ul>${['then','now'].filter(k=>D.ph[k]).map(k=>`<li>${k==='then'?D.y1:D.y2}: ${credit(D.ph[k])}</li>`).join('')}${(D.extra||[]).concat((D.tv||[]).map(t=>[t[0],t[1]+', '+t[2],t[3],t[4],t[5]])).map(e=>`<li>${esc(e[1])}. ${esc(e[2])}, <a href="${esc(e[4])}">${esc(e[3])}</a></li>`).join('')}<li>Darkroom example: Moonliner. HarshLight, <a href="${C}Moonliner_(7492778336).jpg">CC BY 2.0</a>, put through the ${esc(L[0])} look on this site.</li></ul>
-  <p>Photos were cut out, recoloured or printed as halftone for this site. Where a photo carries a share-alike licence, the changed version is offered under the same licence. ${has3d?'The 3D object and the corner TV are drawn in code; they are not models of any real product and carry no brand.':'The corner TV is drawn in code.'} Music: Sergei Rachmaninoff, Piano Concerto No. 2, second movement, a public domain recording from Musopen via <a href="https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff_-_piano_concerto_no._2_in_c_minor,_op._18_-_ii._adagio_sostenuto.ogg">Wikimedia Commons</a>.</p>
+  <p>Some photos were cut out of their backgrounds for this site. Where a photo carries a share-alike licence, the changed version is offered under the same licence. ${has3d?'The 3D object is drawn in code; it is not a model of any real product and carries no brand.':''} Music: Sergei Rachmaninoff, Piano Concerto No. 2, second movement, a public domain recording from Musopen via <a href="https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff_-_piano_concerto_no._2_in_c_minor,_op._18_-_ii._adagio_sostenuto.ogg">Wikimedia Commons</a>.</p>
   <p>Product and company names belong to their owners and are used only to describe the objects. This site is not affiliated with or endorsed by any company named.</p>
 </details>
 </main>
@@ -261,7 +259,7 @@ function heroFrame(){
   if(model){
     const hh=Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*cam.position.z, hw=hh*cam.aspect, s=small?(model.view.small||model.view.scale*.7):model.view.scale;
     const out=ramp(scrollY,heroTop+heroH-innerHeight,heroTop+heroH-innerHeight*.55);
-    root.position.set(small?0:hw*.42,(small?-hh*.42:-hh*.06)+out*hh*1.4,0); root.scale.setScalar(s);
+    root.position.set(0,(small?hh*.2:hh*.2)+out*hh*1.4,0); root.scale.setScalar(s);
     model.pose(p); model.group.rotation.x+=my*.08; model.group.rotation.y+=mx*.18; model.tick(1/60,M.on,reduce);
     shadow.position.set(root.position.x,root.position.y-3.2*s,0); shadow.scale.setScalar(s);
     const key=p.toFixed(4)+'|'+out.toFixed(3)+'|'+mx.toFixed(3)+'|'+my.toFixed(3)+'|'+innerWidth+'x'+innerHeight; if(key!==lastKey){ lastKey=key; hot=frameN+(id==='instant'?420:150); }   // the models ease on their own, so keep drawing a while after the last change
@@ -278,6 +276,9 @@ function heroFrame(){
   }
 }
 
+/* ---------- picture row ---------- */
+{ const sr=$('srow'), pad=$('spad'); const st=()=>Math.min(sr.clientWidth*.8,600); $('sPrev').onclick=()=>sr.scrollBy({left:-st()}); $('sNext').onclick=()=>sr.scrollBy({left:st()});
+  const fit=()=>{ pad.hidden=sr.scrollWidth<=sr.clientWidth+4; }; fit(); addEventListener('resize',fit); addEventListener('load',fit); }
 /* ---------- compare slider ---------- */
 ['ba'].forEach(k=>{ const sl=$(k); if(sl){ const inp=sl.querySelector('input'); inp.addEventListener('input',()=>sl.style.setProperty('--x',inp.value+'%')); } });
 
@@ -321,12 +322,13 @@ function drawChan(c,t){ const x=tvX; x.fillStyle='#14110e'; x.fillRect(0,0,640,4
 function tvR(cv,w,h){ const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}); r.setPixelRatio(Math.min(devicePixelRatio,1.5)); r.setSize(w,h,false); r.outputColorSpace=THREE.SRGBColorSpace;
   const sc=new THREE.Scene(); sc.environment=envFor(r); sc.add(new THREE.HemisphereLight(0xfff2e0,0x302018,.9)); const d=new THREE.DirectionalLight(0xffffff,1.4); d.position.set(-4,6,8); sc.add(d);
   const tv=makeTV(); tv.u.tMap.value=tvTex; sc.add(tv.g); const c=new THREE.PerspectiveCamera(30,w/h,.1,100); c.position.set(0,.4,19); return {r,sc,tv,c}; }
+const TVDOCK=false;   /* the corner TV is switched off; its code stays so it can come back */
 const tvS=tvR($('tvsmall'),264,224); tvS.tv.u.uNoise.value=.5;
 let tvB=null, tvOn=false, ch=0, chT=0, paused=false, noise=0, lastS=0;
 function setChan(i){ ch=(i+CH.length)%CH.length; chT=performance.now(); noise=1; const c=CH[ch];
   $('tvcap').innerHTML=`<b>${esc(D.t)} &middot; ${esc(c.h)}</b><span>${esc(c.t)}</span><small>${c.c?`${esc(c.c[1])}, ${esc(c.c[2])}`:'Drawn for this site'}</small>`; }
 function tvLoop(now){ const t=now/1000;
-  if(!tvOn){ const dk=$('tvdock'); if(!dk.classList.contains('off')&&!dk.classList.contains('away')&&now-lastS>66){ lastS=now; drawChan(CH[CH.length-1],t); tvS.tv.u.uTime.value=t; tvS.tv.g.rotation.y=.35+Math.sin(t*.7)*.06; tvS.r.render(tvS.sc,tvS.c); } }
+  if(!tvOn){ const dk=$('tvdock'); if(TVDOCK&&!dk.classList.contains('off')&&!dk.classList.contains('away')&&now-lastS>66){ lastS=now; drawChan(CH[CH.length-1],t); tvS.tv.u.uTime.value=t; tvS.tv.g.rotation.y=.35+Math.sin(t*.7)*.06; tvS.r.render(tvS.sc,tvS.c); } }
   else { if(!paused&&now-chT>7000) setChan(ch+1); drawChan(CH[ch],t); noise*=.9; const u=tvB.tv.u; u.uTime.value=t; u.uNoise.value=noise; u.uOn.value=Math.min(1,u.uOn.value+.05); tvB.r.render(tvB.sc,tvB.c); }
   requestAnimationFrame(tvLoop); }
 function tvOpen(){ const room=$('tvroom'); room.hidden=false; requestAnimationFrame(()=>room.classList.add('on')); tvOn=true;
@@ -345,4 +347,4 @@ if('IntersectionObserver' in window){ const seen=new Set(); const io=new Interse
 if('IntersectionObserver' in window){ new IntersectionObserver(es=>$('tvdock').classList.toggle('off',!es[0].isIntersecting)).observe(hero); }
 // a tall photo gets a tall frame instead of a hard crop
 document.querySelectorAll('.wide:not(.sm):not(.drawn) img').forEach(im=>{ const f=()=>{ const r=im.naturalWidth/im.naturalHeight, w=im.closest('.wide'); if(r<.95) w.classList.add('tall'); else w.querySelector('.ph').style.aspectRatio=Math.min(1.78,Math.max(1.2,r)).toFixed(3); }; if(im.complete&&im.naturalWidth) f(); else im.addEventListener('load',f,{once:true}); });
-document.querySelectorAll('.wide').forEach(w=>w.classList.add('zoom')); reveal([['.hero-t>*:not(.act):not(.steps)',70],['.mh>*',90],['.wide'],['.spec .sh'],['.spec table'],['#dk>*',120],['#next a',100]]);
+document.querySelectorAll('.wide').forEach(w=>w.classList.add('zoom')); reveal([['.hero-t>*:not(.act):not(.steps)',70],['.story .sh'],['.sc',120],['.spec .sh'],['.spec table'],['#dk>*',120],['#next a',100]]);

@@ -623,6 +623,9 @@ body{color:var(--ink);-webkit-font-smoothing:antialiased}
 .htile.dk .hp.w{background:#fff;color:#000}.htile.dk .hp.w:hover{background:#e8e8ed}
 .htile.dk .hp.o{border-color:#f5f5f7;color:#f5f5f7}.htile.dk .hp.o:hover{background:#f5f5f7;color:#000}
 .hcopy h2{font-size:clamp(30px,4.8vw,64px)}.hcopy{max-width:72%}
+.ofacts{display:grid;gap:22px;margin:22px auto 0;padding-top:24px;border-top:1px solid var(--hair);max-width:230px;text-align:center;font:400 12px/1.33 var(--body);color:var(--ink)}
+.ofacts>span{display:grid;gap:2px}.ofacts small{font:600 12px var(--body);color:#515154}.ofacts em{font-style:normal;color:#515154}.ofacts em::before{content:"Now: "}
+@media (max-width:640px){.ofacts{display:none}}
 .obj img.cut{filter:drop-shadow(0 10px 14px rgba(0,0,0,.16))!important;width:100%!important;height:150px!important;object-fit:contain}
 .allobj .obj .card{height:150px!important;aspect-ratio:auto!important;width:100%!important;max-height:none!important}.allobj .obj .face{position:static!important;height:150px}
 @media (max-width:640px){.obj img.cut,.allobj .obj .card,.allobj .obj .face{height:84px!important}}
@@ -719,7 +722,7 @@ body{color:var(--ink);-webkit-font-smoothing:antialiased}
 .dkstrip b,.tl-txt b{font-family:var(--body);font-weight:600}
 .dkrow output{font-size:12px}
 </style>
-<link rel="stylesheet" href="o/chrome.css?v=15">
+<link rel="stylesheet" href="o/chrome.css?v=18">
 </head>
 <body>
 
@@ -1227,11 +1230,13 @@ const MAXS=CASES.reduce((a,c)=>a+c.d.length,0);
 function hud(){ $('hud').hidden=true; $('gamebar').hidden=shelf.hidden||introOn; }
 
 /* ---------- shelf ---------- */
+/* two lines per object for the grid, copied from the then/now table on each object page (o/story.js, field g) */
+const FACTS={"console":[["Games","One cartridge at a time","30 built in"],["Size","Sits under the TV","Fits in one hand"]],"camera":[["The date","A record of when","A decoration"],["Grain and light leaks","Faults to avoid","Added on purpose"]],"tomorrow":[["Date","Opened July 1955","Rebuilt 1998"],["It shows","The year 1986","A future from old novels"]],"television":[["When","The 1950s","1974 to 1984"],["What it was","Daily life","A TV show about that life"]],"flying-car":[["What it was","A plan","A picture"],["Where you find it","Magazines about the future","Posters and toy shelves"]],"record":[["Its role","The normal way to own music","One choice among many"],["U.S. sales","Ahead of CDs until 1987","41 million albums in 2022"]],"instant":[["Came out","1977","2017"],["Maker","Polaroid","Polaroid Originals, once the Impossible Project"]],"flip-phone":[["Launched","2004","November 2019"],["Inside","A keypad and a small screen","One 6.2-inch folding screen"]],"walkman":[["Came out","July 1979","2019"],["Plays","One cassette tape","Files and streams over Wi-Fi"]]};
 const shelf=$('shelf');
 CASES.forEach((c,i)=>{
   const a=document.createElement('a'); a.className='obj'; a.href='#o/'+c.id; a.dataset.i=i;
   a.setAttribute('aria-label',`${c.title}. ${c.y1}.`); a.style.setProperty('--i',i);
-  a.innerHTML=`<svg class="halo" viewBox="-100 -100 200 200">${burst(34,66,30,16)}</svg><div class="card"><div class="face f-then"><img class="ph cut" src="img/cut-${c.id}.webp" alt="" loading="lazy" decoding="async"></div><div class="face f-now">${faceNow(c)}</div></div><span class="olab"><b>${c.title}</b><i>${c.y1} to ${c.y2}</i></span>`;
+  a.innerHTML=`<svg class="halo" viewBox="-100 -100 200 200">${burst(34,66,30,16)}</svg><div class="card"><div class="face f-then"><img class="ph cut" src="img/cut-${c.id}.webp" alt="" loading="lazy" decoding="async"></div><div class="face f-now">${faceNow(c)}</div></div><span class="olab"><b>${c.title}</b><i>${c.y1} to ${c.y2}</i></span><span class="ofacts">${(FACTS[c.id]||[]).map(r=>`<span><small>${esc(r[0])}</small>${esc(r[1])}<em>${esc(r[2])}</em></span>`).join('')}</span>`;
   a.addEventListener('pointerenter',()=>{lastTouch=performance.now();blip([392,440,494,523,587,659,740,784,880][i%9],.14);});
   a.addEventListener('click',e=>{ if(reduce||e.metaKey||e.ctrlKey) return; e.preventDefault();
     const r=a.getBoundingClientRect(); a.style.translate=`${innerWidth*.3-(r.left+r.width/2)}px ${innerHeight*.5-(r.top+r.height/2)}px`;
@@ -1897,7 +1902,7 @@ function show(){
   let h=location.hash.slice(1); if(h==='about') h='sources'; const parts=h.split('/'), sub=parts[1]||'', from=parts[2]||''; h=parts[0];
   if(CASES.some(c=>c.id===h)){ location.replace('#o/'+h); return; }   // old links
   // object pages and the darkroom's own page open inside this one, so the music never stops and nothing reloads
-  let subUrl=''; if(h==='o'&&CASES.some(c=>c.id===sub)) subUrl='o/'+sub+'/?embed&v=16'; else if(h==='darkroom') subUrl='darkroom/?embed&v=16'+(sub?'#'+sub:'');
+  let subUrl=''; if(h==='o'&&CASES.some(c=>c.id===sub)) subUrl='o/'+sub+'/?embed&v=18'; else if(h==='darkroom') subUrl='darkroom/?embed&v=18'+(sub?'#'+sub:'');
   if(subUrl){ subOpen(subUrl,h==='o'?'shelf':'darkroom'); return; } subClose();
   const i=-1, isCase=false, page=PAGES.includes(h)?h:null;
   shelf.hidden=isCase||!!page; $('hw').hidden=shelf.hidden; if(!shelf.hidden&&page!==lastPage) $('hw').scrollTop=0; lastPage=page; $('case').hidden=!isCase; PAGES.forEach(p=>$(p).hidden=p!==page); $('home').hidden=!(isCase||page);
