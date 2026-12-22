@@ -215,6 +215,15 @@ let crackle=null;
 function startCrackle(){ const n=actx.createBufferSource(), b=actx.createBuffer(1,actx.sampleRate*2,actx.sampleRate), d=b.getChannelData(0);
   for(let i=0;i<d.length;i++) d[i]=Math.random()<.0009?(Math.random()*2-1)*.5:(Math.random()*2-1)*.008; n.buffer=b; n.loop=true; const gn=actx.createGain(); gn.gain.value=.5; n.connect(gn).connect(actx.destination); n.start(); return n; }
 $('mus').onclick=()=>setMusic(!playing);
+// the same music state as the shelf, so it keeps playing from page to page
+const MK='ta-music';
+const saveMus=()=>{ try{ sessionStorage.setItem(MK,JSON.stringify({on:!track.paused,t:track.currentTime||0})); }catch(e){} };
+addEventListener('pagehide',saveMus); track.addEventListener('play',saveMus); track.addEventListener('pause',saveMus);
+(()=>{ let st=null; try{ st=JSON.parse(sessionStorage.getItem(MK)||'null'); }catch(e){} if(!st||!st.on) return;
+  track.preload='auto'; const seek=()=>{ try{ track.currentTime=st.t||0; }catch(e){} }; if(track.readyState>=1) seek(); else track.addEventListener('loadedmetadata',seek,{once:true});
+  track.play().then(()=>{ track.pause(); setMusic(true); }).catch(()=>{ $('mus').classList.add('wait');
+    const go=()=>{ $('mus').classList.remove('wait'); if(!playing) setMusic(true); ['pointerdown','keydown','touchstart'].forEach(e=>removeEventListener(e,go,true)); };
+    ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,go,true)); }); })();
 
 /* ---------- hero: a drawn object for four of them, a turning card for the rest ---------- */
 const hero=$('hero'), steps=[...$('steps').children];

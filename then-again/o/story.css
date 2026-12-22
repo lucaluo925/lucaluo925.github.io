@@ -25,6 +25,7 @@ main{position:relative;z-index:3}
 .ic:hover{background:var(--lime)}
 .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ic[aria-pressed="true"]{background:var(--lime)}
+.ic.wait{animation:musw 1.2s ease-in-out infinite}@keyframes musw{50%{background:var(--lime);transform:scale(1.08)}}
 .crumb{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.8);border:1.5px solid var(--ink);border-radius:999px;padding:11px 14px;text-decoration:none}
 .crumb b{font-weight:500;color:var(--blue)}
 .prog{position:fixed;left:0;top:0;height:3px;background:var(--blue);z-index:41;width:0}

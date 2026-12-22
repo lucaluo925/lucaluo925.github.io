@@ -332,3 +332,8 @@ Not verified
 - The darkroom block on each object page fades in and out of the dark background over about 30vh instead of a hard edge.
 
 Checked: headless Chromium screenshots of camera, television and flying car before and after the turn, the faded edges above and below the darkroom block, the corner TV showing the drawing, and the shelf card. `node --check` passes.
+
+## 2026-12-22 · then-again: music keeps playing between pages
+
+- Shelf and object pages share `sessionStorage['ta-music'] = {on, t}`, saved on play, pause and `pagehide`. On arrival a page seeks to `t` and plays. If the browser refuses sound before the first tap, the music button pulses (`.wait`) and the first pointer, key or touch anywhere resumes it.
+- Checked in headless Chrome under both autoplay policies: record page → next page → shelf. With the strict policy the next object page kept playing and the shelf showed the pulsing button. The local test server has no byte-range support, so the resume position could not be checked here; GitHub Pages serves ranges.

@@ -123,6 +123,7 @@ svg.art{display:block;width:100%;height:auto;overflow:visible}
 .ic[aria-pressed="false"] .wv{display:none}
 .ic[aria-pressed="true"] .mute{display:none}
 #mus[aria-pressed="true"]{background:var(--lime)}
+#mus.wait{animation:musw 1.2s ease-in-out infinite}@keyframes musw{50%{background:var(--lime);transform:scale(1.08)}}
 
 /* ---------- case ---------- */
 .page{position:absolute;inset:0;overflow:auto}
@@ -1073,6 +1074,16 @@ function wire(){ if(analyser) return; try{ ac=ac||new (window.AudioContext||wind
 function setMusic(on){ if(!musOK) return; if(on){ wire(); track.volume=.75; track.play().then(()=>mus.setAttribute('aria-pressed','true')).catch(()=>mus.setAttribute('aria-pressed','false')); }
   else{ track.pause(); mus.setAttribute('aria-pressed','false'); } }
 mus.addEventListener('click',()=>setMusic(track.paused));
+/* music carries across pages: remember it on leaving, pick it up on arrival.
+   Browsers refuse sound before the first tap on a new page, so if that happens the button pulses and the first tap anywhere resumes it. */
+const MK='ta-music';
+const saveMus=()=>{ try{ sessionStorage.setItem(MK,JSON.stringify({on:!track.paused,t:track.currentTime||0})); }catch(e){} };
+addEventListener('pagehide',saveMus); track.addEventListener('play',saveMus); track.addEventListener('pause',saveMus);
+(()=>{ let st=null; try{ st=JSON.parse(sessionStorage.getItem(MK)||'null'); }catch(e){} if(!st||!st.on) return;
+  const seek=()=>{ try{ track.currentTime=st.t||0; }catch(e){} }; if(track.readyState>=1) seek(); else track.addEventListener('loadedmetadata',seek,{once:true});
+  wire(); track.volume=.75; track.play().then(()=>mus.setAttribute('aria-pressed','true')).catch(()=>{ mus.classList.add('wait');
+    const go=()=>{ mus.classList.remove('wait'); setMusic(true); ['pointerdown','keydown','touchstart'].forEach(e=>removeEventListener(e,go,true)); };
+    ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,go,true)); }); })();
 let amp=0;
 function level(){ if(analyser&&!track.paused){ analyser.getByteFrequencyData(fbuf); let s=0; for(let i=1;i<40;i++) s+=fbuf[i]; const v=Math.min(1,s/40/150); amp+=(v-amp)*.25; }
   else amp*=.9; document.documentElement.style.setProperty('--amp',amp.toFixed(3)); }
