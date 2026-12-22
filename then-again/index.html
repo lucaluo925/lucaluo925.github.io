@@ -727,6 +727,58 @@ body{color:var(--ink);-webkit-font-smoothing:antialiased}
 .dkgl{font-family:var(--body);font-size:11px;letter-spacing:.04em;text-transform:none}
 .dkstrip b,.tl-txt b{font-family:var(--body);font-weight:600}
 .dkrow output{font-size:12px}
+
+/* ---- the darkroom tool in the same light tone as the rest of the site (generated from the dark rules above; the plots stay dark so their light traces remain readable) ---- */
+/* ---------- the darkroom workspace ---------- */
+.page.dk{background:#ffffff;color:#1d1d1f}
+.dkrail{border-right:1px solid #d2d2d7;background:#ffffff}
+.dkrail h1{color:#1d1d1f}
+.dkgroup{border-top:1px solid #d2d2d7}
+.dkgroup>.lab{color:#6e6e73}
+.dkrow output{color:#6e6e73}
+.dkrow select,.dkrow input[type=text]{background:#ffffff;color:#1d1d1f;border:1px solid #d2d2d7}
+.dk .btn{background:#ffffff;color:#1d1d1f;border-color:#d2d2d7}
+.dk .btn:hover{background:#e8e8ed}
+.dknote{color:#6e6e73}
+.dkbar{border-bottom:1px solid #d2d2d7}
+.dkinfo{color:#6e6e73}
+.dkcap{color:#1d1d1f;border-top:1px solid #d2d2d7}
+.dkstrip{border-top:1px solid #d2d2d7;background:#ffffff}
+.dkstrip button{color:#1d1d1f}
+.dkstrip button[aria-pressed="true"]{background:#ffffff}
+.dkstrip b{color:#1d1d1f}
+.dkrail{border-top:1px solid #d2d2d7}
+.dkcases{color:#6e6e73}
+.dkgl{color:#6e6e73;border-left:1px solid #d2d2d7}
+.dkcredit{color:#6e6e73}
+.dkcredit a{color:#1d1d1f}
+.dkdata .lab{color:#6e6e73}
+/* v10: darkroom pages, stock pickers, curve, colour bands, roll, export */
+.dktabs{border:1px solid #d2d2d7}
+.dktabs button{color:#6e6e73}
+.dktabs button+button{border-left:1px solid #d2d2d7}
+.dktabs button[aria-selected=true]{color:#1d1d1f}
+.dkexp{background:#ffffff;border:1px solid #d2d2d7}
+.dkroll button{color:#6e6e73}
+.dkroll .tg{border:1px solid #d2d2d7}
+#dkFilmData div{border-bottom:1px dashed #d2d2d7}
+#dkFilmData dt{color:#6e6e73}
+#dkFilmData dd{color:#1d1d1f}
+.dk .btn{background:#e8e8ed;color:#1d1d1f}
+.dk .btn:hover{background:#e8e8ed}
+.dk .btn.solid,.dk .btn[aria-pressed="true"],.dktabs button[aria-selected=true]{color:#1d1d1f}
+.page.dk{background:#ffffff}
+.dkrail,.dkstrip,.dkexp{background:#ffffff}
+.dkcases a{color:#1d1d1f}
+.page.dk{background:#f5f5f7!important;color:#1d1d1f}
+.dkstage,.dkmain{background:#e8e8ed}
+.dk [aria-selected="true"],.dk .btn.solid,.dk .btn.solid *{color:#fff!important}
+.dksplit{display:none!important}
+#dkCanvas.cmp{cursor:grab;touch-action:pan-y}
+#sources a,#timeline a{color:#0066cc;text-decoration:none}#sources a:hover,#timeline a:hover{text-decoration:underline}
+.trow{border-top:1px solid var(--hair)!important}.trow:hover{background:rgba(0,0,0,.04)!important}.trow:hover *{text-decoration:none!important}
+.dkcases a,.dkcases a *{color:#fff!important}
+.page.dk dd{color:#1d1d1f!important}
 </style>
 <link rel="stylesheet" href="o/chrome.css?v=22">
 </head>
@@ -958,10 +1010,10 @@ body{color:var(--ink);-webkit-font-smoothing:antialiased}
   <div class="sheet wide">
     <div class="eyebrow">Timeline</div>
     <h1>How long until it comes back</h1>
-    <p class="lede2" id="tlLede">Each row is one object. The blue dot is its own time. The green dot is the year a company sold it again.</p>
+    <p class="lede2" id="tlLede">Each row is one object. The first dot is its own time. The second dot is the year a company sold it again.</p>
     <div class="tl" id="tl"></div>
     <div class="tlaxis" id="tlAxis"></div>
-    <p class="note2">Rows marked with a decade use the middle of that decade. The flying car has no green dot because it never returned as a car.</p>
+    <p class="note2">Rows marked with a decade use the middle of that decade. The flying car has no second dot because it never returned as a car.</p>
   </div>
 </section>
 
@@ -1750,9 +1802,13 @@ $('dkStrip').addEventListener('click',e=>{ const b=e.target.closest('button'); i
 $('dkReset').addEventListener('click',()=>dkSetLook(DK.look));
 $('dkShuffle').addEventListener('click',()=>{ DK.seed=1+Math.floor(Math.random()*9999); blip(660,.1); dkDraw(); });
 $('dkCmp').addEventListener('click',()=>{ DK.cmp=!DK.cmp; dkc.classList.toggle('cmp',DK.cmp); $('dkCmp').setAttribute('aria-pressed',DK.cmp); dkDraw(); });
-{ let drag=false; const mv=e=>{ const r=dkc.getBoundingClientRect(); DK.split=Math.max(.02,Math.min(.98,(e.clientX-r.left)/r.width)); dkPaint(); };
-  dkc.addEventListener('pointerdown',e=>{ if(!DK.cmp) return; drag=true; dkc.setPointerCapture(e.pointerId); mv(e); }); dkc.addEventListener('pointermove',e=>{ if(drag) mv(e); });
-  dkc.addEventListener('pointerup',()=>drag=false); dkc.addEventListener('pointercancel',()=>drag=false); }
+{ let drag=false, st=null;   /* no handle: pull the picture sideways. A tap or an up-down move changes nothing. */
+  dkc.addEventListener('pointerdown',e=>{ if(!DK.cmp||e.button) return; st={x:e.clientX,y:e.clientY,p:DK.split,id:e.pointerId}; drag=false; });
+  dkc.addEventListener('pointermove',e=>{ if(!st||e.pointerId!==st.id) return; const dx=e.clientX-st.x, dy=e.clientY-st.y;
+    if(!drag){ if(Math.abs(dy)>10&&Math.abs(dy)>=Math.abs(dx)){ st=null; return; } if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.5) return; drag=true; st.x=e.clientX; try{ dkc.setPointerCapture(e.pointerId); }catch(_){} }
+    const r=dkc.getBoundingClientRect(); DK.split=Math.max(.02,Math.min(.98,st.p+(e.clientX-st.x)/Math.max(1,r.width))); dkPaint(); });
+  const dkEnd=()=>{ st=null; drag=false; }; dkc.addEventListener('pointercancel',dkEnd);
+  dkc.addEventListener('pointerup',dkEnd); }
 $('dkPick').addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); $('dkFile').click(); } });
 /* the roll: every photo you open, each with its own settings, rating and colour tag */
 const dkState=()=>({look:DK.look,p:PP({p:DK.p}),fmt:DK.fmt,dateOn:DK.dateOn,date:DK.date,seed:DK.seed});
@@ -1918,7 +1974,7 @@ function show(){
   let h=location.hash.slice(1); if(h==='about') h='sources'; const parts=h.split('/'), sub=parts[1]||'', from=parts[2]||''; h=parts[0];
   if(CASES.some(c=>c.id===h)){ location.replace('#o/'+h); return; }   // old links
   // object pages and the darkroom's own page open inside this one, so the music never stops and nothing reloads
-  let subUrl=''; if(h==='o'&&CASES.some(c=>c.id===sub)) subUrl='o/'+sub+'/?embed&v=22'; else if(h==='darkroom') subUrl='darkroom/?embed&v=22'+(sub?'#'+sub:'');
+  let subUrl=''; if(h==='o'&&CASES.some(c=>c.id===sub)) subUrl='o/'+sub+'/?embed&v=23'; else if(h==='darkroom') subUrl='darkroom/?embed&v=23'+(sub?'#'+sub:'');
   if(subUrl){ subOpen(subUrl,h==='o'?'shelf':'darkroom'); return; } subClose();
   const i=-1, isCase=false, page=PAGES.includes(h)?h:null;
   shelf.hidden=isCase||!!page; $('hw').hidden=shelf.hidden; if(!shelf.hidden&&page!==lastPage) $('hw').scrollTop=0; lastPage=page; $('case').hidden=!isCase; PAGES.forEach(p=>$(p).hidden=p!==page); $('home').hidden=!(isCase||page);
@@ -1926,7 +1982,7 @@ function show(){
   if(isCase) openCase(i); else cur=null;
   if(page){ $(page).scrollTop=0; if(page==='timeline') drawTimeline(); if(page==='machine') dkOpenFrom(sub,from); }
   hud(); syncPeek(); lastTouch=performance.now();
-  navMark(page||'shelf',page==='machine');
+  navMark(page||'shelf',false);
 }
 addEventListener('hashchange',show);
 let rz=0; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(drawBg,180); });
