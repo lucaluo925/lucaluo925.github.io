@@ -63,3 +63,30 @@
     });
   }
 })();
+
+/* ---------- titles resolve out of noise on load ---------- */
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var GL = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  function run(el, delay) {
+    var fin = el.textContent, n = fin.length, t0 = null, dur = 520 + Math.min(n, 40) * 9;
+    if (!n || /[\u4e00-\u9fff]/.test(fin)) return;          // leave CJK alone
+    function step(ts) {
+      if (t0 === null) t0 = ts + delay;
+      var p = (ts - t0) / dur;
+      if (p < 0) { requestAnimationFrame(step); return; }
+      if (p >= 1) { el.textContent = fin; return; }
+      var keep = Math.floor(p * n), out = fin.slice(0, keep);
+      for (var i = keep; i < n; i++) {
+        var c = fin.charAt(i);
+        out += (c === ' ' || i > keep + 7) ? c : GL.charAt((Math.random() * GL.length) | 0);
+      }
+      el.textContent = out;
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var lang = document.documentElement.getAttribute('data-lang') || 'en';
+  var nodes = document.querySelectorAll('.rw .t [lang="' + lang + '"], .rw .t:not(:has([lang]))');
+  Array.prototype.forEach.call(nodes, function (el, i) { run(el, i * 55); });
+})();
