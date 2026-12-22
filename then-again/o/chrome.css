@@ -45,3 +45,6 @@ footer.site a:hover{color:var(--blue)}
 .btn,.cta,.act,.go,.bnav a{font-family:var(--body);font-weight:500;font-size:14px;letter-spacing:0;text-transform:none}
 .bnav a{font-size:14px}
 .cta.big{font-size:15px}
+/* brand and nav sit together on the left; actions on the right */
+.topbar{grid-template-columns:auto 1fr auto;gap:clamp(20px,3.4vw,48px)}
+.bnav{justify-self:start;gap:clamp(16px,2vw,28px)}

@@ -429,3 +429,5 @@ ocr delegate preview: 17 files reviewable (10 are version bumps), all reviewed. 
 - Credits is no longer a nav item. The same page (`#sources`) is now "About", reached from the one-line footer; its five sections are closed `<details>` rows. Medium, fixed before commit: splitting the page by headings left the `#musCredit` wrapper div open across two rows; the id now sits on the Music row itself (script hides that row if the audio fails).
 - Links bumped to `?v=7`.
 - Checked at 1300×800: object page, darkroom page, About (closed and one row open); navigation test passes; no console errors.
+
+- 2026-12-22, later: top bar nav moved from the centre to sit beside the brand (the three links floated alone in the middle); the hamburger menu is hidden on desktop because it repeats the nav. CSS only, links bumped to `?v=8`. ocr preview reviewed, no findings. Checked at 1300 and 390 wide.
