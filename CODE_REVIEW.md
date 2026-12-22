@@ -431,3 +431,13 @@ ocr delegate preview: 17 files reviewable (10 are version bumps), all reviewed. 
 - Checked at 1300×800: object page, darkroom page, About (closed and one row open); navigation test passes; no console errors.
 
 - 2026-12-22, later: top bar nav moved from the centre to sit beside the brand (the three links floated alone in the middle); the hamburger menu is hidden on desktop because it repeats the nav. CSS only, links bumped to `?v=8`. ocr preview reviewed, no findings. Checked at 1300 and 390 wide.
+
+## 2026-12-22 · try/offer: rebuilt on the format of two real offer letters
+
+ocr delegate preview: 1 file reviewable (try/offer/index.html, +151 −81), reviewed. No High/Critical found.
+
+- Format taken from two public letters, read in the browser, not from memory: a 2021 JPMorgan offer letter filed as a court exhibit and Google's 2015 CFO offer letter on EDGAR. Kept: sans body, justified paragraphs, bold underlined section headings, underlined run-in label ("Salary:"), square bullets, "Sincerely," with name and title under the line, the "Acknowledged and Agreed on this __ day" block with the name printed under the signature, enclosures after the signature, an italic asterisk footnote on the employing entity, "1 of 1" at the right with a rule. No logo, name or wordmark of either company is used; the letterhead stays blank until the visitor types a name.
+- "Basis for this Offer" holds the five click-to-fill lines; three end in a link to an enclosure. The firm's fields (name, salary, signature) are left empty; the name is mirrored into the letter and into the reply subject, URL-encoded.
+- Low, fixed: paste into the two typed fields relied on execCommand alone; a plain-text fallback now follows it.
+- All text goes in through textContent; no innerHTML in this file.
+- Checked: 1345 px and 390 px in Chromium, no console errors, no horizontal scroll, keyboard fill of a line, enclosure links resolve. Not covered: Firefox and Safari, automated tests, Chinese version.
