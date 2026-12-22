@@ -337,3 +337,14 @@ Checked: headless Chromium screenshots of camera, television and flying car befo
 
 - Shelf and object pages share `sessionStorage['ta-music'] = {on, t}`, saved on play, pause and `pagehide`. On arrival a page seeks to `t` and plays. If the browser refuses sound before the first tap, the music button pulses (`.wait`) and the first pointer, key or touch anywhere resumes it.
 - Checked in headless Chrome under both autoplay policies: record page → next page → shelf. With the strict policy the next object page kept playing and the shelf showed the pulsing button. The local test server has no byte-range support, so the resume position could not be checked here; GitHub Pages serves ranges.
+
+## 2026-12-22 · then-again: brand rebuild (top bar, product modules, darkroom page), slide film fix
+
+ocr delegate preview: 18 files reviewable (workspace), all reviewed by hand against the delegate rules. No High/Critical left open.
+
+- Found and fixed (High, pre-existing): every slide film (Kodachrome 64, Ektachrome 100, Velvia 100, Provia 100F) came out blown out and posterised. `SPK.couple()` applied the DIR coupler shift to positive films; their curves are steep enough that `x0 = le - a` stops rising, gets clamped flat, and the coupled curve breaks. Probe: grey axis of Ektachrome with couplers 1 gave 0.95 at mid grey, with couplers 0 gave 0.27. Fix: skip the coupler model for `p.pos`. Negatives unchanged. Side effect, Low: the couplers slider now does nothing for slide films.
+- Found while fixing (my own slip, fixed before commit): a `//` comment inserted into the one-line `couple()` swallowed the rest of the line and broke every negative film. Replaced with `/* */`.
+- Header class renamed from `.bar` to `.topbar` because the compare sliders already use `.bar` for their handle.
+- Medium, not changed: `body:has(...)` hides the bar during the intro; browsers without `:has` show the bar over the intro, which still works.
+- Removed dead CSS `.dkprev` (unused since the darkroom block changed earlier).
+- Checked: all 9 object pages, darkroom page, shelf, #machine, #timeline, #sources render in headless Chrome at 1300×800 and 390×844 with no console errors; music carries from an object page to the darkroom page to the app; header current-page mark and dark variant switch; corner TV hides at notes and footer.
