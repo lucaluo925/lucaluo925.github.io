@@ -1,0 +1,312 @@
+// One engine for all nine object pages. Each page sets <body data-id="...">.
+import * as THREE from '../lib/three/three.module.min.js';
+import { buildModel, envFor, rbox, hole, ramp, ease } from './models.js';
+
+const C='https://commons.wikimedia.org/wiki/File:';
+const ORDER=['console','camera','tomorrow','television','flying-car','record','instant','flip-phone','walkman'];
+// darkroom presets each object hands over, with the preset's own note from the darkroom
+const LOOK={
+ '1985':['1985','VHS tape','A VHS tape kept about 250 lines of detail across the picture and far less for colour, so colours smear sideways.'],
+ '1998':['1998','Disposable camera','Kodak Gold 200 printed on Ektacolor Edge paper, with the dark corners of a 30mm plastic lens and an orange date.'],
+ '1955':['1955','Newspaper','A press could only print dots of one ink: 65 dots to the inch, set at 45 degrees.'],
+ '1968':['1974','Slide night','Kodachrome 64 slide film in a cardboard mount, the kind families projected on the living room wall.'],
+ '1972':['1972','Black and white','Kodak Tri-X 400, the film of news photographers, printed on Ilford Multigrade paper.'],
+ '1977':['1977','Instant print','A white frame with a wide bottom edge, and colours from a table measured for Polaroid 669 film.'],
+ '2004':['2004','Camera phone','A 2004 camera phone saved a picture 640 dots wide as a tightly squeezed JPEG.']
+};
+const S={
+ 'console':{t:'The box under the TV',y1:'1985',y2:'2016',lk:'1985',hero:'tilt',
+  k:'The 1985 console came back in 2016 at palm size, with thirty games inside and nowhere to put a cartridge.',
+  th:'One cartridge at a time',tp:'Nintendo’s Entertainment System reached North American living rooms in 1985. It sat under the TV, and every game was a separate cartridge you bought and pushed into the front.',
+  nh:'Thirty games, no slot',np:'In November 2016 the same grey box returned small enough to hold in one hand. The NES Classic Edition cost $59.99, came with 30 games built in and connected over HDMI. It sold out almost as soon as it reached shops.',
+  g:[['Games','One cartridge at a time','30 built in'],['Size','Sits under the TV','Fits in one hand'],['Sold','From 1985','November 2016, $59.99']],
+  src:[['Wikipedia, NES Classic Edition','https://en.wikipedia.org/wiki/NES_Classic_Edition']],
+  ph:{then:['NES-Console-Set','Evan-Amos','Public domain',C+'NES-Console-Set.png'],now:['NES Classic Edition','DemonDays64','CC BY 4.0',C+'NES_Classic_Edition_front_right_corner_view.jpg']}},
+ 'camera':{t:'The date in the corner',y1:'1990s',y2:'2018',lk:'1998',hero:'stamp',
+  k:'An orange date once told you when a photo was taken. Now an app adds it so a photo looks like 1998.',
+  th:'A date you could trust',tp:'Compact film cameras could print the date in orange in the corner of each picture. It was a record of the day. Grain and light leaks were mistakes people tried to avoid.',
+  nh:'Mistakes on purpose',np:'By 2018 phone apps such as Huji Cam were adding grain, light leaks and an orange date on purpose. The app’s stamp reads 1998 unless you change it.',
+  g:[['The date','A record of when','A decoration'],['Grain and light leaks','Faults to avoid','Added on purpose'],['The wait','Until the film came back','None']],
+  src:[['Time, What is the Huji camera app','https://time.com/5361833/what-is-huji-camera-photo-app']],
+  ph:{then:['Kodak disposable camera, front view','Rept0n1x','CC BY-SA 3.0',C+'Kodak_disposable_camera,_front_view_-_IMG_0992.JPG'],now:['Taking a photo with a smartphone, Shenzhen Art Museum','TANNMY NAISZE Wanguo','CC0',C+'SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF_Longhua_%E6%B7%B1%E5%9C%B3%E7%BE%8E%E8%A1%93%E9%A4%A8_Shenzhen_Art_Museum_lady_taking_photo_with_smartphone_May_2024_R12S_01.jpg']}},
+ 'tomorrow':{t:'Tomorrow, rebuilt',y1:'1955',y2:'1998',lk:'1955',hero:'rise',
+  k:'Disneyland built the year 1986 in 1955. When the real future caught up, it rebuilt the old one.',
+  th:'The year 1986, built in 1955',tp:'Tomorrowland opened with Disneyland in July 1955. Its rockets and machines showed visitors how they might live in 1986.',
+  nh:'A future borrowed from old books',np:'The real future kept overtaking it, so the land was rebuilt again and again. The 1998 version stopped guessing and dressed itself in bronze and gold, after the novels of Jules Verne.',
+  g:[['Date','Opened July 1955','Rebuilt 1998'],['It shows','The year 1986','A future from old novels'],['The look','Rockets and new machines','Bronze and gold']],
+  src:[['TouringPlans, Tomorrowland at Disneyland','https://touringplans.com/disneyland/lands/tomorrowland']],
+  ph:{then:['Moonliner, the 1955 rocket rebuilt','HarshLight','CC BY 2.0',C+'Moonliner_(7492778336).jpg'],now:['Astro Orbiter','SolarSurfer','Public domain',C+'Astro_Orbiter.JPG']}},
+ 'television':{t:'Already looking back',y1:'1950s',y2:'1974',lk:'1968',hero:'glow',
+  k:'In 1974 television sold viewers the 1950s, long before retro was a product.',
+  th:'A coin and a song',tp:'In the 1950s a jukebox in a diner was an everyday thing. You dropped in a coin and picked a record.',
+  nh:'The fifties, back on TV',np:'Happy Days began on ABC in January 1974 and ran until 1984. It was set in 1950s Milwaukee and gave viewers in the Watergate years a calmer decade to visit each week.',
+  g:[['When','The 1950s','1974 to 1984'],['What it was','Daily life','A TV show about that life'],['Who it reached','Teenagers in a diner','Viewers at home, twenty years on']],
+  src:[['Television Academy, Happy Days','https://interviews.televisionacademy.com/shows/happy-days']],
+  ph:{then:['A Wurlitzer jukebox in a Fukuoka doughnut shop','Hirho','CC BY 4.0',C+'Mister_Donut_%C5%8Chori_shop_The_Wurlitzer_jukebox_%C5%8Chorik%C5%8Den_Ch%C5%AB%C5%8D-ku_Fukuoka_20260629_170529.jpg'],now:['Philco-Ford orange TV, 1970s','Housing Works Thrift Shops','CC BY-SA 2.0',C+'Philco-Ford_Orange_Retro_TV_(1970s).jpg']}},
+ 'flying-car':{t:'The car that never came',y1:'1950s',y2:'Today',lk:'1955',hero:'drift',
+  k:'Magazines promised every family a flying car. The car never came, so the picture became the product.',
+  th:'A plan for every driveway',tp:'Mid-century magazines kept drawing flying cars for ordinary families. The pictures looked like a plan for a life without traffic.',
+  nh:'Sold as a picture',np:'The traffic stayed. Today the flying car is sold as a poster or a tin toy, and people buy it because it looks like the future their grandparents were promised.',
+  g:[['What it was','A plan','A picture'],['Where you find it','Magazines about the future','Posters and toy shelves'],['What it tells you','What will happen','What people once hoped']],
+  src:[],
+  ph:{then:['Aerocar, a 1950s roadable aircraft','Cullen328','CC BY-SA 4.0',C+'Aerocar_2024.jpg'],now:['Tin toy flying jet car','Thomas Quine','CC BY 2.0',C+'Tin_toy_flying_jet_car_(24826488783).jpg']}},
+ 'record':{t:'The record that came back',y1:'1970s',y2:'2022',lk:'1972',hero:'3d',
+  k:'The format the CD replaced outsold the CD again in 2022, with this year’s music pressed into it.',
+  steps:['Drop the record','Swing the arm','Let it spin','Press play'],act:'Play the record',
+  th:'Turn it over halfway',tp:'For decades a vinyl record was simply how you owned music. You played it at home and flipped it at the end of side one. After 1987 the compact disc sold more.',
+  nh:'Back ahead of the CD',np:'In 2022 Americans bought 41 million vinyl albums and 33 million CDs, the first year records led since 1987. The best sellers were new albums by Taylor Swift and Harry Styles.',
+  g:[['Its role','The normal way to own music','One choice among many'],['U.S. sales','Ahead of CDs until 1987','41 million albums in 2022'],['What is pressed on it','That year’s music','Still that year’s music']],
+  src:[['CBS News, vinyl record sales top CDs for the first time since 1987','https://www.cbsnews.com/news/vinyl-record-sales-top-cds-first-time-since-1987']],
+  ph:{then:['Technics SL-1200MK2','32bitmaschine','CC BY-SA 2.5',C+'Technics_SL-1200MK2-2.jpg'],now:['Turntable playing coloured vinyl','M. Johnson','CC BY 2.0',C+'Audio-Technica_turntable_playing_coloured_vinyl.jpg']}},
+ 'instant':{t:'One button, one photo',y1:'1977',y2:'2017',lk:'1977',hero:'3d',
+  k:'Press one button and watch the photo appear. The 1977 idea came back in 2017, and the wait became the point.',
+  steps:['Press the button','The print slides out','Watch it appear'],act:'Take another',
+  th:'One button, one photo',tp:'The Polaroid OneStep came out in 1977. You pressed a single button, the print slid out of the front, and the picture appeared in your hand.',
+  nh:'Saved from the last factory',np:'Polaroid stopped making instant film in 2008. A small group called the Impossible Project took over the last factory and kept the film going. In 2017 it became Polaroid Originals and launched the OneStep 2, shaped like the 1977 camera.',
+  g:[['Came out','1977','2017'],['Maker','Polaroid','Polaroid Originals, once the Impossible Project'],['The photo','Slides out and develops in your hand','The same']],
+  src:[['Dezeen, Polaroid Originals','https://www.dezeen.com/2017/09/19/polaroid-originals-pays-homage-iconic-cameras-ever-created-photography-visual-identity/amp/']],
+  ph:{then:['Polaroid Land Camera Supercolor 1000','Jacek Halicki','CC BY-SA 4.0',C+'2023_Aparat_Polaroid_Land_Camera_Supercolor_1000_(3).jpg'],now:['Polaroid Now Gen 3','TaurusEmerald','CC BY-SA 4.0',C+'Polaroid_Now_Gen_3_Black_Camera.jpg']}},
+ 'flip-phone':{t:'The phone that snapped shut',y1:'2004',y2:'2019',lk:'2004',hero:'3d',
+  k:'The 2004 phone that snapped shut came back in 2019 with one folding screen inside.',
+  steps:['Snapped shut','Flip it open','The screen lights up'],act:'Snap it shut',
+  th:'Snap it shut',tp:'Motorola launched the Razr V3 in 2004. It was very thin, and you ended a call by snapping it closed. For a few years everyone wanted one.',
+  nh:'One screen that bends',np:'In November 2019 Motorola showed a new Razr that folds the same way. Inside is a single 6.2-inch screen that bends, with a hidden mode that draws the 2004 keypad. It cost $1,499.',
+  g:[['Launched','2004','November 2019'],['Inside','A keypad and a small screen','One 6.2-inch folding screen'],['Hidden extra','None','A mode that imitates the 2004 keypad']],
+  src:[['IT Pro, the 2019 Motorola Razr','https://www.itpro.com/mobile-phones/34820/motorola-gives-the-iconic-razr-a-stunning-2019-redesign']],
+  ph:{then:['Motorola RAZR V3','Raimond Spekking','CC BY-SA 4.0',C+'Motorola_RAZR_V3-4900.jpg'],now:['Moto Razr 2020','Booredatwork.com','CC BY 3.0',C+'Moto_Razr_2020.png']}},
+ 'walkman':{t:'Music you carry',y1:'1979',y2:'2019',lk:'1977',hero:'3d',
+  k:'A tape player small enough for a pocket, 1979. Forty years later the cassette came back as a picture on a screen.',
+  steps:['Open the lid','Put in the tape','Close it','Press play'],act:'Play the tape',
+  th:'Music you can walk with',tp:'Sony sold the first personal cassette player in Tokyo on July 1, 1979, for 33,000 yen. It had two headphone jacks, so two people could share one tape, and an orange button for talking over the music. You watched the tape turn through a small window.',
+  nh:'A cassette you can only look at',np:'For the fortieth birthday in 2019, Sony sold the NW-A100TPS in a soft case shaped like the 1979 player. While music plays, its screen shows a cassette turning. It plays no tapes. It streams over Wi-Fi and runs Android.',
+  g:[['Came out','July 1979','2019'],['Plays','One cassette tape','Files and streams over Wi-Fi'],['The cassette','Inside, turning','On the screen, drawn']],
+  extra:[['walkman/ad-1980','Newspaper ad, January 1980','The Chronicle, Duke University','Public domain',C+'Duke_Chronicle_1980-01-17_page_14.jpg'],['walkman/inside-3','Inside the 1979 player','Dave Jones','CC BY 2.0',C+'Original_1979_Sony_TPS-L2_Walkman_Teardown_(18639086286).jpg']],
+  tv:[['walkman/demo-tape','Summer 1979','The demonstration tape shops played so customers could hear the player.','Mike','CC BY-SA 2.0',C+'Sony_Demonstration_Cassette_for_TPS-L2_Stowaway_(9664778168).jpg'],['walkman/tpsl2-museum','Today','The first player in a museum case, next to the tapes people carried with it.','Kanesue','CC BY 4.0',C+'Sony_Walkman_TPS-L2_(1979)_%E2%80%93_The_Birth_of_Personal_Music_(55665847272).jpg']],
+  src:[['Time, “The Walkman,” 1 July 2009','https://time.com/archive/6914756/the-walkman/'],['Network World, “Happy birthday, the Walkman turns 30,” 2009','https://www.networkworld.com/article/784038/wireless-happy-birthday-the-walkman-turns-30.html'],['Sony Hong Kong press release on the NW-A100TPS, 26 November 2019','https://www.sony.com.hk/press/pdf/20191126_2_e.pdf'],['Designboom, the 40th anniversary Walkman, 2019','https://www.designboom.com/technology/sony-walkman-40th-anniversary-retro-casette-09-06-2019/']],
+  ph:{then:['Walkman TPS-L2','Anna Gerdén','CC BY-SA 3.0',C+'Walkman_TPS-L2.jpg']}}
+};
+const A100=`<svg viewBox="0 0 200 160" aria-hidden="true"><rect x="66" y="14" width="68" height="132" rx="10" fill="#1d2230"/><rect x="72" y="22" width="56" height="88" rx="4" fill="#0e1018"/><rect x="77" y="44" width="46" height="30" rx="3" fill="#e9dfc4"/><rect x="77" y="44" width="46" height="7" fill="#ff5b14"/><circle cx="89" cy="62" r="6" fill="#14171c"/><circle cx="111" cy="62" r="6" fill="#14171c"/><circle cx="89" cy="62" r="2" fill="#e9dfc4"/><circle cx="111" cy="62" r="2" fill="#e9dfc4"/><rect x="82" y="84" width="36" height="3" rx="1.5" fill="#b8ff5a"/><circle cx="100" cy="128" r="8" fill="none" stroke="#4a4f60" stroke-width="2"/></svg>`;
+
+const id=document.body.dataset.id, D=S[id], I=ORDER.indexOf(id);
+const still=/[?&]still\b/.test(location.search);   // test hook: no easing
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||still;
+const small=matchMedia('(max-width:820px)').matches;
+const $=x=>document.getElementById(x);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const img=n=>`../../img/${n}.webp`;
+const has3d=D.hero==='3d';
+const L=LOOK[D.lk];
+const nb=k=>{ const c=ORDER[(I+k+ORDER.length)%ORDER.length]; return {c,d:S[c]}; };
+const credit=p=>`${esc(p[0])}. ${esc(p[1])}, <a href="${esc(p[3])}">${esc(p[2])}</a>`;
+
+function burst(n,r1,long,short){ let d='';
+  for(let i=0;i<n;i++){ const a=i/n*Math.PI*2, Lr=r1+(i%2?short:long), w=.035, p=(r,t)=>`${(Math.cos(t)*r).toFixed(1)} ${(Math.sin(t)*r).toFixed(1)}`;
+    d+=`M${p(r1-5,a)}L${p(r1+4,a-w)}L${p(Lr,a)}L${p(r1+4,a+w)}Z`; }
+  return `<circle class="ringd" r="${r1-9}"/><g class="rays"><path d="${d}" fill="currentColor"/></g>`; }
+
+/* ---------- page ---------- */
+const prev=nb(-1), next=nb(1);
+const nowFace=D.ph.now?`<img src="${img(id+'-now')}" alt="">`:A100;
+document.title=`${D.t} · Then, Again`;
+document.body.insertAdjacentHTML('afterbegin',`
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gHolo" gradientUnits="userSpaceOnUse" x1="-100" y1="-60" x2="100" y2="60"><stop offset="0" stop-color="#ff5fc8"/><stop offset=".28" stop-color="#7b6bff"/><stop offset=".52" stop-color="#4fd8ff"/><stop offset=".76" stop-color="#6dffb0"/><stop offset="1" stop-color="#d6ff5a"/></linearGradient></defs></svg>
+<canvas id="bg" aria-hidden="true"></canvas>
+${has3d?'<canvas id="stage" aria-hidden="true"></canvas>':''}
+<div class="prog" id="prog"></div>
+<div class="corner l"><a class="ic" href="../../#shelf" aria-label="Back to all objects" title="All objects"><svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></a><a class="crumb" href="../../#shelf">Then, <b>Again</b> &middot; ${String(I+1).padStart(2,'0')} / ${ORDER.length}</a></div>
+<div class="corner r">
+  <button class="ic" id="mus" aria-pressed="false" aria-label="Music: Rachmaninoff, Piano Concerto No. 2, second movement" title="Music"><svg viewBox="0 0 20 20"><path d="M8 15V5l8-2v10"/><circle cx="6" cy="15" r="2"/><circle cx="14" cy="13" r="2"/></svg></button>
+  <a class="ic" href="../../#machine/${D.lk}/${id}" aria-label="Open the darkroom" title="Darkroom"><svg viewBox="0 0 20 20"><rect x="2.5" y="5.5" width="15" height="11" rx="2"/><circle cx="10" cy="11" r="3.2"/><path d="M6.5 5.5l1.2-2h4.6l1.2 2"/></svg></a>
+</div>
+<main>
+<section id="hero" aria-label="${esc(D.t)}">
+  <div class="pin">
+    <div class="hero-t">
+      <div class="eyebrow case-n"><i></i>Object ${String(I+1).padStart(2,'0')}</div>
+      <div class="years"><span class="t">${D.y1}</span><span class="ar">&rarr;</span><span class="n" id="yN">${D.y2}</span></div>
+      <h1>${esc(D.t)}</h1>
+      <p class="kick">${esc(D.k)}</p>
+      <ol class="steps" id="steps">${(D.steps||[D.y1,'Scroll to turn it over',D.y2]).map((s,i)=>`<li><b>${i+1}</b>${esc(s)}</li>`).join('')}</ol>
+      ${D.act?`<button class="act" id="act" type="button" aria-pressed="false"><span class="dot"><svg viewBox="0 0 10 10"><path d="M1 0l9 5-9 5z"/></svg></span><span id="actLab">${esc(D.act)}</span></button>`:''}
+    </div>
+    ${has3d?'':`<div class="obj" id="obj"><svg class="halo" viewBox="-100 -100 200 200">${burst(34,66,30,16)}</svg><div class="card" id="card"><div class="face f-then"><img src="${img(id+'-then')}" alt="${esc(D.ph.then[0])}"></div><div class="face f-now">${nowFace}</div>${D.hero==='stamp'?`<div class="stamp" id="stamp">'98 11 12</div>`:''}${D.hero==='drift'?'<div class="trail" id="trail"></div>':''}</div></div>`}
+    <div class="cue" id="cue"><i></i>Scroll</div>
+  </div>
+</section>
+
+<section class="sec then" aria-labelledby="hThen">
+  <div class="txt"><div class="lab"><i></i>In its time &middot; ${D.y1}</div><h2 id="hThen">${esc(D.th)}</h2><p>${esc(D.tp)}</p></div>
+  <div>
+    <figure class="pic"><div class="ph"><img src="${img('raw-'+id+'-then')}" alt="${esc(D.ph.then[0])}" loading="lazy"></div><figcaption>${credit(D.ph.then)}</figcaption></figure>
+    ${D.extra?`<div class="extra">${D.extra.map(e=>`<figure class="pic"><div class="ph"><img src="${img(e[0])}" alt="${esc(e[1])}" loading="lazy"></div><figcaption>${esc(e[1])}. ${esc(e[2])}, <a href="${esc(e[4])}">${esc(e[3])}</a></figcaption></figure>`).join('')}</div>`:''}
+  </div>
+</section>
+
+<section class="sec now flip" aria-labelledby="hNow">
+  <div class="txt"><div class="lab"><i class="n"></i>Brought back &middot; ${D.y2}</div><h2 id="hNow">${esc(D.nh)}</h2><p>${esc(D.np)}</p>
+    <dl class="glance">${D.g.map(r=>`<div><dt>${esc(r[0])}</dt><dd><b>${esc(r[1])}</b> &rarr; ${esc(r[2])}</dd></div>`).join('')}</dl></div>
+  ${D.ph.now?`<figure class="pic"><div class="ph"><img src="${img('raw-'+id+'-now')}" alt="${esc(D.ph.now[0])}" loading="lazy"></div><figcaption>${credit(D.ph.now)}</figcaption></figure>`
+   :`<figure class="pic drawn"><div class="ph">${A100}</div><figcaption>Drawing made for this site. No free photo of this model exists.</figcaption></figure>`}
+</section>
+
+${D.ph.now?`<section id="cmp" aria-labelledby="hCmp"><div class="eyebrow">Then and now</div><h2 id="hCmp">Drag to compare</h2><p class="sub">${D.y1} on the left, ${D.y2} on the right.</p>
+  <div class="slider" id="slider"><img src="${img('raw-'+id+'-now')}" alt="${esc(D.ph.now[0])}" loading="lazy"><img class="a" src="${img('raw-'+id+'-then')}" alt="${esc(D.ph.then[0])}" loading="lazy">
+  <span class="tg t">${D.y1}</span><span class="tg n">${D.y2}</span><div class="bar"><b>&harr;</b></div><input type="range" min="0" max="100" value="50" aria-label="Compare then and now"></div></section>`:''}
+
+<section id="dk" aria-labelledby="hDk">
+  <div><div class="eyebrow" style="color:var(--lime)">The darkroom &middot; preset ${L[0]}</div><h2 id="hDk">Put your own photo through ${esc(L[0])}</h2><p>${esc(L[2])}</p><p>Open the darkroom with this preset, drop in any photo and export it. Everything runs in your browser; the photo never leaves your device.</p>
+    <div class="row"><a class="btn lime" href="../../#machine/${D.lk}/${id}">Open ${esc(L[1])}</a><a class="btn" style="background:transparent;color:#fff;border-color:#fff" href="../../#machine">All presets</a></div></div>
+  <a href="../../#machine/${D.lk}/${id}" class="pic" style="margin:0;display:block;text-decoration:none"><div class="ph" style="box-shadow:12px 14px 0 var(--lime)"><img src="${img('raw-'+id+'-then')}" alt="Open this photo in the darkroom" loading="lazy"></div><span style="display:block;font:400 11.5px var(--mono);margin-top:12px;color:#bdb6a8">Click to open this photo in the darkroom with the ${esc(L[0])} preset.</span></a>
+</section>
+
+<nav id="next" aria-label="More objects">
+  <a href="../${prev.c}/"><img src="${img(prev.c+'-then')}" alt=""><span><small>Previous</small><b>${esc(prev.d.t)}</b></span></a>
+  <a href="../${next.c}/"><span><small>Next</small><b>${esc(next.d.t)}</b></span><img src="${img(next.c+'-then')}" alt=""></a>
+</nav>
+
+<footer id="src">
+  ${D.src.length?`<h3>Sources</h3><ul>${D.src.map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('')}</ul>`:''}
+  <h3>Pictures</h3><ul>${['then','now'].filter(k=>D.ph[k]).map(k=>`<li>${k==='then'?D.y1:D.y2}: ${credit(D.ph[k])}</li>`).join('')}${(D.extra||[]).concat((D.tv||[]).map(t=>[t[0],t[1]+', '+t[2],t[3],t[4],t[5]])).map(e=>`<li>${esc(e[1])}. ${esc(e[2])}, <a href="${esc(e[4])}">${esc(e[3])}</a></li>`).join('')}</ul>
+  <p>Photos were cut out, recoloured or printed as halftone for this site. Where a photo carries a share-alike licence, the changed version is offered under the same licence. ${has3d?'The 3D object and the corner TV are drawn in code; they are not models of any real product and carry no brand.':'The corner TV is drawn in code.'}</p>
+  <h3>Music</h3><p>Sergei Rachmaninoff, Piano Concerto No. 2, second movement. Public domain recording from Musopen, via <a href="https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff_-_piano_concerto_no._2_in_c_minor,_op._18_-_ii._adagio_sostenuto.ogg">Wikimedia Commons</a>.</p>
+  <h3>Note</h3><p>Product and company names belong to their owners and are used only to describe the objects. This site is not affiliated with or endorsed by any company named. Design and code: Haoyuan Luo.</p>
+</footer>
+</main>
+<button id="tvdock" type="button" aria-label="Turn on the old TV in the corner"><canvas id="tvsmall" width="264" height="224"></canvas><span class="tag">Turn me on</span></button>
+<div id="tvroom" role="dialog" aria-modal="true" aria-label="Old TV" hidden><div class="tvcap" id="tvcap"></div><canvas id="tvbig"></canvas>
+  <div class="tvbar"><button type="button" id="tvPrev" aria-label="Previous channel">&#9664;&#9664;</button><button type="button" id="tvPause" aria-label="Pause">&#10074;&#10074;</button><button type="button" id="tvNext" aria-label="Next channel">&#9654;&#9654;</button><button type="button" id="tvOff" aria-label="Turn the TV off">&#10005;</button></div></div>
+<audio id="track" src="../../rach2-adagio.mp3" loop preload="none"></audio>`);
+
+/* ---------- marbled ground, the same recipe as the shelf ---------- */
+function drawBg(){
+  const c=$('bg'), W=c.width=innerWidth+48, H=c.height=innerHeight+48, x=c.getContext('2d');
+  const w=220,h=Math.max(60,Math.round(w*H/W)), o=document.createElement('canvas'); o.width=w;o.height=h;
+  const ox=o.getContext('2d'), im=ox.createImageData(w,h);
+  let s=7+I; const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  const G=Array.from({length:4096},rnd), g=(i,j)=>G[((i*73)^(j*151))&4095], sm=t=>t*t*(3-2*t);
+  const n2=(u,v)=>{const i=Math.floor(u),j=Math.floor(v),fu=sm(u-i),fv=sm(v-j); return (g(i,j)*(1-fu)+g(i+1,j)*fu)*(1-fv)+(g(i,j+1)*(1-fu)+g(i+1,j+1)*fu)*fv;};
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){ const u=i/26,v=j/26, q=n2(u,v)*2.2;
+    let f=.5*n2(u+q,v+q)+.27*n2(u*2.3+q,v*2.3)+.15*n2(u*5,v*5)+.08*n2(u*11,v*11);
+    let val=206+(f-.5)*90; const vein=Math.abs(f-.5); if(vein<.022) val-=70*(1-vein/.022); if(f<.36) val-=(0.36-f)*520;
+    val=Math.max(70,Math.min(248,val)); const k=(j*w+i)*4; im.data[k]=val;im.data[k+1]=val+1;im.data[k+2]=val+4;im.data[k+3]=255; }
+  ox.putImageData(im,0,0); x.imageSmoothingQuality='high'; x.drawImage(o,0,0,W,H);
+  x.fillStyle='rgba(236,238,242,.68)'; x.fillRect(0,0,W,H);
+  x.strokeStyle='#fff'; x.lineWidth=6; const m=Math.min(W,H); x.strokeRect(m*.05+24,m*.07+24,W-48-m*.1,H-48-m*.14);
+}
+drawBg(); addEventListener('resize',drawBg);
+addEventListener('pointermove',e=>{ const r=document.documentElement.style; r.setProperty('--px',((e.clientX/innerWidth-.5)*-18).toFixed(1)+'px'); r.setProperty('--py',((e.clientY/innerHeight-.5)*-18).toFixed(1)+'px'); mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5; });
+let mx=0,my=0;
+
+/* ---------- music, as on the shelf ---------- */
+const track=$('track'); let actx=null, wob=null, playing=false;
+function setMusic(on){ playing=on; $('mus').setAttribute('aria-pressed',on); const a=$('act');
+  if(a&&(id==='walkman'||id==='record')){ a.setAttribute('aria-pressed',on); $('actLab').textContent=on?'Stop':D.act; }
+  if(on){ track.preservesPitch=false; track.play().catch(()=>{}); if(!actx){ try{ actx=new AudioContext(); const s=actx.createMediaElementSource(track), lp=actx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=id==='record'?9000:7000; s.connect(lp).connect(actx.destination); }catch(e){} }
+    actx&&actx.resume(); clearInterval(wob); if(id==='walkman') wob=setInterval(()=>{ track.playbackRate=1+Math.sin(performance.now()/380)*.004+Math.sin(performance.now()/47)*.0015; },60);
+    if(id==='record'&&actx&&!crackle) crackle=startCrackle(); }
+  else { track.pause(); clearInterval(wob); track.playbackRate=1; if(crackle){ crackle.stop(); crackle=null; } } }
+let crackle=null;
+function startCrackle(){ const n=actx.createBufferSource(), b=actx.createBuffer(1,actx.sampleRate*2,actx.sampleRate), d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++) d[i]=Math.random()<.0009?(Math.random()*2-1)*.5:(Math.random()*2-1)*.008; n.buffer=b; n.loop=true; const gn=actx.createGain(); gn.gain.value=.5; n.connect(gn).connect(actx.destination); n.start(); return n; }
+$('mus').onclick=()=>setMusic(!playing);
+
+/* ---------- hero: a drawn object for four of them, a turning card for the rest ---------- */
+const hero=$('hero'), steps=[...$('steps').children];
+const heroP=()=>Math.min(1,Math.max(0,(scrollY-hero.offsetTop)/Math.max(1,hero.offsetHeight-innerHeight)));
+let model=null, renderer=null, scene=null, cam=null, root=null, shadow=null;
+if(has3d){
+  const cv=$('stage'); renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.25:1.6)); renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  scene=new THREE.Scene(); scene.environment=envFor(renderer);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x8090a0,.6)); const k=new THREE.DirectionalLight(0xffffff,1.6); k.position.set(-6,8,10); scene.add(k);
+  const r=new THREE.DirectionalLight(0xe6ffd0,.45); r.position.set(8,-3,-6); scene.add(r);
+  cam=new THREE.PerspectiveCamera(28,1,.1,200); cam.position.set(0,0,22);
+  model=buildModel(id,{photo:img('raw-tomorrow-then')}); root=new THREE.Group(); root.add(model.group); scene.add(root);
+  shadow=new THREE.Mesh(new THREE.CircleGeometry(3.2,48),new THREE.MeshBasicMaterial({color:0x0d1020,transparent:true,opacity:.13})); shadow.rotation.x=-Math.PI/2; scene.add(shadow);
+  const size=()=>{ renderer.setSize(innerWidth,innerHeight,false); cam.aspect=innerWidth/innerHeight; cam.updateProjectionMatrix(); }; size(); addEventListener('resize',size);
+}
+const act=$('act');
+if(act) act.onclick=()=>{ if(id==='walkman'||id==='record') setMusic(!playing); else if(id==='instant') model.again(); else if(id==='flip-phone'){ model.toggle(); const on=act.getAttribute('aria-pressed')!=='true'; act.setAttribute('aria-pressed',on); $('actLab').textContent=on?'Flip it open':D.act; } };
+
+let cardAng=0;
+function heroFrame(){
+  const p=heroP(); const th=model?model.steps:[0,.4,.62];
+  steps.forEach((li,i)=>li.classList.toggle('on',p>=th[i]&&!(p>=th[i+1])));
+  $('cue').style.opacity=p>.04?0:1; if(act) act.classList.toggle('ready',p>(model?th[th.length-1]:.6));
+  $('yN').classList.toggle('on',p>(model?th[th.length-1]-.1:.55));
+  if(model){
+    const hh=Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*cam.position.z, hw=hh*cam.aspect, s=small?(model.view.small||model.view.scale*.7):model.view.scale;
+    const out=ramp(scrollY,hero.offsetTop+hero.offsetHeight-innerHeight,hero.offsetTop+hero.offsetHeight-innerHeight*.2);
+    root.position.set(small?0:hw*.42,small?-hh*.42:-hh*.06+out*hh*1.4,0); root.scale.setScalar(s);
+    model.pose(p); model.group.rotation.x+=my*.08; model.group.rotation.y+=mx*.18; model.tick(1/60,playing,reduce);
+    shadow.position.set(root.position.x,root.position.y-3.2*s,0); shadow.scale.setScalar(s);
+    $('stage').style.opacity=(1-out).toFixed(3); if(out<1) renderer.render(scene,cam);
+  } else {
+    const flipT=ease(ramp(p,.4,.62)); const tgt=flipT*180; cardAng+=(tgt-cardAng)*(reduce?1:.14);
+    const card=$('card'), obj=$('obj'); obj.classList.toggle('now',cardAng>90);
+    let tx=0,ty=0,rz=0;
+    if(D.hero==='rise'){ ty=-ease(ramp(p,0,.38))*12; }
+    if(D.hero==='drift'){ tx=Math.sin(p*Math.PI)*-10; ty=-Math.sin(p*Math.PI*2)*3; rz=-6+p*8; const tr=$('trail'); tr.style.opacity=(p<.4?ramp(p,.02,.15):0).toFixed(2); }
+    if(D.hero==='stamp'){ $('stamp').style.opacity=(ramp(p,.1,.3)*(cardAng<90?1:0)).toFixed(2); }
+    if(D.hero==='glow'){ card.style.filter=`drop-shadow(0 0 ${(ramp(p,.05,.35)*40).toFixed(0)}px rgba(255,170,60,.55))`; }
+    card.style.transform=`translate(${tx}%,${ty}%) rotateZ(${rz}deg) rotateX(${(-my*10).toFixed(2)}deg) rotateY(${(cardAng+mx*16).toFixed(2)}deg)`;
+  }
+}
+
+/* ---------- compare slider ---------- */
+const sl=$('slider'); if(sl){ const inp=sl.querySelector('input'); inp.addEventListener('input',()=>sl.style.setProperty('--x',inp.value+'%')); }
+
+/* ---------- loop ---------- */
+function loop(){ heroFrame(); const H=document.documentElement.scrollHeight-innerHeight; $('prog').style.width=(scrollY/Math.max(1,H)*100).toFixed(2)+'%'; requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+
+/* ---------- the TV in the corner ---------- */
+const CH=[{k:'raw-'+id+'-then',h:`${D.y1}`,t:D.tp,c:D.ph.then}];
+if(id==='walkman') CH.unshift({k:'walkman/ad-1980',h:'January 1980',t:'A newspaper ad: a private stereo system you can carry in your pocket, $249 complete.',c:D.extra[0].slice(1)});
+(D.tv||[]).forEach(t=>CH.push({k:t[0],h:t[1],t:t[2],c:[t[2],t[3],t[4],t[5]]}));
+if(D.ph.now) CH.push({k:'raw-'+id+'-now',h:`${D.y2}`,t:D.np,c:D.ph.now}); else CH.push({draw:true,h:D.y2,t:'The cassette comes back as a picture that turns on a touch screen.'});
+function makeTV(){
+  const g=new THREE.Group(), wood=new THREE.MeshStandardMaterial({color:0x6b3f22,roughness:.55}), face=new THREE.MeshStandardMaterial({color:0x3a3632,roughness:.5,metalness:.4});
+  g.add(new THREE.Mesh(rbox(6.4,4.6,3.4,.3,.12),wood)); const fr=new THREE.Mesh(rbox(6.0,4.2,.2,.18,.05),face); fr.position.z=1.62; g.add(fr);
+  const u={tMap:{value:null},uTime:{value:0},uNoise:{value:0},uOn:{value:1}};
+  const scr=new THREE.Mesh(new THREE.PlaneGeometry(4.1,3.3),new THREE.ShaderMaterial({uniforms:u,vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+   fragmentShader:`uniform sampler2D tMap;uniform float uTime,uNoise,uOn;varying vec2 vUv;float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+uTime*43.)*43758.5453);}
+   void main(){vec2 c=vUv-.5;float r=dot(c,c);vec2 uv=.5+c*(1.+.22*r);vec2 q=abs(c)-vec2(.4);if(length(max(q,0.))>.1||uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.){gl_FragColor=vec4(0.,0.,0.,1.);return;}
+   float o=.0028+.002*uNoise;vec3 col=vec3(texture2D(tMap,uv+vec2(o,0.)).r,texture2D(tMap,uv).g,texture2D(tMap,uv-vec2(o,0.)).b);
+   col*=.86+.14*sin(uv.y*900.);col+=(h(uv*vec2(320.,240.))-.5)*(.07+uNoise*.9);col*=1.-r*1.25;col*=.96+.04*sin(uTime*60.);gl_FragColor=vec4(mix(vec3(0.),col,uOn),1.);}`}));
+  scr.position.set(-.75,0,1.74); g.add(scr);
+  const bz=new THREE.Mesh(rbox(4.6,3.8,.22,.5,.06,hole(4.06,3.26,.42)),new THREE.MeshStandardMaterial({color:0x2a2724,roughness:.4,metalness:.5})); bz.position.set(-.75,0,1.8); g.add(bz);
+  [.9,-.1].forEach(y=>{ const k=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.24,24),new THREE.MeshStandardMaterial({color:0xd7d2c6,metalness:.6,roughness:.3})); k.rotation.x=Math.PI/2; k.position.set(2.15,y,1.8); g.add(k); });
+  for(let i=0;i<6;i++){ const s=new THREE.Mesh(new THREE.BoxGeometry(.9,.05,.05),new THREE.MeshStandardMaterial({color:0x1b1916})); s.position.set(2.15,-1-.16*i,1.75); g.add(s); }
+  [0,1].forEach(i=>{ const a=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1.8,6),new THREE.MeshStandardMaterial({color:0xcfd3da,metalness:.9,roughness:.2})); a.position.set(i?.8:-.05,2.95,0); a.rotation.z=i?-.5:.5; g.add(a); });
+  [-2.6,2.6].forEach(x=>{ const l=new THREE.Mesh(new THREE.CylinderGeometry(.09,.06,1.3,8),wood); l.position.set(x,-2.8,.8); l.rotation.z=x<0?.25:-.25; g.add(l); });
+  return {g,u};
+}
+const tvC=document.createElement('canvas'); tvC.width=640; tvC.height=480; const tvX=tvC.getContext('2d'); const tvTex=new THREE.CanvasTexture(tvC); tvTex.colorSpace=THREE.SRGBColorSpace;
+const imgs={}; const getImg=k=>imgs[k]||(imgs[k]=Object.assign(new Image(),{src:img(k)}));
+function drawChan(c,t){ const x=tvX; x.fillStyle='#14110e'; x.fillRect(0,0,640,480);
+  if(c.draw){ x.fillStyle='#e9dfc4'; x.fillRect(150,150,340,190); x.fillStyle='#ff5b14'; x.fillRect(150,150,340,40);
+    [230,410].forEach((cx,j)=>{ x.save(); x.translate(cx,265); x.rotate(t*1.6*(j?1:1.2)); x.fillStyle='#14171c'; x.beginPath(); x.arc(0,0,44,0,7); x.fill(); x.fillStyle='#e9dfc4'; for(let s=0;s<6;s++){ x.rotate(Math.PI/3); x.fillRect(-4,-24,8,14); } x.restore(); }); }
+  else { const im=getImg(c.k); if(im.complete&&im.naturalWidth){ const s=Math.min(640/im.naturalWidth,480/im.naturalHeight)*(1+.04*Math.sin(t*.4)); const w=im.naturalWidth*s,h=im.naturalHeight*s; x.drawImage(im,(640-w)/2,(480-h)/2,w,h); } }
+  tvTex.needsUpdate=true; }
+function tvR(cv,w,h){ const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}); r.setPixelRatio(Math.min(devicePixelRatio,1.5)); r.setSize(w,h,false); r.outputColorSpace=THREE.SRGBColorSpace;
+  const sc=new THREE.Scene(); sc.environment=envFor(r); sc.add(new THREE.HemisphereLight(0xfff2e0,0x302018,.9)); const d=new THREE.DirectionalLight(0xffffff,1.4); d.position.set(-4,6,8); sc.add(d);
+  const tv=makeTV(); tv.u.tMap.value=tvTex; sc.add(tv.g); const c=new THREE.PerspectiveCamera(30,w/h,.1,100); c.position.set(0,.4,19); return {r,sc,tv,c}; }
+const tvS=tvR($('tvsmall'),264,224); tvS.tv.u.uNoise.value=.5;
+let tvB=null, tvOn=false, ch=0, chT=0, paused=false, noise=0, lastS=0;
+function setChan(i){ ch=(i+CH.length)%CH.length; chT=performance.now(); noise=1; const c=CH[ch];
+  $('tvcap').innerHTML=`<b>${esc(D.t)} &middot; ${esc(c.h)}</b><span>${esc(c.t)}</span><small>${c.c?`${esc(c.c[1])}, ${esc(c.c[2])}`:'Drawn for this site'}</small>`; }
+function tvLoop(now){ const t=now/1000;
+  if(!tvOn){ if(now-lastS>50){ lastS=now; drawChan(CH[CH.length-1],t); tvS.tv.u.uTime.value=t; tvS.tv.g.rotation.y=.35+Math.sin(t*.7)*.06; tvS.r.render(tvS.sc,tvS.c); } }
+  else { if(!paused&&now-chT>7000) setChan(ch+1); drawChan(CH[ch],t); noise*=.9; const u=tvB.tv.u; u.uTime.value=t; u.uNoise.value=noise; u.uOn.value=Math.min(1,u.uOn.value+.05); tvB.r.render(tvB.sc,tvB.c); }
+  requestAnimationFrame(tvLoop); }
+function tvOpen(){ const room=$('tvroom'); room.hidden=false; requestAnimationFrame(()=>room.classList.add('on')); tvOn=true;
+  if(!tvB){ const r=$('tvbig').getBoundingClientRect(); tvB=tvR($('tvbig'),Math.max(320,r.width),Math.max(240,r.height)); tvB.c.position.set(-.5,1,15.5); tvB.c.lookAt(-.5,.3,0); }
+  tvB.tv.u.uOn.value=0; setChan(0); $('tvOff').focus(); }
+function tvClose(){ $('tvroom').classList.remove('on'); tvOn=false; setTimeout(()=>{$('tvroom').hidden=true;},450); $('tvdock').focus(); }
+$('tvdock').onclick=tvOpen; $('tvOff').onclick=tvClose; $('tvNext').onclick=()=>setChan(ch+1); $('tvPrev').onclick=()=>setChan(ch-1);
+$('tvPause').onclick=()=>{ paused=!paused; $('tvPause').innerHTML=paused?'&#9654;':'&#10074;&#10074;'; $('tvPause').setAttribute('aria-label',paused?'Play':'Pause'); };
+addEventListener('keydown',e=>{ if(!tvOn) return; if(e.key==='Escape') tvClose(); if(e.key==='ArrowRight') setChan(ch+1); if(e.key==='ArrowLeft') setChan(ch-1);
+  if(e.key==='Tab'){ const f=[...$('tvroom').querySelectorAll('button')]; const i=f.indexOf(document.activeElement); if(e.shiftKey&&i<=0){ e.preventDefault(); f[f.length-1].focus(); } else if(!e.shiftKey&&i===f.length-1){ e.preventDefault(); f[0].focus(); } } });
+addEventListener('resize',()=>{ if(tvB){ const r=$('tvbig').getBoundingClientRect(); tvB.r.setSize(r.width,r.height,false); tvB.c.aspect=r.width/r.height; tvB.c.updateProjectionMatrix(); } });
+requestAnimationFrame(tvLoop);

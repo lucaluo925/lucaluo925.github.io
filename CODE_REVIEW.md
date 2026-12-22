@@ -301,3 +301,25 @@ Not verified
 - Frame rate on a real phone GPU. The pixel ratio is capped at 1.25 on narrow screens.
 - The TV room has no focus trap; Escape and the X button close it.
 - Model years: WM-F15 and WM-41 dates conflict between sources, so they appear in the gallery without a year.
+
+## 2026-12-22 · then-again/: one scroll page per object, course material removed
+
+Reviewed with `ocr delegate` (workspace mode, default rule group), 16 reviewable files: `then-again/o/story.js`, `o/models.js`, `o/story.css`, nine `o/<id>/index.html` stubs, `then-again/index.html`, `then-again/walkman/index.html`, `then-again.html`, `projects.html`.
+
+Changed
+- New `o/`: one engine (`story.js`) builds each object page from a data table; each `o/<id>/index.html` only sets `data-id`. Page order: hero (pinned scroll), "In its time", "Brought back" with a three-row comparison, drag-to-compare slider (when both photos exist), darkroom hand-off, previous/next, sources and picture credits. Same marbled ground, corner buttons, halo, halftone blue and lime as the shelf.
+- Hero: four objects are drawn in three.js (`models.js`: cassette player, turntable, instant camera, flip phone) and act on scroll; the other five use the shelf's turning card with one motion each (tilt, date stamp, rise, glow, drift). A corner TV with a CRT shader is on every page.
+- Main site: shelf objects and old `#<id>` links go to `o/<id>/`. `#machine/<look>/<id>` opens the darkroom with that object's photo (`dkOpenFrom`). Removed the pattern, argument and readings pages, the readings data and grid, `drawPattern`, the per-case reading and question, the works cited and the course credit. All object text rewritten. Credits page: facts list kept and extended, an ownership note for product names added.
+- `walkman/` is now a redirect to `o/walkman/`.
+- Portfolio page `then-again.html` and `projects.html`: dropped "CDM 002", the findings section that came from the class analysis and the 8-of-8 counts; facts now say 9 objects and 4 3D models; "How it was made" says the first version was a two-person class project with Katherine Liao and that this version was rebuilt solo.
+
+Fixed during review
+- `dkOpenFrom` read `r.ok` when an object has no photo (`r` null). Guarded.
+- Unused `Date` in the flip phone screen.
+
+Checked
+- `node --check` on all scripts. Headless Chromium (SwiftShader): all nine pages at 1440×900, three at 390×844, shelf click goes to the object page, `#walkman` redirects, `#machine/1977/walkman` opens the darkroom with the 1979 player photo and the 1977 preset, credits, timeline and menu render. No page errors; the only console error is the missing favicon.
+
+Not verified
+- Frame rate on real phones.
+- The instant camera's print uses the 1955 rocket photo from the Tomorrowland object as its picture, by choice.

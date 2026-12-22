@@ -559,7 +559,7 @@ label.btn{display:inline-block}
 <div class="corner l">
   <a class="ic" id="home" href="#shelf" aria-label="Back to all objects" title="All objects" hidden>
     <svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></a>
-  <a class="hud" id="hud" href="#pattern" hidden title="See the pattern"><b id="hudScore">0</b><span id="hudCount">0 / 8</span></a>
+  <a class="hud" id="hud" href="#timeline" hidden title="Timeline"><b id="hudScore">0</b><span id="hudCount">0 / 8</span></a>
 </div>
 <div class="corner r">
   <button class="ic" id="mus" aria-pressed="false" aria-label="Music: Rachmaninoff, Piano Concerto No. 2, second movement" title="Music: Rachmaninoff, Piano Concerto No. 2, II">
@@ -576,13 +576,10 @@ label.btn{display:inline-block}
     <a href="#shelf"><small>01</small>Objects</a>
     <a href="#machine"><small>02</small>The darkroom</a>
     <a href="#timeline"><small>03</small>Timeline</a>
-    <a href="#pattern"><small>04</small>The pattern</a>
-    <a href="#argument"><small>05</small>The argument</a>
-    <a href="#readings"><small>06</small>Three readings</a>
-    <a href="#sources"><small>07</small>Sources and credits</a>
+    <a href="#sources"><small>04</small>Credits</a>
   </nav>
   <div class="mside">
-    <div class="lab">Cases</div>
+    <div class="lab">Objects</div>
     <div id="mcases"></div>
   </div>
 </div>
@@ -593,7 +590,7 @@ label.btn{display:inline-block}
   <div class="reel then" id="reelThen" aria-hidden="true"></div>
   <div class="gate">
     <div class="gate-l">
-      <div class="eyebrow">CDM 002 &middot; Fall 2026 &middot; Katherine Liao and Haoyuan Luo</div>
+      <div class="eyebrow">Nine objects &middot; one darkroom</div>
       <h2 id="introTitle" aria-label="Then, Again"></h2>
     </div>
     <div class="gate-r">
@@ -653,8 +650,6 @@ label.btn{display:inline-block}
       </a>
       <div class="after" id="after">
         <details name="more"><summary>Look closer</summary><p id="pLook"></p></details>
-        <details name="more"><summary>The reading</summary><p id="p3"></p></details>
-        <details name="more"><summary>A question, and one answer</summary><p class="ask" id="pQ"></p><p class="ans"><b>One answer</b><span id="pA"></span></p></details>
       </div>
       <nav class="pager" aria-label="Cases">
         <a class="btn" id="prev" href="#shelf">Previous</a>
@@ -749,63 +744,15 @@ label.btn{display:inline-block}
     <div class="tl" id="tl"></div>
     <div class="tlaxis" id="tlAxis"></div>
     <p class="note2">Rows marked with a decade use the middle of that decade. The flying car has no green dot because it never returned as a car.</p>
-    <nav class="pager"><a class="btn solid" href="#pattern">The pattern</a><a class="btn" href="#shelf">All objects</a></nav>
-  </div>
-</section>
-
-<section class="page" id="pattern" hidden>
-  <div class="sheet wide">
-    <div class="eyebrow">The pattern</div>
-    <h1>Keep the look. Change what is inside.</h1>
-    <p class="lede2">Every comeback on this site involved the same two decisions. What happens to the look, and what happens to the part that did the work.</p>
-    <div class="score" id="ptScore" hidden></div>
-    <div class="bars" id="ptBars"></div>
-    <div class="tablewrap"><table class="credits" id="ptTable"></table></div>
-    <p>Jameson calls this move pastiche, an old style copied with no joke in it (64). The table shows how regular it is. The surface survives because people recognise it. The working part goes because a newer one is cheaper or easier to sell.</p>
-    <nav class="pager"><a class="btn solid" href="#argument">Read the argument</a><a class="btn" href="#shelf">All objects</a></nav>
-  </div>
-</section>
-
-<section class="page" id="argument" hidden>
-  <div class="sheet">
-    <div class="eyebrow">The argument</div>
-    <h1>How retro design turns the past into something to sell</h1>
-    <p class="lede2">People in the past kept drawing the future. People now keep buying back the past. This page explains how the two are connected.</p>
-    <h2>A future that became a picture</h2>
-    <p>Mid-century magazines promised flying cars and helpful robots. We are still in traffic. When we look at those drawings today, they no longer tell us what is coming. They show us how an earlier generation pictured tomorrow. Jameson says the past now reaches us as a collection of images (66). A design that once pointed forward becomes one of those images, and people call the result retro-futuristic.</p>
-    <h2>The cycle</h2>
-    <p>Older generations looked forward. Many people now look back, often through new technology. Berman describes modern life as “a maelstrom of perpetual disintegration and renewal” (15). The printed date on a film photo is a small example. It was a new feature once. Phone cameras replaced it, and then apps brought it back as an effect. The object went away, but its look returned inside the thing that replaced it. Berman also suggests that going back can be a way to go forward (36).</p>
-    <h2>Why companies want it</h2>
-    <p>Products turn over fast, and a company has to keep offering something that feels fresh. Jameson argues that companies need a steady supply of goods that seem new, which gives design an economic job (56). A design does not have to be new to do that job. It only has to be uncommon in daily life. A shape from decades ago can still be presented as a new release. Jameson’s word for this kind of borrowing is pastiche, a copy of an older style with no joke in it (64).</p>
-    <h2>Who it is for</h2>
-    <p>Retro products can look alike, yet small differences make them appeal to different buyers. Adorno and Horkheimer argue that such differences help companies sort people into groups, even when the products follow one formula (97). One buyer wants the real film camera. Another only wants the film look on a phone. The authors also doubt that companies simply give people what they already want (95). Seeing familiar products again and again shapes what people expect. Companies then point to that expectation as the reason to make more.</p>
-    <h2>What this site shows</h2>
-    <p>Each object here has two sides. Turn one over and you move from its own time to the year it was sold again. In the cases we studied, memories of the past return as products, and companies earn new value from them. The culture industry does not only sell nostalgia. It helps create the wish for it. This habit is older than the phone filter. <i>Happy Days</i> was made in 1974 and set in the 1950s, so viewers were already buying back an earlier decade more than fifty years ago.</p>
-    <nav class="pager"><a class="btn solid" href="#readings">Three readings</a><a class="btn" href="#timeline">Timeline</a><a class="btn" href="#shelf">All objects</a></nav>
-  </div>
-</section>
-
-<section class="page" id="readings" hidden>
-  <div class="sheet wide">
-    <div class="eyebrow">Three readings</div>
-    <h1>The ideas behind the cases</h1>
-    <p class="lede2">Every case on this site ends with one course reading. Here they are in one place, with the cases that use them.</p>
-    <div class="rgrid" id="rgrid"></div>
-    <nav class="pager"><a class="btn solid" href="#sources">Sources and credits</a><a class="btn" href="#shelf">All objects</a></nav>
+    <nav class="pager"><a class="btn solid" href="#machine">Open the darkroom</a><a class="btn" href="#shelf">All objects</a></nav>
   </div>
 </section>
 
 <section class="page" id="sources" hidden>
   <div class="sheet">
-    <div class="eyebrow">Sources and credits</div>
+    <div class="eyebrow">Credits</div>
     <h1>Where everything comes from</h1>
-    <h2>Works cited</h2>
-    <ul class="cite">
-      <li>Adorno, Theodor W., and Max Horkheimer. “The Culture Industry: Enlightenment as Mass Deception.” <i>Dialectic of Enlightenment: Philosophical Fragments</i>, edited by Gunzelin Schmid Noerr, translated by Edmund Jephcott, Stanford University Press, 2002, pp. 94–136.</li>
-      <li>Berman, Marshall. <i>All That Is Solid Melts into Air: The Experience of Modernity</i>. Simon and Schuster, 1982.</li>
-      <li>Jameson, Fredric. “Postmodernism, or The Cultural Logic of Late Capitalism.” <i>New Left Review</i>, no. 146, 1984, pp. 53–92.</li>
-    </ul>
-    <h2>Facts in the cases</h2>
+    <h2>Facts on the object pages</h2>
     <ul>
       <li><a href="https://en.wikipedia.org/wiki/NES_Classic_Edition">Wikipedia, NES Classic Edition</a></li>
       <li><a href="https://touringplans.com/disneyland/lands/tomorrowland">TouringPlans, Tomorrowland at Disneyland</a></li>
@@ -814,6 +761,9 @@ label.btn{display:inline-block}
       <li><a href="https://www.cbsnews.com/news/vinyl-record-sales-top-cds-first-time-since-1987">CBS News, vinyl record sales top CDs</a></li>
       <li><a href="https://www.dezeen.com/2017/09/19/polaroid-originals-pays-homage-iconic-cameras-ever-created-photography-visual-identity/amp/">Dezeen, Polaroid Originals</a></li>
       <li><a href="https://www.itpro.com/mobile-phones/34820/motorola-gives-the-iconic-razr-a-stunning-2019-redesign">IT Pro, the 2019 Motorola Razr</a></li>
+      <li><a href="https://time.com/archive/6914756/the-walkman/">Time, The Walkman, 2009</a></li>
+      <li><a href="https://www.networkworld.com/article/784038/wireless-happy-birthday-the-walkman-turns-30.html">Network World, the Walkman turns 30</a></li>
+      <li><a href="https://www.sony.com.hk/press/pdf/20191126_2_e.pdf">Sony Hong Kong press release on the NW-A100TPS, 2019</a></li>
     </ul>
     <h2>Images</h2>
     <div class="tablewrap"><table class="credits" id="credits"></table></div>
@@ -822,8 +772,8 @@ label.btn{display:inline-block}
       <p>Sergei Rachmaninoff, Piano Concerto No. 2 in C minor, Op. 18, second movement (Adagio sostenuto). Public domain recording from Musopen, by way of <a href="https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff_-_piano_concerto_no._2_in_c_minor,_op._18_-_ii._adagio_sostenuto.ogg">Wikimedia Commons</a>.</p>
     </div>
     <h2>Made by</h2>
-    <p><a href="../then-again.html">About this project</a>. Katherine Liao and Haoyuan Luo. CDM 002 A04, Professor Finn Brunton, UC Davis, Fall 2026.</p>
-    <p>Katherine Liao researched the eight cases and wrote the project's text. Haoyuan Luo designed and coded the website, including the darkroom photo filter. He later added the ninth case, the cassette player, with its own scroll page.</p>
+    <p>Design, code and text: Haoyuan Luo. <a href="../then-again.html">About this project</a>.</p>
+    <p>Product and company names belong to their owners and are used only to describe the objects. This site is not affiliated with or endorsed by any company named.</p>
     <p>Photos were cut out and recoloured for this site. Where a photo carries a share-alike licence, our changed version is offered under the same licence.</p>
     <h2>How it was built</h2>
     <p>One page of HTML, CSS and JavaScript with no framework. The darkroom changes your photo pixel by pixel on a canvas, in your own browser. Its two steps, film first and then the print, follow the idea behind <a href="https://github.com/andreavolpato/spektrafilm">spektrafilm</a> by Andrea Volpato and the <a href="https://github.com/JamesQiu2005/SpektraLab">SpektraLab</a> app. The colour of every film look is computed in this page. Light is followed through 81 wavelengths, first into the film and then through the enlarger onto the paper, using the spektrafilm film and paper profiles that Andrea Volpato publishes under CC BY-SA 4.0. The four black and white films and the Multigrade paper are profiles the SpektraLab project traced from the makers' data sheets. We wrote our own simplified version of the calculation, so the results are close to the real engine but not identical. Grain and halation use the particle sizes and reflection strengths that spektrafilm sets for each film, scaled to the size of the frame.</p>
@@ -839,116 +789,78 @@ const CASES = [
  {id:'console', title:'The box under the TV', y1:'1985', y2:'2016',
   then:`<g class="bp"><rect x="22" y="52" width="156" height="46" rx="3"/><path d="M22 68H178"/><rect x="34" y="57" width="84" height="8" rx="1"/><rect x="34" y="78" width="20" height="8"/><rect x="60" y="78" width="20" height="8"/><circle cx="140" cy="82" r="5"/><circle cx="158" cy="82" r="5"/><rect x="62" y="116" width="76" height="28" rx="3"/><path d="M74 130h12M80 124v12"/><circle cx="112" cy="130" r="4"/><circle cx="126" cy="130" r="4"/><path d="M100 116C100 104 140 104 140 88"/><path class="dim" d="M22 40H178M22 36v8M178 36v8"/></g>`,
   now:`<ellipse cx="100" cy="120" rx="64" ry="6" fill="#c5cbd4"/><path d="M148 90h14c12 0 12 32 0 32h-8" fill="none" stroke="#14171c" stroke-width="3"/><rect x="142" y="117" width="14" height="10" rx="1" fill="#14171c"/><rect x="52" y="70" width="96" height="42" rx="3" fill="#d6d8de"/><rect x="52" y="70" width="96" height="14" rx="3" fill="#f6f6f8"/><rect x="52" y="96" width="96" height="16" fill="#3b3d45"/><rect x="60" y="101" width="14" height="6" fill="#d8322b"/><rect x="78" y="101" width="14" height="6" fill="#8b8e98"/><circle cx="124" cy="104" r="3.5" fill="#14171c"/><circle cx="136" cy="104" r="3.5" fill="#14171c"/>${TAG(58,58,'$59.99')}`,
-  l1:'In its time', p1:'Nintendo sold the Entertainment System in North America from 1985. Families plugged it into the living room TV. Each game came on its own cartridge, and you bought them one at a time.',
-  l2:'Brought back', p2:'In November 2016 Nintendo put the same look into a box that fits in one hand. The NES Classic Edition cost $59.99 and came with 30 games built in. It plugs into a modern TV with HDMI and takes no cartridges. Stores sold out almost at once.',
-  p3:'Jameson writes that companies need a steady supply of goods that seem new (56). The Classic is an old design, but for a younger buyer it is a new release. Adorno and Horkheimer add that small differences sort buyers into groups (97). One group keeps the 1985 machine. Another group only wants the look on a shelf.'},
+  l1:'In its time', p1:'Nintendo’s Entertainment System reached North American living rooms in 1985. It sat under the TV, and every game was a separate cartridge you bought and pushed into the front.',
+  l2:'Brought back', p2:'In November 2016 the same grey box returned small enough to hold in one hand. The NES Classic Edition cost $59.99, came with 30 games built in and connected over HDMI. It sold out almost as soon as it reached shops.',},
  {id:'camera', title:'The date in the corner', y1:'1990s', y2:'2018',
   then:`<g class="bp"><rect x="30" y="48" width="140" height="82" rx="8"/><path d="M30 66H170"/><circle cx="104" cy="96" r="26"/><circle cx="104" cy="96" r="16"/><circle cx="104" cy="96" r="6"/><rect x="40" y="53" width="30" height="9" rx="1"/><rect x="128" y="53" width="22" height="9" rx="1"/><rect x="48" y="41" width="20" height="7" rx="2"/><rect x="38" y="112" width="34" height="11" rx="1"/><path class="dim" d="M43 115v5M48 115v5M56 115v5M61 115v5M67 115v5M30 142H170M30 138v8M170 138v8"/></g>`,
   now:`<ellipse cx="100" cy="154" rx="46" ry="4" fill="#c5cbd4"/><rect x="62" y="10" width="76" height="140" rx="12" fill="#14171c"/><rect x="67" y="16" width="66" height="128" rx="8" fill="url(#gPhoto)"/><circle cx="112" cy="84" r="13" fill="#ffe2a8"/><path d="M67 112c14-12 24-6 34-2s20-10 32-4v30a8 8 0 0 1-8 8H75a8 8 0 0 1-8-8z" fill="#1f4f58"/><rect x="67" y="16" width="30" height="128" rx="8" fill="url(#gLeak)"/><text x="128" y="138" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="7.5" fill="#ff8a1f">'98 11 12</text>${TAG(60,24,'FREE')}`,
-  l1:'In its time', p1:'Compact film cameras could print the date in orange in the corner of each photo. It was a record, so you knew when a picture was taken. Light leaks and grain were faults that people tried to avoid.',
-  l2:'Brought back', p2:'By 2018 phone apps like Huji Cam were adding those faults on purpose. The app puts grain, light leaks and an orange date on a phone photo. Its date stamp says 1998 by default.',
-  p3:'Jameson calls this pastiche. It copies an older style without making fun of it (64). The app has no film inside. It borrows the look and uses it for a new purpose, which is a photo to post tonight. Many people who use it were born after film cameras left daily life. They miss a look they never lived with, because it reaches them only as an image (66).'},
+  l1:'In its time', p1:'Compact film cameras could print the date in orange in the corner of each picture. It was a record of the day. Grain and light leaks were mistakes people tried to avoid.',
+  l2:'Brought back', p2:'By 2018 phone apps such as Huji Cam were adding grain, light leaks and an orange date on purpose. The app’s stamp reads 1998 unless you change it.',},
  {id:'tomorrow', title:'Tomorrow, rebuilt', y1:'1955', y2:'1998',
   then:`<g class="bp"><path d="M100 18C114 40 116 78 112 112H88C84 78 86 40 100 18Z"/><path d="M88 96L72 124H90M112 96L128 124H110"/><circle cx="100" cy="58" r="7"/><circle cx="158" cy="38" r="12"/><ellipse cx="158" cy="38" rx="22" ry="5"/><path d="M14 146C60 128 140 128 186 146"/><rect x="30" y="124" width="36" height="10" rx="5" transform="rotate(-11 48 129)"/><path class="dim" d="M94 114v12M100 114v18M106 114v12"/></g>`,
   now:`<ellipse cx="100" cy="130" rx="50" ry="5" fill="#c5cbd4"/><circle cx="150" cy="62" r="15" fill="none" stroke="#b8862f" stroke-width="7" stroke-dasharray="4.5 3.4"/><circle cx="150" cy="62" r="6" fill="#7a4a1c"/><circle cx="170" cy="88" r="9" fill="none" stroke="#8a5a22" stroke-width="5" stroke-dasharray="3.4 2.6"/><path d="M88 96L72 124H90ZM112 96L128 124H110Z" fill="#7a4a1c"/><path d="M100 18C114 40 116 78 112 112H88C84 78 86 40 100 18Z" fill="url(#gBronze)"/><circle cx="100" cy="58" r="7" fill="#f6dc92" stroke="#7a4a1c" stroke-width="2.5"/><path d="M90 84h20M89 92h22" stroke="#7a4a1c" stroke-width="1.5"/><g transform="rotate(-9 46 112)"><rect x="22" y="100" width="50" height="24" rx="2" fill="#f6f6f8" stroke="#14171c" stroke-width="1.2"/><path d="M58 100v24" stroke="#14171c" stroke-width="1" stroke-dasharray="2 2"/><path d="M28 108h22M28 114h16" stroke="#14171c" stroke-width="1.6"/></g>${TAG(58,44,'')}`,
-  l1:'In its time', p1:'Tomorrowland opened with Disneyland in July 1955. It was built to show the year 1986, with rockets and new machines. Visitors came to see how they might live one day.',
-  l2:'Brought back', p2:'The real future kept catching up, so the park kept rebuilding. In 1998 Disneyland stopped guessing. The new Tomorrowland used bronze and gold and took its look from Jules Verne. An old picture of the future became the attraction.',
-  p3:'Berman describes modern life as “a maelstrom of perpetual disintegration and renewal” (15). Tomorrowland is a small case of it. Each version goes out of date and a new one is built on the same ground. By 1998 the new version was made from old ideas of tomorrow.'},
+  l1:'In its time', p1:'Tomorrowland opened with Disneyland in July 1955. Its rockets and machines showed visitors how they might live in 1986.',
+  l2:'Brought back', p2:'The real future kept overtaking it, so the land was rebuilt again and again. The 1998 version stopped guessing and dressed itself in bronze and gold, after the novels of Jules Verne.',},
  {id:'television', title:'Already looking back', y1:'1950s', y2:'1974',
   then:`<g class="bp"><path d="M66 144V60a34 34 0 0 1 68 0v84Z"/><path d="M78 96V62a22 22 0 0 1 44 0v34Z"/><circle cx="100" cy="70" r="14"/><circle cx="100" cy="70" r="3"/><rect x="78" y="104" width="44" height="30" rx="2"/><path class="dim" d="M86 104v30M94 104v30M102 104v30M110 104v30"/><path d="M56 144H144"/><path d="M150 52V36l12-3v16"/><circle cx="147" cy="52" r="3"/><circle cx="159" cy="49" r="3"/></g>`,
   now:`<ellipse cx="100" cy="150" rx="70" ry="5" fill="#c5cbd4"/><path d="M100 36L76 8M100 36L126 8" stroke="#14171c" stroke-width="2"/><path d="M48 130l-8 18M152 130l8 18" stroke="#14171c" stroke-width="4"/><rect x="28" y="36" width="144" height="96" rx="7" fill="#8a5a33"/><rect x="28" y="36" width="144" height="10" rx="5" fill="#a87545"/><rect x="38" y="46" width="96" height="76" rx="12" fill="#1b2b3d"/><path d="M74 112V84a12 12 0 0 1 24 0v28Z" fill="#ffb84a"/><circle cx="86" cy="86" r="6" fill="#1b2b3d"/><rect x="79" y="97" width="14" height="11" fill="#d8322b"/><path d="M40 62H132M40 78H132M40 94H132M40 110H132" stroke="#fff" stroke-opacity=".12" stroke-width="2"/><circle cx="153" cy="64" r="9" fill="#e2d2ae"/><circle cx="153" cy="90" r="9" fill="#e2d2ae"/><path d="M153 57v7M153 83v7" stroke="#14171c" stroke-width="2"/><path d="M144 108h18M144 113h18M144 118h18" stroke="#5b3a1f" stroke-width="2"/>`,
-  l1:'The 1950s', p1:'A jukebox in a diner was an ordinary thing in the 1950s. Teenagers put in a coin and picked a song. Nobody treated it as a symbol.',
-  l2:'Brought back, in 1974', p2:'Happy Days started on ABC in January 1974 and ran until 1984. It was set in Milwaukee in the 1950s. The show reached viewers during Watergate and gave them an easier decade to visit.',
-  p3:'This case shows that looking back is not a new habit. Adorno and Horkheimer doubt the claim that companies only give audiences what they already want (95). A show like this teaches people to want the 1950s. Then that demand becomes a reason to make more.'},
+  l1:'The 1950s', p1:'In the 1950s a jukebox in a diner was an everyday thing. You dropped in a coin and picked a record.',
+  l2:'Brought back, in 1974', p2:'Happy Days began on ABC in January 1974 and ran until 1984. It was set in 1950s Milwaukee and gave viewers in the Watergate years a calmer decade to visit each week.',},
  {id:'flying-car', title:'The car that never came', y1:'1950s', y2:'Today',
   then:`<g class="bp"><path d="M24 96C30 78 60 72 84 70C96 52 132 50 146 70C166 72 182 82 180 96C178 106 40 108 24 96Z"/><path d="M88 70C98 58 128 56 140 70"/><path d="M150 71L176 52L172 80"/><circle cx="36" cy="90" r="4"/><ellipse cx="62" cy="106" rx="16" ry="4"/><ellipse cx="140" cy="106" rx="16" ry="4"/><path class="dim" d="M54 116v12M62 116v18M70 116v12M132 116v12M140 116v18M148 116v12"/></g>`,
   now:`<rect x="40" y="18" width="128" height="134" fill="#c5cbd4"/><rect x="34" y="12" width="128" height="134" fill="#14171c"/><rect x="42" y="20" width="112" height="118" fill="#f1e6c8"/><circle cx="118" cy="56" r="24" fill="#ff5b14"/><g transform="translate(44 38) scale(.56)"><path d="M24 96C30 78 60 72 84 70C96 52 132 50 146 70C166 72 182 82 180 96C178 106 40 108 24 96Z" fill="#1f7f86"/><path d="M88 70C98 58 128 56 140 70Z" fill="#cdeeff"/><path d="M150 71L176 52L172 80Z" fill="#14575c"/></g><path d="M42 138v-22h10v-12h8v18h8v-26h10v30h12v-14h8v20h10v-34h10v28h8v-12h10v18h8v-10h10v16Z" fill="#14171c"/>${TAG(44,22,'')}`,
-  l1:'In its time', p1:'Mid-century magazines drew a flying car for every family. The pictures helped people imagine a life with no traffic. They looked like a plan.',
-  l2:'Brought back', p2:'We are still in traffic. The flying car is now sold as a poster or a toy. People buy the picture because it looks like the future their grandparents expected.',
-  p3:'Jameson says the past now reaches us as a collection of images (66). The flying car is one of them. It no longer tells us what will happen. It tells us what people once hoped for, and that is the retro-futuristic look.'}
+  l1:'In its time', p1:'Mid-century magazines kept drawing flying cars for ordinary families. The pictures looked like a plan for a life without traffic.',
+  l2:'Brought back', p2:'The traffic stayed. Today the flying car is sold as a poster or a tin toy, and people buy it because it looks like the future their grandparents were promised.',}
  ,{id:'record', title:'The record that came back', y1:'1970s', y2:'2022',
   then:`<g class="bp"><rect x="24" y="36" width="152" height="100" rx="6"/><circle cx="88" cy="86" r="40"/><circle cx="88" cy="86" r="26" class="dim"/><circle cx="88" cy="86" r="13"/><circle cx="88" cy="86" r="2.5"/><circle cx="152" cy="52" r="7"/><path d="M152 52V94L120 108"/><rect x="112" y="104" width="12" height="8" rx="1" transform="rotate(-24 118 108)"/><circle cx="146" cy="122" r="5"/><circle cx="162" cy="122" r="5"/></g>`,
   now:`<ellipse cx="100" cy="142" rx="72" ry="5" fill="#c5cbd4"/><circle cx="132" cy="80" r="50" fill="#14171c"/><circle cx="132" cy="80" r="38" fill="none" stroke="#4a4d57" stroke-width="1"/><circle cx="132" cy="80" r="28" fill="none" stroke="#4a4d57" stroke-width="1"/><circle cx="132" cy="80" r="15" fill="#d8322b"/><circle cx="132" cy="80" r="2.5" fill="#f6f6f8"/><rect x="22" y="28" width="104" height="104" fill="#1b2b3d"/><circle cx="74" cy="80" r="30" fill="#ff5b14"/><path d="M22 96h104M22 106h104M22 116h104M22 126h104" stroke="#f1e6c8" stroke-width="4"/><rect x="22" y="28" width="104" height="104" fill="none" stroke="#f6f6f8" stroke-width="2"/>${TAG(34,40,'')}`,
-  l1:'In its time', p1:'For decades the vinyl record was the normal way to own music. You put it on a turntable at home and turned it over halfway. The compact disc passed it after 1987.',
-  l2:'Brought back', p2:'In 2022 Americans bought 41 million vinyl albums and 33 million CDs. It was the first year since 1987 that records sold more. The best sellers were new pop albums by Taylor Swift and Harry Styles.',
-  p3:'Berman suggests that going back can be a way to go forward (36). The record is an old format, but the music pressed on it is new. Labels use the old object to sell this year’s album.'},
+  l1:'In its time', p1:'For decades a vinyl record was simply how you owned music. You played it at home and flipped it at the end of side one. After 1987 the compact disc sold more.',
+  l2:'Brought back', p2:'In 2022 Americans bought 41 million vinyl albums and 33 million CDs, the first year records led since 1987. The best sellers were new albums by Taylor Swift and Harry Styles.',},
  {id:'instant', title:'One button, one photo', y1:'1977', y2:'2017',
   then:`<g class="bp"><path d="M42 62H158L172 126H28Z"/><rect x="58" y="36" width="84" height="26" rx="3"/><rect x="68" y="42" width="22" height="13" rx="1"/><rect x="108" y="42" width="26" height="13" rx="1"/><circle cx="100" cy="92" r="21"/><circle cx="100" cy="92" r="11"/><circle cx="52" cy="92" r="6"/><rect x="48" y="116" width="104" height="6" rx="1"/><path class="dim" d="M28 140H172M28 136v8M172 136v8"/></g>`,
   now:`<ellipse cx="100" cy="152" rx="70" ry="4" fill="#c5cbd4"/><rect x="64" y="112" width="72" height="44" fill="#f6f6f8" stroke="#b9bdc6" stroke-width="1"/><rect x="70" y="117" width="60" height="28" fill="url(#gPhoto)"/><path d="M42 62H158L172 126H28Z" fill="#f1f1f3"/><rect x="58" y="36" width="84" height="26" rx="3" fill="#2a2c33"/><rect x="68" y="42" width="22" height="13" rx="1" fill="#6f7480"/><rect x="108" y="42" width="26" height="13" rx="1" fill="#e9e3c9"/><circle cx="100" cy="92" r="21" fill="#2a2c33"/><circle cx="100" cy="92" r="11" fill="#5a6f8a"/><circle cx="52" cy="92" r="6" fill="#d8322b"/><rect x="48" y="116" width="104" height="5" rx="1" fill="#14171c"/>${TAG(38,44,'')}`,
-  l1:'In its time', p1:'The Polaroid OneStep came out in 1977. You pressed one button and the photo slid out of the front. People watched the picture appear in their hands.',
-  l2:'Brought back', p2:'Polaroid stopped making instant film in 2008. A small group called the Impossible Project took over the last factory and kept the film alive. In 2017 it became Polaroid Originals and sold a new camera, the OneStep 2, shaped like the 1977 one.',
-  p3:'Adorno and Horkheimer say small differences between products sort buyers into groups (97). A phone already takes a sharper photo at no extra cost. The instant camera sells to the group that wants a slower photo with a white frame.'},
+  l1:'In its time', p1:'The Polaroid OneStep came out in 1977. You pressed a single button, the print slid out of the front, and the picture appeared in your hand.',
+  l2:'Brought back', p2:'Polaroid stopped making instant film in 2008. A small group called the Impossible Project took over the last factory and kept the film going. In 2017 it became Polaroid Originals and launched the OneStep 2, shaped like the 1977 camera.',},
  {id:'flip-phone', title:'The phone that snapped shut', y1:'2004', y2:'2019',
   then:`<g class="bp"><rect x="70" y="8" width="60" height="70" rx="8"/><rect x="77" y="16" width="46" height="50" rx="2"/><rect x="74" y="76" width="52" height="8" rx="4"/><rect x="70" y="82" width="60" height="72" rx="8"/><circle cx="100" cy="98" r="8"/><path class="dim" d="M78 114H122M78 124H122M78 134H122M78 144H122M92 110v38M108 110v38"/></g>`,
   now:`<ellipse cx="100" cy="156" rx="40" ry="3.5" fill="#c5cbd4"/><rect x="68" y="6" width="64" height="148" rx="10" fill="#14171c"/><rect x="73" y="12" width="54" height="124" rx="6" fill="url(#gPhoto)"/><circle cx="100" cy="60" r="12" fill="#ffe2a8"/><path d="M73 96c12-10 22-4 30 0s14-8 24-2v36a6 6 0 0 1-6 6H79a6 6 0 0 1-6-6z" fill="#1f4f58"/><path d="M73 80H127" stroke="#fff" stroke-opacity=".45" stroke-width="1.2"/><rect x="68" y="138" width="64" height="16" rx="8" fill="#3b3d45"/><circle cx="100" cy="146" r="3" fill="#8b8e98"/>${TAG(58,22,'$1,499')}`,
-  l1:'In its time', p1:'Motorola launched the Razr V3 in 2004. It was very thin and it snapped shut to end a call. For a few years it was the phone people wanted.',
-  l2:'Brought back', p2:'In November 2019 Motorola showed a new Razr. It folds the same way, but the inside is one 6.2-inch screen that bends. The price was $1,499. It even has a hidden mode that makes the screen look like the 2004 keypad.',
-  p3:'Jameson writes that companies need goods that seem new (56). The folding screen is new technology. Motorola still sold it inside a 2004 shape, because the old name made people look.'},
+  l1:'In its time', p1:'Motorola launched the Razr V3 in 2004. It was very thin, and you ended a call by snapping it closed. For a few years everyone wanted one.',
+  l2:'Brought back', p2:'In November 2019 Motorola showed a new Razr that folds the same way. Inside is a single 6.2-inch screen that bends, with a hidden mode that draws the 2004 keypad. It cost $1,499.',},
  {id:'walkman', title:'Music you carry', y1:'1979', y2:'2019', story:'walkman/',
   then:`<g class="bp"><rect x="62" y="22" width="76" height="116" rx="6"/><rect x="126" y="22" width="14" height="116" rx="3"/><rect x="72" y="40" width="44" height="88" rx="3"/><rect x="84" y="62" width="20" height="44" rx="2"/><circle cx="94" cy="72" r="5"/><circle cx="94" cy="96" r="5"/><rect x="70" y="14" width="10" height="8" rx="2"/><rect x="104" y="15" width="8" height="7"/><rect x="114" y="15" width="8" height="7"/><path d="M40 60C40 20 160 20 160 60"/><rect x="34" y="58" width="12" height="26" rx="4"/><rect x="154" y="58" width="12" height="26" rx="4"/><path class="dim" d="M54 22v116M50 22h8M50 138h8"/></g>`,
   now:`<ellipse cx="100" cy="150" rx="48" ry="4" fill="#c5cbd4"/><rect x="66" y="14" width="68" height="132" rx="10" fill="#1d2230"/><rect x="72" y="22" width="56" height="88" rx="4" fill="#0e1018"/><rect x="77" y="44" width="46" height="30" rx="3" fill="#e9dfc4"/><rect x="77" y="44" width="46" height="7" fill="#ff5b14"/><circle cx="89" cy="62" r="6" fill="#14171c"/><circle cx="111" cy="62" r="6" fill="#14171c"/><circle cx="89" cy="62" r="2" fill="#e9dfc4"/><circle cx="111" cy="62" r="2" fill="#e9dfc4"/><rect x="82" y="84" width="36" height="3" rx="1.5" fill="#b8ff5a"/><circle cx="100" cy="128" r="8" fill="none" stroke="#4a4f60" stroke-width="2"/>${TAG(140,30,'')}`,
-  l1:'In its time', p1:'Sony sold the first personal cassette player in Tokyo in July 1979. You pushed a tape in behind a small lid and watched it turn through the window while you walked.',
-  l2:'Brought back', p2:'For the fortieth birthday in 2019 Sony sold the NW-A100TPS. It came in a case shaped like the 1979 player, and its screen shows a cassette turning while music plays. It cannot play a tape. It streams over Wi-Fi.',
-  p3:'Jameson calls this pastiche, an older style copied without making fun of it (64). The turning cassette is now a picture of the old machine’s working part. The look came back and the tape did not.'}
+  l1:'In its time', p1:'Sony sold the first personal cassette player in Tokyo on July 1, 1979, for 33,000 yen. It had two headphone jacks, so two people could share one tape, and an orange button for talking over the music. You watched the tape turn through a small window.',
+  l2:'Brought back', p2:'For the fortieth birthday in 2019, Sony sold the NW-A100TPS in a soft case shaped like the 1979 player. While music plays, its screen shows a cassette turning. It plays no tapes. It streams over Wi-Fi and runs Android.',}
 ];
 const EXTRA = {
  'console':{lk:'1985',lk2:'2026',co:'Nintendo',d:[{f:'The 1985 shape',k:'look',r:'keep',w:'Nintendo sold it as a small copy of the old box.'},{f:'Cartridges',k:'works',r:'change',w:'The 30 games are built in. Nothing slots in.'}],n1:1985,n2:2016,
   g:[['Games','One cartridge at a time','30 built in'],['Size','Sits under the TV','Fits in one hand'],['Sold','From 1985','November 2016, $59.99']],
-  look:'Turn the card and the shape stays the same while the size shrinks. The new box takes no cartridges, so the 1985 shape does no work. It is there because buyers expect it.',
-  q:'If the games are the same, what are people paying for?',
-  qa:"The games were already easy to find. People paid for the grey box on the shelf and the feeling of plugging it in."},
+  look:'Turn the card and the shape stays the same while the size shrinks. The new box takes no cartridges, so the 1985 shape does no work. It is there because buyers expect it.',},
  'camera':{lk:'1998',lk2:'2026',co:'a photo app maker',d:[{f:'The orange date and the light leaks',k:'look',r:'keep',w:'They are the whole product.'},{f:'The film',k:'works',r:'change',w:'The app needs no film at all.'}],n1:1995,n2:2018,
   g:[['The date','A record of when','A decoration'],['Grain and light leaks','Faults to avoid','Added on purpose'],['The wait','Until the film came back','None']],
-  look:'The app sets its date to 1998 by default, not to today. That one setting shows the stamp no longer tells time. It tells style.',
-  q:'Can a fault still be a fault if people add it on purpose?',
-  qa:"No. A fault is something you did not choose. Once an app adds the leak on purpose it has become decoration, and all that is left of the fault is how it looks."},
+  look:'The app sets its date to 1998 by default, not to today. That one setting shows the stamp no longer tells time. It tells style.',},
  'tomorrow':{lk:'1955',lk2:'1998',co:'Disneyland',d:[{f:'The name Tomorrowland',k:'look',r:'keep',w:'The sign stayed. What stood behind it changed.'},{f:'Guessing the real future',k:'works',r:'change',w:'The park stopped guessing and borrowed a future from old novels.'}],n1:1955,n2:1998,
   g:[['Date','Opened July 1955','Rebuilt 1998'],['It shows','The year 1986','A future from old novels'],['The look','Rockets and new machines','Bronze and gold']],
-  look:'The 1955 land promised something that had not happened yet. The 1998 land promised nothing. It asked visitors to enjoy how earlier people pictured the future.',
-  q:'What does a park do when the year it predicted has already passed?',
-  qa:"It stops guessing. The rebuilt land took its look from old science fiction, so it could not go out of date a second time."},
+  look:'The 1955 land promised something that had not happened yet. The 1998 land promised nothing. It asked visitors to enjoy how earlier people pictured the future.',},
  'television':{lk:'1968',lk2:'1985',co:'a TV network',d:[{f:'The 1950s setting',k:'look',r:'keep',w:'The show was made in 1974 and dressed as the 1950s.'}],n1:1955,n2:1974,
   g:[['When','The 1950s','1974 to 1984'],['What it was','Daily life','A TV show about that life'],['Who it reached','Teenagers in a diner','Viewers at home, twenty years on']],
-  look:'Our other cases bring back an object. This one brings back a whole decade. It also shows that 1974 was already selling the past, long before retro photo apps.',
-  q:'Is it still nostalgia if you never lived through that time?',
-  qa:"Yes, and it may be the most common kind. The show gave viewers a 1950s without the hard parts. People who were never there got the same warm picture as people who were."},
+  look:'Our other cases bring back an object. This one brings back a whole decade. It also shows that 1974 was already selling the past, long before retro photo apps.',},
  'flying-car':{lk:'1955',lk2:'2026',co:'a poster company',d:[{f:'The drawing',k:'look',r:'keep',w:'The picture is the part people still want.'},{f:'The car itself',k:'works',r:'change',w:'Nobody sold the car. Only the picture is for sale.'}],n1:1955,n2:null,
   g:[['What it was','A plan','A picture'],['Where you find it','Magazines about the future','Posters and toy shelves'],['What it tells you','What will happen','What people once hoped']],
-  look:'This is the only case where ordinary buyers never got the old object. There is nothing to reissue except the drawing. So the drawing became the product.',
-  q:'Why do we keep a picture of a future we no longer expect?',
-  qa:"Because the picture still shows what people wanted. Nobody buys the poster as a plan. They buy it as a record of hope, and hope is easier to hang on a wall than a forecast."},
+  look:'This is the only case where ordinary buyers never got the old object. There is nothing to reissue except the drawing. So the drawing became the product.',},
  'record':{lk:'1972',lk2:'2026',co:'a record label',d:[{f:'The vinyl disc and its sleeve',k:'look',r:'keep',w:'The old object is what buyers pay extra for.'},{f:'The music pressed on it',k:'works',r:'change',w:'The best sellers were new pop albums.'}],n1:1975,n2:2022,
   g:[['Its role','The normal way to own music','One choice among many'],['U.S. sales','Ahead of CDs until 1987','41 million albums in 2022'],['What is pressed on it','That year’s music','Still that year’s music']],
-  look:'The format is old but the albums are new. That makes the record different from the NES Classic, which sells old games. Here the past is only the container.',
-  q:'Does an old format change how new music feels?',
-  qa:"It changes how people listen more than how the music sounds. A record asks you to stay in the room and turn it over halfway. That slower habit is what buyers pay for."},
+  look:'The format is old but the albums are new. That makes the record different from the NES Classic, which sells old games. Here the past is only the container.',},
  'instant':{lk:'1977',lk2:'2026',co:'Polaroid Originals',d:[{f:'The 1977 shape',k:'look',r:'keep',w:'The new camera was made as a successor to the first OneStep.'},{f:'Instant film',k:'works',r:'keep',w:'This is the exception. Here the old working part is the point.'}],n1:1977,n2:2017,
   g:[['Came out','1977','2017'],['Maker','Polaroid','Polaroid Originals, once the Impossible Project'],['The photo','Slides out and develops in your hand','The same']],
-  look:'The new camera does what the old one did. What changed is everything around it. In 1977 this was the fast way to get a photo. In 2017 it is the slow way, and the slowness is what is for sale.',
-  q:'When did waiting for a photo become something to pay for?',
-  qa:"When photos became free. Once every phone could show a picture at once, the wait turned into the rare part. The new camera sells the minute you spend watching the print appear."},
+  look:'The new camera does what the old one did. What changed is everything around it. In 1977 this was the fast way to get a photo. In 2017 it is the slow way, and the slowness is what is for sale.',},
  'flip-phone':{lk:'2004',lk2:'2026',co:'Motorola',d:[{f:'The flip shape',k:'look',r:'keep',w:'It opens and closes like the 2004 phone.'},{f:'The keypad',k:'works',r:'change',w:'One folding screen took its place.'}],n1:2004,n2:2019,
   g:[['Launched','2004','November 2019'],['Inside','A keypad and a small screen','One 6.2-inch folding screen'],['Hidden extra','None','A mode that imitates the 2004 keypad']],
-  look:'The newest technology on this site sits inside one of the oldest shapes. Motorola could have sold a folding screen under a new name. It chose the name people already missed.',
-  q:'Would the folding screen have sold without the old name?',
-  qa:"Probably not as well. A folding screen was a new and costly idea, and the old name told buyers what it was for before they read anything."},
+  look:'The newest technology on this site sits inside one of the oldest shapes. Motorola could have sold a folding screen under a new name. It chose the name people already missed.',},
  'walkman':{lk:'1977',lk2:'2026',co:'Sony',d:[{f:'The cassette in the window',k:'look',r:'keep',w:'It came back as a drawing that turns on the screen.'},{f:'The tape itself',k:'works',r:'change',w:'The new player streams music and takes no tapes.'}],n1:1979,n2:2019,
   g:[['Came out','July 1979','2019'],['Plays','One cassette tape','Files and streams over Wi-Fi'],['The cassette','Inside, turning','On the screen, drawn']],
-  look:'This case has its own long page. Scroll it to load the tape, look inside the machine and switch on the old TV in the corner.',
-  q:'Why draw a tape on a player that cannot play one?',
-  qa:"Because the turning reels were the part people watched. The drawing gives buyers that minute of watching without the hiss and the rewinding."}
+  look:'This case has its own long page. Scroll it to load the tape, look inside the machine and switch on the old TV in the corner.',}
 };
-const READINGS = [
- {who:'Fredric Jameson', work:'Postmodernism, or, The Cultural Logic of Late Capitalism',
-  ideas:[['Pastiche','Copying an older style without making fun of it (64).'],['Goods that seem new','Companies need a steady supply of them, so design has an economic job (56).'],['The past as images','The past now reaches us as a collection of images (66).']],
-  cases:['camera','console','flying-car','flip-phone','walkman']},
- {who:'Marshall Berman', work:'All That Is Solid Melts into Air',
-  ideas:[['Breaking down and renewing','Modern life keeps taking old things apart and building them again (15).'],['Going back to go forward','Remembering earlier modern moments can help people make new ones (36).']],
-  cases:['tomorrow','record']},
- {who:'Theodor W. Adorno and Max Horkheimer', work:'Dialectic of Enlightenment',
-  ideas:[['Small differences','Products that follow one formula still differ a little, and the differences sort buyers into groups (97).'],['Made demand','Companies say they give people what they want. The authors doubt it, because companies also shape the wanting (95).']],
-  cases:['console','instant','television']}
-];
 
 const PHOTOS = {"console": {"then": {"file": "console-then.webp", "title": "NES-Console-Set", "author": "Evan-Amos", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:NES-Console-Set.png", "raw": "raw-console-then.webp"}, "now": {"file": "console-now.webp", "title": "NES Classic Edition front right corner view", "author": "DemonDays64", "lic": "CC BY 4.0", "url": "https://commons.wikimedia.org/wiki/File:NES_Classic_Edition_front_right_corner_view.jpg", "raw": "raw-console-now.webp"}}, "tomorrow": {"now": {"file": "tomorrow-now.webp", "title": "Astro Orbiter", "author": "SolarSurfer", "lic": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Astro_Orbiter.JPG", "raw": "raw-tomorrow-now.webp"}, "then": {"file": "tomorrow-then.webp", "title": "Moonliner, the 1955 rocket rebuilt", "author": "HarshLight from San Jose, CA, USA", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Moonliner_(7492778336).jpg", "raw": "raw-tomorrow-then.webp"}}, "television": {"then": {"file": "television-then.webp", "title": "Mister Donut \u014chori shop The Wurlitzer jukebox \u014chorik\u014den Ch\u016b\u014d-ku Fukuok", "author": "Hirho", "lic": "CC BY 4.0", "url": "https://commons.wikimedia.org/wiki/File:Mister_Donut_%C5%8Chori_shop_The_Wurlitzer_jukebox_%C5%8Chorik%C5%8Den_Ch%C5%AB%C5%8D-ku_Fukuoka_20260629_170529.jpg", "raw": "raw-television-then.webp"}, "now": {"file": "television-now.webp", "title": "Philco-Ford Orange Retro TV (1970s)", "author": "Housing Works Thrift Shops", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Philco-Ford_Orange_Retro_TV_(1970s).jpg", "raw": "raw-television-now.webp"}}, "flying-car": {"then": {"file": "flying-car-then.webp", "title": "Aerocar 2024", "author": "Cullen328", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Aerocar_2024.jpg", "raw": "raw-flying-car-then.webp"}, "now": {"file": "flying-car-now.webp", "title": "Tin toy flying jet car (24826488783)", "author": "Thomas Quine", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Tin_toy_flying_jet_car_(24826488783).jpg", "raw": "raw-flying-car-now.webp"}}, "record": {"then": {"file": "record-then.webp", "title": "Technics SL-1200MK2-2", "author": "32bitmaschine", "lic": "CC BY-SA 2.5", "url": "https://commons.wikimedia.org/wiki/File:Technics_SL-1200MK2-2.jpg", "raw": "raw-record-then.webp"}, "now": {"file": "record-now.webp", "title": "Audio-Technica turntable playing coloured vinyl", "author": "M. Johnson", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Audio-Technica_turntable_playing_coloured_vinyl.jpg", "raw": "raw-record-now.webp"}}, "instant": {"then": {"file": "instant-then.webp", "title": "2023 Aparat Polaroid Land Camera Supercolor 1000 (3)", "author": "Jacek Halicki", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:2023_Aparat_Polaroid_Land_Camera_Supercolor_1000_(3).jpg", "raw": "raw-instant-then.webp"}, "now": {"file": "instant-now.webp", "title": "Polaroid Now Gen 3 Black Camera", "author": "TaurusEmerald", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Polaroid_Now_Gen_3_Black_Camera.jpg", "raw": "raw-instant-now.webp"}}, "flip-phone": {"then": {"file": "flip-phone-then.webp", "title": "Motorola RAZR V3-4900", "author": "Raimond Spekking", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:Motorola_RAZR_V3-4900.jpg", "raw": "raw-flip-phone-then.webp"}, "now": {"file": "flip-phone-now.webp", "title": "Moto Razr 2020", "author": "Booredatwork.com", "lic": "CC BY 3.0", "url": "https://commons.wikimedia.org/wiki/File:Moto_Razr_2020.png", "raw": "raw-flip-phone-now.webp"}}, "camera": {"then": {"file": "camera-then.webp", "title": "Kodak disposable camera, front view - IMG 0992", "author": "Rept0n1x", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Kodak_disposable_camera,_front_view_-_IMG_0992.JPG", "raw": "raw-camera-then.webp"}, "now": {"file": "camera-now.webp", "title": "Lady taking photo with smartphone, Shenzhen Art Museum", "author": "TANNMY NAISZE Wanguo", "lic": "CC0", "url": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E9%BE%8D%E8%8F%AF_Longhua_%E6%B7%B1%E5%9C%B3%E7%BE%8E%E8%A1%93%E9%A4%A8_Shenzhen_Art_Museum_lady_taking_photo_with_smartphone_May_2024_R12S_01.jpg", "raw": "raw-camera-now.webp"}}, "walkman": {"then": {"file": "walkman-then.webp", "title": "Walkman TPS-L2", "author": "Anna Gerdén", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Walkman_TPS-L2.jpg", "raw": "raw-walkman-then.webp"}}};
 /* SPK: the film and print engine, run in the browser.
@@ -1112,14 +1024,14 @@ function hud(){ $('hud').hidden=true; $('gamebar').hidden=shelf.hidden||introOn;
 /* ---------- shelf ---------- */
 const shelf=$('shelf');
 CASES.forEach((c,i)=>{
-  const a=document.createElement('a'); a.className='obj'; a.href='#'+c.id; a.dataset.i=i;
+  const a=document.createElement('a'); a.className='obj'; a.href='o/'+c.id+'/'; a.dataset.i=i;
   a.setAttribute('aria-label',`${c.title}. ${c.y1}.`); a.style.setProperty('--i',i);
   a.innerHTML=`<svg class="halo" viewBox="-100 -100 200 200">${burst(34,66,30,16)}</svg><div class="card"><div class="face f-then">${faceThen(c)}</div><div class="face f-now">${faceNow(c)}</div></div><span class="badge">${STAR.replace('COL','#b8ff5a')}</span>`;
   a.addEventListener('pointerenter',()=>{lastTouch=performance.now();blip([392,440,494,523,587,659,740,784,880][i%9],.14);});
   a.addEventListener('click',e=>{ if(reduce||e.metaKey||e.ctrlKey) return; e.preventDefault();
     const r=a.getBoundingClientRect(); a.style.translate=`${innerWidth*.3-(r.left+r.width/2)}px ${innerHeight*.5-(r.top+r.height/2)}px`;
     a.classList.add('chosen'); shelf.classList.add('leaving'); blip(392,.14); setTimeout(()=>blip(587,.2),90);
-    setTimeout(()=>{location.hash=c.id;},560); });
+    setTimeout(()=>{location.href='o/'+c.id+'/';},560); });
   shelf.appendChild(a);
 });
 const objs=[...shelf.children]; let lastTouch=0;
@@ -1235,13 +1147,13 @@ function paintLock(){ const u=unlocked(cur), p=playing();
   $('hint').textContent=u?'Drag to turn it over':'Make your choices first';
   if(!u){ $('gAsk').textContent=`You run ${cur.co}. Bring it back.`; drawRows(); }
   const res=$('gRes'); res.hidden=!(p&&done(cur)); res.innerHTML=resultHTML(cur);
-  if(p&&done(cur)&&turned()===N) res.innerHTML+='<a class="rlink" href="#pattern">All nine launched. See the pattern.</a>'; }
+  if(p&&done(cur)&&turned()===N) res.innerHTML+='<a class="rlink" href="#timeline">All nine launched. See the timeline.</a>'; }
 function creditLine(c){ const one=s=>{ const p=ph(c,s); return p?`${p.author}, ${p.lic}`:'drawn for this site'; };
   const a=one('then'), b=one('now'); return a===b?`Images: ${a}.`:`Images: then, ${a}. Now, ${b}.`; }
 function openCase(i){ cur=CASES[i];
   $('aThen').innerHTML=faceThen(cur); $('aNow').innerHTML=faceNow(cur);
   $('yThen').textContent=cur.y1; $('cNum').textContent=`Case ${String(i+1).padStart(2,'0')} of ${String(N).padStart(2,'0')}`;
-  $('cTitle').textContent=cur.title; $('pLook').textContent=cur.look; $('p3').textContent=cur.p3; $('pQ').textContent=cur.q; $('pA').textContent=cur.qa||''; document.querySelectorAll('#after details').forEach(d=>d.open=false);
+  $('cTitle').textContent=cur.title; $('pLook').textContent=cur.look; document.querySelectorAll('#after details').forEach(d=>d.open=false);
   $('storyLink').hidden=!cur.story; if(cur.story) $('storyLink').href=cur.story;
   $('prev').href='#'+CASES[(i-1+N)%N].id; $('next').href='#'+CASES[(i+1)%N].id;
   pick=[];
@@ -1279,27 +1191,8 @@ function drawTimeline(){
   $('tlAxis').innerHTML=[1950,1960,1970,1980,1990,2000,2010,2020].map(y=>`<span style="left:${pct(y)}">${y}</span>`).join('');
 }
 
-/* ---------- the pattern ---------- */
-function drawPattern(){
-  const p=playing(), all=[]; CASES.forEach(c=>c.d.forEach((x,i)=>all.push({c,x,i})));
-  const shown=all.filter(o=>unlocked(o.c));
-  const stat=(k,r)=>{ const a=shown.filter(o=>o.x.k===k); return [a.filter(o=>o.x.r===r).length,a.length]; };
-  const [lk,lt]=stat('look','keep'), [wc,wt]=stat('works','change');
-  const bar=(name,n,t,cls)=>`<div class="bar ${cls}"><div class="bl"><b>${n}</b><span>of ${t}</span></div><div class="bt"><i style="width:${t?n/t*100:0}%"></i></div><p>${name}</p></div>`;
-  $('ptBars').innerHTML=bar('times the look was kept',lk,lt,'look')+bar('times the working part was changed',wc,wt,'works');
-  $('ptTable').innerHTML='<tr><th>Object</th><th>Part</th><th>The company</th>'+(p?'<th>You</th>':'')+'</tr>'+all.map(o=>{ const u=unlocked(o.c), r=S.g[o.c.id];
-    return `<tr><td><a href="#${o.c.id}">${o.c.title}</a></td><td>${o.x.f}</td><td>${u?`<span class="pill ${o.x.r}">${verb(o.x.r)}</span>`:'?'}</td>`+(p?`<td>${r?`<span class="pill ${r.c[o.i]} ${r.c[o.i]===o.x.r?'':'miss'}">${verb(r.c[o.i])}</span>`:''}</td>`:'')+'</tr>'; }).join('');
-  const sc=$('ptScore'); sc.hidden=!p;
-  if(p){ const t=turned(), s_=score(); let line=`${t} of ${N} launched. Rows you have not played stay hidden.`;
-    if(t===N) line = s_>=MAXS-2 ? 'You think like the companies do.' : s_>=MAXS*.6 ? 'Close. You kept a few things they threw away.' : 'You would have run these companies very differently.';
-    sc.innerHTML=`<div class="big"><b>${s_}</b><span>of ${MAXS} decisions matched</span></div><p>${line}</p>${t===N?'<button class="btn" id="again">Play again</button>':''}`;
-    const ag=$('again'); if(ag) ag.addEventListener('click',()=>{ S.g={}; save(); hud(); syncPeek(); location.hash='shelf'; }); }
-}
 
-/* ---------- readings and credits ---------- */
-$('rgrid').innerHTML=READINGS.map(r=>`<article class="rcard"><h2>${r.who}</h2><p class="work"><i>${r.work}</i></p>`+
-  r.ideas.map(i=>`<div class="idea"><b>${i[0]}</b><span>${i[1]}</span></div>`).join('')+
-  `<div class="lab">Used in</div><div class="chips">`+r.cases.map(id=>`<a href="#${id}">${byId(id).title}</a>`).join('')+`</div></article>`).join('');
+/* ---------- credits ---------- */
 const cell=(c,s)=>{ const p=ph(c,s); return p?`<a href="${esc(p.url)}">${esc(p.title)}</a><br>${esc(p.author)}. ${esc(p.lic)}.`:'Drawing made for this site.'; };
 $('credits').innerHTML='<tr><th>Object</th><th>Then</th><th>Now</th></tr>'+CASES.map(c=>`<tr><td>${c.title}</td><td>${cell(c,'then')}</td><td>${cell(c,'now')}</td></tr>`).join('');
 
@@ -1749,14 +1642,18 @@ $('tryLook').addEventListener('click',()=>{ if(!cur) return; const raw=rawOf(cur
 addEventListener('resize',()=>{ if(DK.cmp&&!$('machine').hidden) dkPaint(); });
 
 /* ---------- router ---------- */
-const PAGES=['machine','timeline','pattern','argument','readings','sources'];
+const PAGES=['machine','timeline','sources'];
+function dkOpenFrom(sub,from){ const c=from&&byId(from); if(!c){ mOpen(sub); return; }
+  const r=rawOf(c,0); const go=()=>{ if(r&&r.ok){ DK.src=r; DK.from=r.credit; DK.thSrc=null; } mOpen(sub); };
+  if(!r||r.ok) go(); else { r.addEventListener('load',go,{once:true}); r.addEventListener('error',()=>mOpen(sub),{once:true}); } }
 function show(){
-  let h=location.hash.slice(1); if(h==='about') h='sources'; const sub=h.split('/')[1]||''; h=h.split('/')[0];
-  const i=CASES.findIndex(c=>c.id===h), isCase=i>=0, page=PAGES.includes(h)?h:null;
+  let h=location.hash.slice(1); if(h==='about') h='sources'; const parts=h.split('/'), sub=parts[1]||'', from=parts[2]||''; h=parts[0];
+  if(CASES.some(c=>c.id===h)){ location.replace('o/'+h+'/'); return; }   // each object now has its own page
+  const i=-1, isCase=false, page=PAGES.includes(h)?h:null;
   shelf.hidden=isCase||!!page; $('case').hidden=!isCase; PAGES.forEach(p=>$(p).hidden=p!==page); $('home').hidden=!(isCase||page);
   shelf.classList.remove('leaving'); objs.forEach(o=>{o.classList.remove('chosen');o.style.translate='';});
   if(isCase) openCase(i); else cur=null;
-  if(page){ $(page).scrollTop=0; if(page==='timeline') drawTimeline(); if(page==='pattern') drawPattern(); if(page==='machine') mOpen(sub); }
+  if(page){ $(page).scrollTop=0; if(page==='timeline') drawTimeline(); if(page==='machine') dkOpenFrom(sub,from); }
   hud(); syncPeek(); lastTouch=performance.now();
 }
 addEventListener('hashchange',show);
