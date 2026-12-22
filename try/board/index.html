@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Works · Haoyuan Luo</title>
+<script>try{if(localStorage.getItem('luca.lang')==='zh')document.documentElement.setAttribute('data-lang','zh')}catch(e){}</script>
+<style>
+:root{
+  --bg:#000; --tx:#c8c8c8; --dim:#8c8c8c; --eq:#f0f0f0;
+  --up:#ff3b3b; --dn:#1fdd3b; --nm:#f2ec3a; --cy:#00e0e0; --vol:#c8c800;
+  --sel:#0b1fa8; --rule:#3a3a3a; --frame:#7a0000; --axis:#b00000;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);
+  font:13px/1.4 Tahoma,"Microsoft YaHei","PingFang SC","Hiragino Sans GB",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:1px dotted #fff;outline-offset:-1px}
+.up{color:var(--up)}.dn{color:var(--dn)}.eq{color:var(--eq)}
+.app{display:grid;grid-template-rows:28px minmax(0,1fr) 24px;height:100vh;height:100dvh}
+
+/* top and bottom bars */
+.bar{display:flex;align-items:center;gap:14px;padding:0 10px;white-space:nowrap;min-width:0}
+.top{border-bottom:1px solid var(--rule)}
+.bot{border-top:1px solid var(--rule);font-size:12px}
+.brand{color:var(--eq)}
+.tabs{display:flex;align-self:stretch}
+.tabs button{padding:0 12px;color:var(--dim);border-left:1px solid var(--rule)}
+.tabs button:last-child{border-right:1px solid var(--rule)}
+.tabs button[aria-selected=true]{color:var(--eq);background:#1c1c1c}
+.grow{flex:1}
+#lang{color:var(--dim);padding:0 4px}
+#lang:hover{color:var(--eq)}
+#idx b{font-weight:400}
+
+/* quote table */
+.body{display:grid;grid-template-columns:minmax(0,1fr) clamp(420px,30vw,560px);min-height:0}
+.list{overflow:auto;min-width:0}
+table{width:100%;border-collapse:collapse}
+th,td{height:22px;padding:0 12px;text-align:right;white-space:nowrap;font-weight:400;width:1%;min-width:76px}
+.fill{width:auto;min-width:0;padding:0}
+th{color:#d6d6d6;border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--bg)}
+th[data-k]{cursor:pointer}
+th .ar{display:inline-block;width:.9em;color:var(--dim)}
+.l{text-align:left}
+.no{color:var(--dim);min-width:0;padding-right:2px}
+.cd{color:var(--tx)}
+.nm{color:var(--nm)}
+td.nm,th.nmh{min-width:132px}
+.vol{color:var(--vol)}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:#0a1040}
+tbody tr.sel td{background:var(--sel)}
+tbody tr.sel .nm{color:var(--cy)}
+tbody tr.pend{cursor:default}
+tbody tr.pend td,tbody tr.pend .nm,tbody tr.pend:hover td{color:#5e5e5e;background:none}
+@keyframes fu{from{background:#7a0d0d}}
+@keyframes fd{from{background:#0b5a18}}
+tr.fu td.fx{animation:fu .7s ease-out}
+tr.fd td.fx{animation:fd .7s ease-out}
+
+/* single-stock pane */
+.pane{border-left:1px solid var(--rule);display:flex;flex-direction:column;min-height:0;min-width:0}
+.hd{display:flex;align-items:baseline;gap:8px;padding:7px 10px 0}
+.hd .nm{font-size:16px;color:var(--cy)}
+.hd .cd{color:var(--dim)}
+.back{display:none;color:var(--dim);padding-right:6px}
+.go{margin-left:auto;color:var(--eq);border:1px solid #6a6a6a;padding:1px 12px;text-decoration:none}
+.go:hover{background:#1c1c1c}
+.desc{margin:3px 10px 0;color:var(--dim);font-size:12px}
+.px{display:flex;align-items:baseline;gap:12px;padding:2px 10px 6px}
+.px .last{font:700 30px/1.2 Arial,Helvetica,sans-serif}
+.fld{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:1px 8px;margin:0;padding:6px 10px;border-top:1px solid var(--frame)}
+.fld dt{color:var(--dim)}
+.fld dd{margin:0;text-align:right;padding-right:14px}
+.cap{display:flex;gap:12px;padding:2px 10px;border-top:1px solid var(--frame);color:var(--eq);font-size:12px}
+.cap span{color:var(--dim)}
+.cap .avg{color:var(--nm)}
+#chart{flex:1 1 180px;min-height:150px;position:relative}
+#chart svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#chart text{font:11px Arial,Helvetica,sans-serif}
+#tape{list-style:none;margin:0;padding:2px 10px;height:118px;overflow:auto;flex:none}
+#tape li{display:grid;grid-template-columns:1fr 64px 48px 20px;height:19px;align-items:center}
+#tape li>*{text-align:right}
+#tape li>:first-child{text-align:left}
+#tape .none{display:block;color:#5e5e5e}
+.trade{border-top:1px solid var(--frame);padding:8px 10px 10px;display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:center}
+.acct b{font-weight:400;color:var(--eq)}
+.acct{white-space:nowrap}
+.acct span{margin-right:12px}
+.qty{display:flex;gap:4px;justify-content:flex-end}
+.qty button,.qty input{height:26px;border:1px solid #555;background:#0c0c0c;text-align:center}
+.qty button{min-width:26px;padding:0 6px}
+.qty button:hover{background:#1c1c1c}
+.qty input{width:52px;color:var(--eq);border-radius:0;-moz-appearance:textfield;appearance:textfield}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.act{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.act button{height:32px;color:#fff;font-size:14px}
+.buy{background:#c81e1e}.buy:hover{background:#e02626}
+.sell{background:#0f8a26}.sell:hover{background:#12a52d}
+.act button:disabled{background:#2a2a2a;color:#777;cursor:default}
+
+/* code lookup */
+#wiz{position:fixed;right:8px;bottom:32px;width:230px;background:#101010;border:1px solid #6a6a6a;z-index:5}
+#wiz .in{padding:3px 8px;border-bottom:1px solid var(--rule);color:var(--eq)}
+#wiz .in::after{content:"";display:inline-block;width:7px;height:13px;margin-left:1px;background:var(--eq);vertical-align:-2px}
+#wiz button{display:flex;gap:10px;width:100%;padding:2px 8px;text-align:left}
+#wiz button:first-of-type{background:var(--sel)}
+#wiz .cd{color:var(--eq)}
+
+@media (max-width:899px){
+  body{font-size:15px}
+  .app{grid-template-rows:36px minmax(0,1fr) 28px}
+  .body{grid-template-columns:minmax(0,1fr)}
+  .pane{display:none;border-left:0}
+  body.detail .list{display:none}
+  body.detail .pane{display:flex}
+  .x{display:none}
+  th,td{height:38px;padding:0 12px;width:auto;min-width:0}
+  .fill{display:none}
+  .no{width:1%}
+  #what{display:none}
+  .trade{grid-template-columns:minmax(0,1fr)}
+  .qty{justify-content:flex-start}
+  .qty button{flex:1}
+  .tabs button{padding:0 10px}
+  .back{display:inline}
+  .hd{padding-top:10px}
+  .act button{height:40px;font-size:16px}
+  .qty button,.qty input{height:34px}
+  .qty button{min-width:34px}
+  #tape{height:100px}
+  #tape li{height:22px}
+  #wiz{display:none}
+}
+@media (max-width:380px){.brand{display:none}}
+@media (prefers-reduced-motion:reduce){tr.fu td.fx,tr.fd td.fx{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar top">
+    <span class="brand"><span id="who"></span><span id="what"></span></span>
+    <nav class="tabs" id="cats" role="tablist"></nav>
+    <span class="grow"></span>
+    <button id="lang" type="button"></button>
+  </header>
+  <main class="body">
+    <section class="list"><table id="q"><thead></thead><tbody></tbody></table></section>
+    <section class="pane" id="pane"></section>
+  </main>
+  <footer class="bar bot">
+    <span id="idx"></span>
+    <span class="grow"></span>
+    <span id="clock"></span>
+  </footer>
+</div>
+<div id="wiz" hidden></div>
+<script>
+(function () {
+  'use strict';
+
+  const LS_LANG = 'luca.lang';
+  const LS_TAPE = 'luca.board.tape.v0';
+  const BASE = 1000;            // issue price in cents
+  const QUOTA = 100;            // lots each visitor can hold
+  const DAY = 86400000;
+  const TZ = 8 * 3600000;       // the board keeps Beijing time
+  const TAPE_MAX = 2000;
+
+  const BOOK = [
+    { code: '000001', zh: '暗房', en: 'Then, Again', py: 'af', cat: 'play', url: '../../then-again/darkroom/',
+      dzh: '浏览器里的暗房，把你的照片放进真实的胶片里。', den: 'A darkroom in the browser. It puts your photo through real film stocks.' },
+    { code: '000002', zh: '说唱人格', en: 'Rapper Test', py: 'scrg', cat: 'play', url: 'https://sbti-rap.com/',
+      dzh: '15 个维度的说唱人格测试。', den: 'A 15-dimension personality quiz about rappers.' },
+    { code: '000003', zh: '港塔圣诞树', en: 'Port Tower Tree', py: 'gtsds', cat: 'play', url: '../../tower/',
+      dzh: '用手势点亮港塔上的圣诞树。要开摄像头。', den: 'Light the Christmas tree on a harbor tower with your hand. Needs a camera.' },
+    { code: '000004', zh: 'PolicyOS', en: 'PolicyOS', py: 'policyos', cat: 'tool', url: 'https://policyos-one.vercel.app',
+      dzh: '监测 12 个国家和地区的政策变动。', den: 'Monitors policy changes across 12 countries and regions.' },
+    { code: '000005', zh: 'FuelWorth', en: 'FuelWorth', py: 'fuelworth', cat: 'tool', pending: true },
+    { code: '000006', zh: 'FairShare', en: 'FairShare', py: 'fairshare', cat: 'tool', pending: true },
+    { code: '000007', zh: '3D选座', en: 'Seat Picker', py: '3dxz', cat: 'play', pending: true }
+  ];
+  const LISTED = BOOK.filter(function (b) { return !b.pending; });
+
+  const T = {
+    zh: { who: '罗灏元', what: ' 作品行情', all: '全部', play: '试玩', tool: '工具', mine: '持仓',
+      code: '代码', name: '名称', pct: '涨幅%', last: '现价', chg: '涨跌', vol: '总手', size: '现手',
+      open: '今开', high: '最高', low: '最低', prev: '昨收', pending: '待上市', up: '涨停', down: '跌停',
+      ts: '分时', avg: '均价', trades: '成交明细', none: '今日无成交', avail: '可用', hold: '持仓',
+      allin: '全仓', buy: '买入', sell: '卖出', go: '打开', back: '返回', idx: '综指', tot: '总手',
+      bj: '北京', lang: 'EN', list: '行情报价', minus: '减一手', plus: '加一手', lots: '手数' },
+    en: { who: 'Haoyuan Luo', what: ' Works', all: 'All', play: 'Play', tool: 'Tools', mine: 'Held',
+      code: 'Code', name: 'Name', pct: 'Chg%', last: 'Last', chg: 'Chg', vol: 'Vol', size: 'Size',
+      open: 'Open', high: 'High', low: 'Low', prev: 'Prev', pending: 'Pending', up: 'Limit up', down: 'Limit dn',
+      ts: 'Intraday', avg: 'Avg', trades: 'Trades', none: 'No trades today', avail: 'Avail', hold: 'Held',
+      allin: 'All', buy: 'Buy', sell: 'Sell', go: 'Visit', back: 'Back', idx: 'Index', tot: 'Vol',
+      bj: 'Beijing', lang: '中文', list: 'Quotes', minus: 'One lot less', plus: 'One lot more', lots: 'Lots' }
+  };
+
+  const root = document.documentElement;
+  const wide = window.matchMedia('(min-width:900px)');
+  const $ = function (s) { return document.querySelector(s); };
+
+  let lang = root.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
+  let tape = loadTape();
+  let sel = null;
+  let cat = 'all';
+  let sortKey = null;
+  let sortDir = -1;
+  let lots = 10;
+  let wizBuf = '';
+  let cameFromList = false;
+  let lastDay = dayOf(Date.now());
+
+  /* ---------- storage ---------- */
+  function loadTape() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LS_TAPE) || '[]');
+      if (!Array.isArray(raw)) return [];
+      return raw.filter(function (x) {
+        return x && Number.isFinite(x.t) && Number.isInteger(x.p) && x.p > 0 && Number.isInteger(x.n) && x.n >= 1 &&
+          (x.s === 'B' || x.s === 'S') && LISTED.some(function (b) { return b.code === x.c; });
+      }).sort(function (a, b) { return a.t - b.t; });
+    } catch (e) { return []; }
+  }
+  function saveTape() {
+    try { localStorage.setItem(LS_TAPE, JSON.stringify(tape.slice(-TAPE_MAX))); } catch (e) { /* storage is optional */ }
+  }
+
+  /* ---------- market rules ---------- */
+  function dayOf(t) { return Math.floor((t + TZ) / DAY); }
+  function limitUp(prev) { return Math.floor((prev * 11 + 5) / 10); }
+  function limitDown(prev) { return Math.floor((prev * 9 + 5) / 10); }
+
+  function quote(code, now) {
+    const today = dayOf(now);
+    const q = { code: code, prev: BASE, price: BASE, open: null, high: null, low: null, vol: 0, size: null, held: 0, rows: [] };
+    for (let i = 0; i < tape.length; i++) {
+      const x = tape[i];
+      if (x.c !== code) continue;
+      q.held += x.s === 'B' ? x.n : -x.n;
+      q.price = x.p;
+      if (dayOf(x.t) < today) { q.prev = x.p; continue; }
+      if (q.open === null) { q.open = x.p; q.high = x.p; q.low = x.p; }
+      if (x.p > q.high) q.high = x.p;
+      if (x.p < q.low) q.low = x.p;
+      q.vol += x.n;
+      q.size = x.n;
+      q.rows.push(x);
+    }
+    q.up = limitUp(q.prev);
+    q.down = limitDown(q.prev);
+    q.chg = q.price - q.prev;
+    q.pct = q.chg / q.prev * 100;
+    return q;
+  }
+  function available(quotes) {
+    let used = 0;
+    for (let i = 0; i < quotes.length; i++) used += quotes[i].held;
+    return QUOTA - used;
+  }
+  function allQuotes(now) { return LISTED.map(function (b) { return quote(b.code, now); }); }
+
+  function trade(code, side, want) {
+    const now = Date.now();
+    const quotes = allQuotes(now);
+    const q = quotes.filter(function (x) { return x.code === code; })[0];
+    if (!q) return 0;
+    let n = Math.floor(want);
+    if (!(n >= 1)) return 0;
+    if (side === 'B') n = Math.min(n, available(quotes), q.up - q.price);
+    else n = Math.min(n, q.held, q.price - q.down);
+    if (n < 1) return 0;
+    tape.push({ t: now, c: code, s: side, n: n, p: q.price + (side === 'B' ? n : -n) });
+    saveTape();
+    return n;
+  }
+
+  /* ---------- formatting ---------- */
+  function money(c) { return (c / 100).toFixed(2); }
+  function signed(c) { return (c > 0 ? '+' : '') + (c / 100).toFixed(2); }
+  function pctText(p) { return (p > 0 ? '+' : '') + p.toFixed(2) + '%'; }
+  function tone(v, ref) { return v > ref ? 'up' : v < ref ? 'dn' : 'eq'; }
+  function two(n) { return n < 10 ? '0' + n : '' + n; }
+  function clockText(t) {
+    const d = new Date(t + TZ);
+    return two(d.getUTCHours()) + ':' + two(d.getUTCMinutes()) + ':' + two(d.getUTCSeconds());
+  }
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function nameOf(b) { return lang === 'zh' ? b.zh : b.en; }
+  function byCode(code) { return BOOK.filter(function (b) { return b.code === code; })[0] || null; }
+
+  /* ---------- top bar ---------- */
+  function renderBars(quotes) {
+    const t = T[lang];
+    root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    root.setAttribute('data-lang', lang);
+    document.title = lang === 'zh' ? '作品行情 · 罗灏元' : 'Works · Haoyuan Luo';
+    $('#who').textContent = t.who;
+    $('#what').textContent = t.what;
+    $('#lang').textContent = t.lang;
+    const cats = $('#cats');
+    cats.textContent = '';
+    ['all', 'play', 'tool', 'mine'].forEach(function (k) {
+      const b = el('button', null, t[k]);
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(cat === k));
+      b.addEventListener('click', function () { cat = k; render(); });
+      cats.appendChild(b);
+    });
+    let sum = 0, sumPrev = 0, vol = 0;
+    quotes.forEach(function (q) { sum += q.price; sumPrev += q.prev; vol += q.vol; });
+    const idx = sum / quotes.length, idxPrev = sumPrev / quotes.length;
+    const d = idx - idxPrev;
+    const cls = tone(d, 0);
+    const box = $('#idx');
+    box.textContent = '';
+    box.appendChild(document.createTextNode(t.idx + ' '));
+    box.appendChild(el('b', cls, idx.toFixed(2)));
+    box.appendChild(document.createTextNode(' '));
+    box.appendChild(el('b', cls, (d > 0 ? '+' : '') + d.toFixed(2) + ' ' + pctText(d / idxPrev * 100)));
+    box.appendChild(document.createTextNode('  ' + t.tot + ' '));
+    box.appendChild(el('b', 'vol', String(vol)));
+  }
+
+  /* ---------- quote table ---------- */
+  const COLS = [
+    { k: 'pct', sort: true }, { k: 'last', sort: true }, { k: 'chg', sort: true, x: true },
+    { k: 'vol', sort: true, x: true }, { k: 'size', x: true }, { k: 'open', x: true },
+    { k: 'high', x: true }, { k: 'low', x: true }, { k: 'prev', x: true }
+  ];
+  function sortValue(q, k) { return k === 'pct' ? q.pct : k === 'last' ? q.price : k === 'chg' ? q.chg : q.vol; }
+
+  function visibleRows(quotes) {
+    const map = {};
+    quotes.forEach(function (q) { map[q.code] = q; });
+    let rows = BOOK.filter(function (b) {
+      if (cat === 'mine') return !b.pending && map[b.code].held > 0;
+      return cat === 'all' || b.cat === cat;
+    });
+    const live = rows.filter(function (b) { return !b.pending; });
+    const pend = rows.filter(function (b) { return b.pending; });
+    if (sortKey) {
+      live.sort(function (a, b) {
+        return (sortValue(map[a.code], sortKey) - sortValue(map[b.code], sortKey)) * sortDir || (a.code < b.code ? -1 : 1);
+      });
+    }
+    return { rows: live.concat(pend), live: live, map: map };
+  }
+
+  function renderTable(view) {
+    const t = T[lang];
+    const head = el('tr');
+    head.appendChild(el('th', 'no'));
+    head.appendChild(el('th', 'l x', t.code));
+    head.appendChild(el('th', 'l nmh', t.name));
+    COLS.forEach(function (c) {
+      const th = el('th', c.x ? 'x' : '', t[c.k]);
+      if (c.sort) {
+        th.setAttribute('data-k', c.k);
+        th.tabIndex = 0;
+        th.appendChild(el('span', 'ar', sortKey === c.k ? (sortDir < 0 ? '▼' : '▲') : ''));
+        const flip = function () {
+          if (sortKey !== c.k) { sortKey = c.k; sortDir = -1; }
+          else if (sortDir < 0) sortDir = 1;
+          else sortKey = null;
+          render();
+        };
+        th.addEventListener('click', flip);
+        th.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !wizBuf) flip(); });
+      }
+      head.appendChild(th);
+    });
+    head.appendChild(el('th', 'fill'));
+    const thead = $('#q thead');
+    thead.textContent = '';
+    thead.appendChild(head);
+    $('#q').setAttribute('aria-label', t.list);
+
+    const body = $('#q tbody');
+    body.textContent = '';
+    view.rows.forEach(function (b, i) {
+      const tr = el('tr');
+      tr.appendChild(el('td', 'no', String(i + 1)));
+      tr.appendChild(el('td', 'l cd x', b.code));
+      tr.appendChild(el('td', 'l nm', nameOf(b)));
+      if (b.pending) {
+        tr.className = 'pend';
+        tr.appendChild(el('td', '', '--'));
+        tr.appendChild(el('td', '', t.pending));
+        for (let j = 2; j < COLS.length; j++) tr.appendChild(el('td', 'x', '--'));
+        tr.appendChild(el('td', 'fill'));
+        body.appendChild(tr);
+        return;
+      }
+      const q = view.map[b.code];
+      const c = tone(q.price, q.prev);
+      tr.setAttribute('data-code', b.code);
+      tr.tabIndex = 0;
+      if (b.code === sel) { tr.className = 'sel'; tr.setAttribute('aria-selected', 'true'); }
+      tr.appendChild(el('td', 'fx ' + c, pctText(q.pct)));
+      tr.appendChild(el('td', 'fx ' + c, money(q.price)));
+      tr.appendChild(el('td', 'x fx ' + c, signed(q.chg)));
+      tr.appendChild(el('td', 'x vol', String(q.vol)));
+      tr.appendChild(el('td', 'x vol', q.size === null ? '--' : String(q.size)));
+      tr.appendChild(el('td', 'x ' + (q.open === null ? '' : tone(q.open, q.prev)), q.open === null ? '--' : money(q.open)));
+      tr.appendChild(el('td', 'x ' + (q.high === null ? '' : tone(q.high, q.prev)), q.high === null ? '--' : money(q.high)));
+      tr.appendChild(el('td', 'x ' + (q.low === null ? '' : tone(q.low, q.prev)), q.low === null ? '--' : money(q.low)));
+      tr.appendChild(el('td', 'x eq', money(q.prev)));
+      tr.appendChild(el('td', 'fill'));
+      tr.addEventListener('click', function () { choose(b.code); });
+      tr.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !wizBuf) { e.stopPropagation(); choose(b.code); } });
+      body.appendChild(tr);
+    });
+  }
+
+  /* ---------- intraday chart ---------- */
+  function svg(tag, attrs, text) {
+    const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function drawChart(q, now) {
+    const box = $('#chart');
+    if (!box) return;
+    const W = Math.max(260, box.clientWidth), H = Math.max(140, box.clientHeight);
+    const pl = 44, pr = 48, pt = 6, pb = 15;
+    const pw = W - pl - pr;
+    const vh = Math.round((H - pt - pb) * 0.24);
+    const ph = H - pt - pb - vh;
+    const day0 = dayOf(now) * DAY - TZ;
+    const dev = Math.max(Math.abs(q.price - q.prev), q.high === null ? 0 : Math.abs(q.high - q.prev), q.low === null ? 0 : Math.abs(q.low - q.prev));
+    const R = Math.max(dev, Math.ceil(q.prev * 0.01));
+    const X = function (t) { return Math.round((pl + (t - day0) / DAY * pw) * 10) / 10; };
+    const Y = function (p) { return Math.round((pt + (q.prev + R - p) / (2 * R) * ph) * 10) / 10; };
+    const s = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': T[lang].ts });
+    const grid = svg('g', { 'shape-rendering': 'crispEdges', fill: 'none' });
+    grid.appendChild(svg('rect', { x: pl + 0.5, y: pt + 0.5, width: pw, height: ph, stroke: '#7a0000' }));
+    grid.appendChild(svg('rect', { x: pl + 0.5, y: pt + ph + 0.5, width: pw, height: vh, stroke: '#7a0000' }));
+    for (let i = 1; i < 4; i++) {
+      const y = Math.round(pt + ph * i / 4) + 0.5;
+      grid.appendChild(svg('line', { x1: pl, x2: pl + pw, y1: y, y2: y, stroke: i === 2 ? '#b00000' : '#7a0000', 'stroke-dasharray': i === 2 ? '' : '1 3' }));
+      const x = Math.round(pl + pw * i / 4) + 0.5;
+      grid.appendChild(svg('line', { x1: x, x2: x, y1: pt, y2: pt + ph + vh, stroke: '#7a0000', 'stroke-dasharray': i === 2 ? '' : '1 3' }));
+    }
+    s.appendChild(grid);
+    for (let i = 0; i <= 4; i++) {
+      const p = q.prev + R * (1 - i / 2);
+      const pc = R / q.prev * 100 * (1 - i / 2);
+      const fill = i < 2 ? '#ff3b3b' : i > 2 ? '#1fdd3b' : '#f0f0f0';
+      const y = pt + ph * i / 4 + (i === 0 ? 9 : i === 4 ? -2 : 4);
+      s.appendChild(svg('text', { x: pl - 4, y: y, 'text-anchor': 'end', fill: fill }, (p / 100).toFixed(2)));
+      s.appendChild(svg('text', { x: pl + pw + 4, y: y, fill: fill }, Math.abs(pc).toFixed(2) + '%'));
+    }
+    ['00:00', '06:00', '12:00', '18:00', '24:00'].forEach(function (lab, i) {
+      s.appendChild(svg('text', { x: pl + pw * i / 4, y: H - 3, 'text-anchor': i === 0 ? 'start' : i === 4 ? 'end' : 'middle', fill: '#a0a0a0' }, lab));
+    });
+    let d = 'M' + X(day0) + ' ' + Y(q.prev);
+    let avg = '';
+    let amt = 0, vol = 0, maxN = 1;
+    q.rows.forEach(function (x) { if (x.n > maxN) maxN = x.n; });
+    const bars = svg('g', { 'shape-rendering': 'crispEdges' });
+    q.rows.forEach(function (x) {
+      d += 'H' + X(x.t) + 'V' + Y(x.p);
+      amt += x.p * x.n; vol += x.n;
+      avg += (avg ? 'H' + X(x.t) + 'V' : 'M' + X(x.t) + ' ') + Y(amt / vol);
+      const h = Math.max(2, Math.round(x.n / maxN * (vh - 5)));
+      bars.appendChild(svg('rect', { x: Math.round(X(x.t)) - 1, y: pt + ph + vh - h, width: 2, height: h, fill: x.s === 'B' ? '#ff3b3b' : '#1fdd3b' }));
+    });
+    d += 'H' + X(now);
+    s.appendChild(bars);
+    if (avg) s.appendChild(svg('path', { d: avg + 'H' + X(now), stroke: '#f2ec3a', fill: 'none', 'stroke-width': 1 }));
+    s.appendChild(svg('path', { d: d, stroke: '#fff', fill: 'none', 'stroke-width': 1 }));
+    s.appendChild(svg('rect', { x: X(now) - 2, y: Y(q.price) - 2, width: 4, height: 4, fill: '#000', stroke: '#fff' }));
+    if (q.rows.length) s.appendChild(svg('text', { x: pl - 4, y: pt + ph + 11, 'text-anchor': 'end', fill: '#c8c800' }, String(maxN)));
+    box.textContent = '';
+    box.appendChild(s);
+    return vol ? amt / vol : null;
+  }
+
+  /* ---------- single-stock pane ---------- */
+  function renderPane(view, quotes, now) {
+    const pane = $('#pane');
+    const t = T[lang];
+    const b = sel && byCode(sel);
+    pane.textContent = '';
+    if (!b) return;
+    const q = view.map[b.code];
+    const c = tone(q.price, q.prev);
+    const avail = available(quotes);
+
+    const hd = el('div', 'hd');
+    const back = el('button', 'back', '‹ ' + t.back);
+    back.type = 'button';
+    back.addEventListener('click', goBack);
+    hd.appendChild(back);
+    hd.appendChild(el('span', 'nm', nameOf(b)));
+    hd.appendChild(el('span', 'cd', b.code));
+    const go = el('a', 'go', t.go);
+    go.href = b.url; go.target = '_blank'; go.rel = 'noopener';
+    hd.appendChild(go);
+    pane.appendChild(hd);
+    pane.appendChild(el('p', 'desc', lang === 'zh' ? b.dzh : b.den));
+
+    const px = el('div', 'px');
+    px.appendChild(el('span', 'last ' + c, money(q.price)));
+    px.appendChild(el('span', c, signed(q.chg)));
+    px.appendChild(el('span', c, pctText(q.pct)));
+    pane.appendChild(px);
+
+    const fld = el('dl', 'fld');
+    const put = function (label, text, cls) { fld.appendChild(el('dt', null, label)); fld.appendChild(el('dd', cls, text)); };
+    put(t.open, q.open === null ? '--' : money(q.open), q.open === null ? '' : tone(q.open, q.prev));
+    put(t.high, q.high === null ? '--' : money(q.high), q.high === null ? '' : tone(q.high, q.prev));
+    put(t.low, q.low === null ? '--' : money(q.low), q.low === null ? '' : tone(q.low, q.prev));
+    put(t.prev, money(q.prev), 'eq');
+    put(t.vol, String(q.vol), 'vol');
+    put(t.size, q.size === null ? '--' : String(q.size), 'vol');
+    put(t.up, money(q.up), 'up');
+    put(t.down, money(q.down), 'dn');
+    pane.appendChild(fld);
+
+    const cap = el('div', 'cap', t.ts);
+    const avgLab = el('span', 'avg');
+    cap.appendChild(avgLab);
+    pane.appendChild(cap);
+    const chart = el('div');
+    chart.id = 'chart';
+    pane.appendChild(chart);
+
+    pane.appendChild(el('div', 'cap', t.trades));
+    const list = el('ol');
+    list.id = 'tape';
+    if (!q.rows.length) list.appendChild(el('li', 'none', t.none));
+    q.rows.slice().reverse().forEach(function (x) {
+      const li = el('li');
+      li.appendChild(el('span', null, clockText(x.t)));
+      li.appendChild(el('span', tone(x.p, q.prev), money(x.p)));
+      li.appendChild(el('span', 'vol', String(x.n)));
+      li.appendChild(el('span', x.s === 'B' ? 'up' : 'dn', x.s));
+      list.appendChild(li);
+    });
+    pane.appendChild(list);
+
+    const tr = el('div', 'trade');
+    const acct = el('div', 'acct');
+    const a1 = el('span', null, t.avail + ' '); a1.appendChild(el('b', null, String(avail)));
+    const a2 = el('span', null, t.hold + ' '); a2.appendChild(el('b', null, String(q.held)));
+    acct.appendChild(a1); acct.appendChild(a2);
+    tr.appendChild(acct);
+
+    const qty = el('div', 'qty');
+    const input = el('input');
+    input.type = 'number'; input.min = '1'; input.max = String(QUOTA); input.step = '1';
+    input.inputMode = 'numeric'; input.value = String(lots);
+    input.setAttribute('aria-label', t.lots);
+    const setLots = function (n) { lots = Math.max(1, Math.min(QUOTA, Math.floor(n) || 1)); input.value = String(lots); };
+    input.addEventListener('change', function () { setLots(Number(input.value)); });
+    const step = function (label, aria, fn) {
+      const btn = el('button', null, label);
+      btn.type = 'button';
+      if (aria) btn.setAttribute('aria-label', aria);
+      btn.addEventListener('click', fn);
+      return btn;
+    };
+    qty.appendChild(step('−', t.minus, function () { setLots(lots - 1); }));
+    qty.appendChild(input);
+    qty.appendChild(step('+', t.plus, function () { setLots(lots + 1); }));
+    qty.appendChild(step('1/4', null, function () { setLots(avail / 4); }));
+    qty.appendChild(step('1/2', null, function () { setLots(avail / 2); }));
+    qty.appendChild(step(t.allin, null, function () { setLots(avail); }));
+    tr.appendChild(qty);
+
+    const act = el('div', 'act');
+    const atUp = q.price >= q.up, atDown = q.price <= q.down;
+    const buy = el('button', 'buy', atUp ? t.up : t.buy);
+    buy.type = 'button';
+    buy.disabled = atUp || avail < 1;
+    buy.addEventListener('click', function () { setLots(Number(input.value)); fill(b.code, 'B'); });
+    const sell = el('button', 'sell', atDown ? t.down : t.sell);
+    sell.type = 'button';
+    sell.disabled = atDown || q.held < 1;
+    sell.addEventListener('click', function () { setLots(Number(input.value)); fill(b.code, 'S'); });
+    act.appendChild(buy); act.appendChild(sell);
+    tr.appendChild(act);
+    pane.appendChild(tr);
+
+    const vwap = drawChart(q, now);
+    avgLab.textContent = vwap === null || vwap === undefined ? '' : t.avg + ' ' + (vwap / 100).toFixed(2);
+  }
+
+  function fill(code, side) {
+    const n = trade(code, side, lots);
+    if (!n) return;
+    render();
+    const row = document.querySelector('#q tr[data-code="' + code + '"]');
+    if (row) row.classList.add(side === 'B' ? 'fu' : 'fd');
+  }
+
+  /* ---------- selection and routing ---------- */
+  function hashCode() {
+    const h = location.hash.replace('#', '');
+    return LISTED.some(function (b) { return b.code === h; }) ? h : null;
+  }
+  function choose(code) {
+    if (wide.matches) {
+      sel = code;
+      history.replaceState(null, '', '#' + code);
+      render();
+    } else {
+      cameFromList = true;
+      location.hash = code;
+    }
+  }
+  function goBack() {
+    if (cameFromList) { cameFromList = false; history.back(); return; }
+    history.replaceState(null, '', location.pathname + location.search);
+    render();
+  }
+  function stepSel(view, delta) {
+    if (!view.live.length) return;
+    let i = view.live.findIndex(function (b) { return b.code === sel; });
+    i = i < 0 ? 0 : (i + delta + view.live.length) % view.live.length;
+    const code = view.live[i].code;
+    if (wide.matches) choose(code);
+    else { sel = code; history.replaceState(null, '', '#' + code); render(); }
+  }
+
+  /* ---------- code lookup ---------- */
+  function wizMatches() {
+    const k = wizBuf.toLowerCase();
+    return LISTED.filter(function (b) {
+      return b.code.indexOf(k) === 0 || b.py.indexOf(k) === 0 || b.en.toLowerCase().replace(/[^a-z0-9]/g, '').indexOf(k) === 0;
+    });
+  }
+  function renderWiz() {
+    const box = $('#wiz');
+    box.textContent = '';
+    box.hidden = !wizBuf;
+    if (!wizBuf) return;
+    box.appendChild(el('div', 'in', wizBuf));
+    wizMatches().forEach(function (b) {
+      const btn = el('button');
+      btn.type = 'button';
+      btn.appendChild(el('span', 'cd', b.code));
+      btn.appendChild(el('span', 'nm', nameOf(b)));
+      btn.addEventListener('click', function () { wizBuf = ''; renderWiz(); choose(b.code); });
+      box.appendChild(btn);
+    });
+  }
+
+  /* ---------- render ---------- */
+  function focusKey() {
+    const a = document.activeElement;
+    if (!a || a === document.body) return null;
+    if (a.tagName === 'TR') return 'row';
+    if (a.classList.contains('buy')) return 'buy';
+    if (a.classList.contains('sell')) return 'sell';
+    if (a.tagName === 'TH') return 'th:' + a.getAttribute('data-k');
+    if (a.getAttribute('role') === 'tab') return 'tab';
+    return null;
+  }
+  function restoreFocus(key) {
+    if (!key) return;
+    let n = null;
+    if (key === 'row') n = document.querySelector('#q tr.sel');
+    else if (key === 'buy' || key === 'sell') {
+      n = document.querySelector('.act .' + key);
+      if (n && n.disabled) n = document.querySelector('.go');
+    } else if (key.indexOf('th:') === 0) n = document.querySelector('#q th[data-k="' + key.slice(3) + '"]');
+    else if (key === 'tab') n = document.querySelector('#cats [aria-selected=true]');
+    if (n) n.focus({ preventScroll: true });
+  }
+  function render() {
+    const kept = focusKey();
+    const now = Date.now();
+    const quotes = allQuotes(now);
+    const view = visibleRows(quotes);
+    const h = hashCode();
+    if (wide.matches) {
+      if (h) sel = h;
+      if (!sel || !view.live.some(function (b) { return b.code === sel; })) sel = view.live.length ? view.live[0].code : null;
+    } else {
+      sel = h;
+    }
+    document.body.classList.toggle('detail', !wide.matches && !!sel);
+    renderBars(quotes);
+    renderTable(view);
+    renderPane(view, quotes, now);
+    restoreFocus(kept);
+    return view;
+  }
+
+  $('#lang').addEventListener('click', function () {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    try { localStorage.setItem(LS_LANG, lang); } catch (e) { /* storage is optional */ }
+    render();
+    renderWiz();
+    tick();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = e.target && e.target.tagName;
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA';
+    if (wizBuf) {
+      if (e.key === 'Escape') { wizBuf = ''; renderWiz(); e.preventDefault(); return; }
+      if (e.key === 'Backspace') { wizBuf = wizBuf.slice(0, -1); renderWiz(); e.preventDefault(); return; }
+      if (e.key === 'Enter') {
+        const m = wizMatches();
+        wizBuf = ''; renderWiz();
+        if (m.length) choose(m[0].code);
+        e.preventDefault();
+        return;
+      }
+    }
+    if (typing) return;
+    if (wide.matches && e.key.length === 1 && /[0-9a-z]/i.test(e.key) && wizBuf.length < 10) {
+      wizBuf += e.key; renderWiz(); e.preventDefault(); return;
+    }
+    if (tag === 'BUTTON' || tag === 'A' || tag === 'TH') return;
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') { stepSel(render(), 1); e.preventDefault(); }
+    else if (e.key === 'ArrowUp' || e.key === 'PageUp') { stepSel(render(), -1); e.preventDefault(); }
+    else if (e.key === 'Escape' && !wide.matches && sel) { goBack(); e.preventDefault(); }
+  });
+
+  window.addEventListener('hashchange', render);
+  window.addEventListener('storage', function (e) { if (e.key === LS_TAPE) { tape = loadTape(); render(); } });
+  if (wide.addEventListener) wide.addEventListener('change', render);
+  let resizeTimer = 0;
+  window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(render, 120); });
+
+  function tick() {
+    const now = Date.now();
+    $('#clock').textContent = T[lang].bj + ' ' + clockText(now);
+    const day = dayOf(now);
+    if (day !== lastDay) { lastDay = day; render(); }
+  }
+  setInterval(tick, 1000);
+  setInterval(function () { if (!document.hidden && document.activeElement.tagName !== 'INPUT') render(); }, 60000);
+
+  render();
+  tick();
+})();
+</script>
+</body>
+</html>
