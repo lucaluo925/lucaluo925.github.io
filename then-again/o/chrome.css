@@ -134,3 +134,4 @@ html:not(.embed) .lnav{top:48px}
 .lnav a.lbuy{opacity:1;background:#0071e3;color:#fff;border-radius:980px;padding:4px 11px}.lnav a.lbuy:hover{background:#0077ed}
 @media (max-width:640px){ .lnav a:not(.lbuy){display:none} .lnav b{font-size:17px} }
 [id]{scroll-margin-top:70px}
+.krow{scroll-padding-left:var(--gut)}

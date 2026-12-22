@@ -1,7 +1,7 @@
 // One engine for all nine object pages. Each page sets <body data-id="...">.
 import * as THREE from '../lib/three/three.module.min.js';
 import { buildModel, envFor, rbox, hole, ramp, ease } from './models.js';
-import { bar, foot, music, embed, embedInit, reveal, compare, dragScroll } from './chrome.js?v=22';
+import { bar, foot, music, embed, embedInit, reveal, compare, dragScroll } from './chrome.js?v=25';
 
 const C='https://commons.wikimedia.org/wiki/File:';
 const ORDER=['console','camera','tomorrow','television','flying-car','record','instant','flip-phone','walkman'];
@@ -160,7 +160,7 @@ ${bar('../../',{cta:`../../#machine/${D.lk}/${id}`,here:'objects',crumb:esc(D.t)
     <figure class="sc ${D.ph.now?'':'drawn'}"><div class="ph">${D.ph.now?`<img src="${img('raw-'+id+'-now')}" alt="${esc(D.ph.now[0])}" loading="lazy" decoding="async">`:DR}</div><figcaption><p><b>${esc(D.nh)}.</b> ${esc(D.np)}${fn}</p><small>${D.ph.now?credit(D.ph.now):esc(D.drawNote)}</small></figcaption></figure>
     ${(D.extra||[]).map(e=>`<figure class="sc"><div class="ph"><img src="${img(e[0])}" alt="${esc(e[1])}" loading="lazy" decoding="async"></div><figcaption><p>${esc(e[1])}.</p><small>${esc(e[2])}, <a href="${esc(e[4])}">${esc(e[3])}</a></small></figcaption></figure>`).join('')}
   </div>
-  <div class="spad" id="spad"><button type="button" id="sPrev" aria-label="Previous picture">&#8249;</button><button type="button" id="sNext" aria-label="Next picture">&#8250;</button></div>
+  <div class="gnav" id="gnav"><div class="gdots" id="gdots" role="tablist" aria-label="Pictures"></div><button type="button" class="gpp" id="gpp" aria-pressed="false" aria-label="Pause the pictures"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M7 5v10M13 5v10"/><path class="pl" d="M7 5l8 5-8 5z"/></svg></button></div>
 </section>
 
 <section class="spec" aria-labelledby="hSpec">
@@ -279,8 +279,20 @@ function heroFrame(){
 
 /* ---------- picture row ---------- */
 document.querySelectorAll('.sc .ph img').forEach(im=>{ const f=()=>{ if(im.naturalWidth/im.naturalHeight<.95) im.closest('.sc').classList.add('tall'); }; if(im.complete&&im.naturalWidth) f(); else im.addEventListener('load',f); });   /* upright photos are shown whole, not cropped */
-{ const sr=$('srow'), pad=$('spad'); dragScroll(sr); const st=()=>Math.min(sr.clientWidth*.8,600); $('sPrev').onclick=()=>sr.scrollBy({left:-st()}); $('sNext').onclick=()=>sr.scrollBy({left:st()});
-  const fit=()=>{ pad.hidden=sr.scrollWidth<=sr.clientWidth+4; }; fit(); addEventListener('resize',fit); addEventListener('load',fit); }
+{ /* the pictures move on by themselves every five seconds, as an Apple "highlights" row does: dots show where you are, one button stops it */
+  const sr=$('srow'), cards=[...sr.querySelectorAll('.sc')], dots=$('gdots'), pp=$('gpp'), DUR=5000; dragScroll(sr);
+  const still=reduce||/[?&]still\b/.test(location.search); let cur=0, paused=still, seen=false, timer=0, hold=false;
+  cards.forEach((c,i)=>{ const d=document.createElement('button'); d.type='button'; d.setAttribute('role','tab'); d.setAttribute('aria-label','Picture '+(i+1)+' of '+cards.length); d.innerHTML='<i></i>'; d.onclick=()=>go(i,true); dots.appendChild(d); });
+  const left=i=>cards[i].offsetLeft-cards[0].offsetLeft;
+  const mark=()=>{ [...dots.children].forEach((d,i)=>{ d.classList.toggle('on',i===cur); d.setAttribute('aria-selected',i===cur); d.classList.remove('run'); }); cards.forEach((c,i)=>c.classList.toggle('on',i===cur)); arm(); };
+  const arm=()=>{ clearTimeout(timer); const d=dots.children[cur]; if(!d) return; d.classList.remove('run'); if(paused||!seen||hold||cards.length<2) return; void d.offsetWidth; d.classList.add('run'); timer=setTimeout(()=>go((cur+1)%cards.length,false),DUR); };
+  function go(i,user){ cur=i; sr.scrollTo({left:left(i),behavior:reduce?'auto':'smooth'}); mark(); if(user) pp.focus({preventScroll:true}); }
+  let rs=0; sr.addEventListener('scroll',()=>{ clearTimeout(rs); rs=setTimeout(()=>{ let best=0,bd=1e9; cards.forEach((c,i)=>{ const d=Math.abs(left(i)-sr.scrollLeft); if(d<bd){ bd=d; best=i; } }); if(best!==cur){ cur=best; mark(); } },140); },{passive:true});
+  const setP=v=>{ paused=v; pp.setAttribute('aria-pressed',v); pp.setAttribute('aria-label',v?'Play the pictures':'Pause the pictures'); arm(); };
+  pp.onclick=()=>setP(!paused); setP(paused);
+  sr.addEventListener('pointerdown',()=>{ hold=true; arm(); }); addEventListener('pointerup',()=>{ if(hold){ hold=false; arm(); } });
+  if('IntersectionObserver' in window) new IntersectionObserver(es=>{ seen=es[0].isIntersecting; arm(); },{threshold:.4}).observe(sr); else seen=true;
+  if(cards.length<2) $('gnav').hidden=true; mark(); }
 /* ---------- compare slider ---------- */
 { const sl=$('ba'); if(sl) compare(sl); }
 
