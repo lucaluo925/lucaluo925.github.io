@@ -485,3 +485,23 @@ ocr delegate preview: 4 files reviewable (index.html modified, record/index.html
 - try/offer/ and try/sheet/ are meta-refresh stubs so earlier links keep working.
 - Low, left as is: typed input in the firm's fields is not length-limited (paste is). Without JavaScript the owner's fields stay as bracketed labels. The enclosure pages (finreason, market-entry, frozen-protocol) are still the October layout.
 - Checked: Chromium at 1345 px and 390 px, both languages, no console errors, no horizontal scroll, field sync across languages, language kept on reload, all four enclosure links resolve, record page opens on the Competitions tab. Not covered: Firefox, Safari, automated tests.
+## 2026-12-22 then-again 首页按 apple.com/airpods 的结构重排
+
+范围：`then-again/index.html`（只动首页的标记、追加的一段样式、两行卡片翻页脚本，iframe 版本号 11→12）。
+
+做了什么
+- 顶栏下加一行图标导航 `.chap`（九件物件 + Darkroom + Timeline）。
+- 三张整宽圆角大图 `.htile`（walkman、record、camera），左下标题和一句话，右下两个胶囊按钮 `.hp`。
+- 九宫格改成透明底的对比栏样式，每格下面加 “Learn more ›”。
+- 新增横向卡片行 `.know`（七个暗房效果），右下两个圆形翻页键。
+- 关掉了九宫格的入场动画。
+
+审查结论（ocr delegate preview，手工逐段看）
+- High：无。
+- Medium：新按钮最初叫 `.pill`，和文件里已有的 `.pill`（等宽大写标签）撞名，按钮被渲染成大写。已改名 `.hp`。
+- Medium：首页高度从 1 屏变成约 5 屏（1300×800 下 4199px）。这和用户更早说的“首页不要四屏”相反，是照 AirPods 页结构的直接结果，已在回复里向用户说明，等他定。
+- Low：`.olab::after` 的 “Learn more ›” 是 CSS 生成的文字，读屏不一定读到；整格本身是链接，不影响可达性。
+- 已证伪：`#machine/<look>/<object>` 这种三段 hash 路由是否支持——支持，`show()` 里 `parts[2]` 传给 `dkOpenFrom(sub,from)`。
+
+测试：1300×800 和 390×844 截图无 console error；大图按钮进暗房、卡片翻页键滚动 834px、图标导航进物件页，`shell.py` 音乐连续性仍通过。
+没验证：真机 GPU 帧率；线上缓存。
