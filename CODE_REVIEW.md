@@ -517,3 +517,21 @@ ocr delegate preview: 7 files reviewable (index.html and record/index.html modif
 - Low, noted, not changed: the language-toggle logic exists twice (inline in index.html, and in assets/doc.js). A small inline script in the head of the four pages sets the stored language before first paint, so a Chinese reader does not see English flash.
 - Open check for the owner: frozen-protocol.html is titled "A-share factor research with 21 pre-registered formulas" while its own text fixes the family at m = 61. Enclosure 4 uses only the figures in the page text.
 - Checked: Chromium at 1345 px and 390 px, both languages, no console errors, no horizontal scroll, all links resolve, language kept across pages, Chinese copy free of colon, semicolon, dash and ellipsis (script). Not covered: Firefox, Safari, automated tests.
+## 2026-12-22 then-again 首页换实物照片，补上 AirPods 页的两处交互
+
+范围：`then-again/index.html`；新增 `then-again/img/cut-<id>.webp` ×9（从 `raw-<id>-then.webp` 抠出的透明底实物图，来源和授权与原图相同）。
+
+做了什么
+- 九宫格和图标导航的蓝色网点图换成实物抠图（`faceThen(c)` 在货架里改为 `img/cut-<id>.webp`；`faceThen` 本身没动，`#aThen` 还在用）。
+- 三张大图改成 AirPods 页第 2、3 张那种白底卡片：抠图居中，深色标题，蓝色实心 + 蓝色描边按钮。第一张是深蓝底，Walkman 5 秒循环浮动，右上角有暂停键（对应 AirPods 第一张的循环视频和暂停键）。
+- 卡片的 “+” 照 AirPods 实测做：点一下图片 0.5s 淡出、一段说明淡入，按钮 0.5s `cubic-bezier(.66,0,.2,1)` 转 45° 成 “×”。卡片从整块链接改为 `article` + `button`，说明里带一条进暗房的链接。
+
+审查结论（ocr delegate preview，手工看）
+- High：无。
+- Medium：大图里图片最初用 `height:100%` 放在 grid 里，百分比高度不生效，图按原始尺寸溢出压住标题。改为 flex 容器 + `max-height:100%`。
+- Medium：九宫格里竖长的图（火箭、点唱机、翻盖手机）撑破卡片压住文字。给图和卡片定高 150px（手机 84px）。这一段用了多处 `!important` 去压旧规则，属于已记录的“样式层叠待压平”问题的延续。
+- Low：抠图边缘。唱片只保留了转盘和唱臂，底座被模型去掉；火箭底部裁掉了 4.5% 以去掉树丛残片。
+- 已证伪：AirPods 页的大图和卡片没有滚动驱动动画（页面上查不到 scroll 动画标记），所以首页不加滚动入场。
+
+测试：1300、1024、390 三个宽度下，三张大图的图片底边都在标题上方，九格图片都在文字上方；无 JS 报错；暂停键、“+” 展开、说明里的链接、`shell.py` 音乐连续性通过。
+没验证：真机 GPU；线上缓存；Safari。
