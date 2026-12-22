@@ -451,3 +451,14 @@ ocr delegate preview: 17 files reviewable (10 version bumps), all reviewed. No H
 - Medium: these are overrides stacked on older rules, so the stylesheets now hold three generations of the same selectors. They work, but the files should be flattened in a quiet moment. The Google Fonts links are still in the HTML and now unused (Low).
 - Medium, fixed before commit: on phones the tile pictures overflowed their tiles.
 - Links bumped to `?v=10`. Checked at 1300×800 and 390×844: home, object page, darkroom page, darkroom tool, timeline, About; navigation and music test passes; no console errors.
+
+## 2026-12-22 · try/offer: third pass, laid out as a plain offer-letter template
+
+ocr delegate preview: 1 file reviewable (try/offer/index.html, modified), reviewed. No High/Critical found.
+
+- Why: the second pass still read as a mock-up (centred name, bold headings, handwritten lines, a yellow flag). This pass follows the layout of the Google 2008 offer letter the owner sent as a picture: letterhead block at top left with small address lines, date, addressee, a "Re: Offer of Employment with …" line, then serif justified paragraphs with no headings, signature block, acceptance, enclosures.
+- Not taken from it, on purpose: the company's logo, name, address and sentences. A letter on this site carrying a real employer's letterhead and addressed to the owner would be a forged offer. The firm's fields stay as yellow bracketed template fields until the visitor types in them.
+- Fields: the owner's fields (position, start date, five "basis" sentences) fill on click or Enter and turn into plain text; three of them end in a link to an enclosure. The firm's fields (name, office address, salary, signer name and title) are typed by the visitor; the name is mirrored into three places and into the reply subject, URL-encoded. Handwriting is used only for the owner's signature and date.
+- Low, left as is: typed input in the firm's fields is not length-limited (paste is); long text wraps. Without JavaScript the owner's fields stay as bracketed labels.
+- All text goes in through textContent; no innerHTML.
+- Checked: 1345 px and 390 px in Chromium, no console errors, no horizontal scroll, keyboard fill, enclosure links resolve. Not covered: Firefox, Safari, automated tests, Chinese version.

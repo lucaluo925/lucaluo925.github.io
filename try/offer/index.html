@@ -9,93 +9,70 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mynerve&display=swap" rel="stylesheet">
 <style>
-:root{--desk:#E3E5E8;--paper:#FFFFFF;--ink:#000;--mute:#6B6E72;--pen:#1B3FA8;--link:#0B3FD9;--flag:#FFD83A;
-  --body:Arial,"Helvetica Neue",Helvetica,"PingFang SC","Microsoft YaHei",sans-serif;
-  --mark:"Times New Roman",Times,"Songti SC",serif;
+:root{--desk:#E3E5E8;--paper:#FFFFFF;--ink:#000;--hl:#FFF23A;--link:#0563C1;--pen:#1B3FA8;
+  --body:"Times New Roman",Times,"Songti SC","Noto Serif",serif;
+  --sans:Arial,"Helvetica Neue",Helvetica,"PingFang SC",sans-serif;
   --hand:"Mynerve","Bradley Hand","Segoe Print",cursive;
   --pad:clamp(22px,9vw,96px)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--desk);color:var(--ink);font:400 15.5px/1.36 var(--body);padding:clamp(18px,4vw,48px) 12px 36px}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 16px/1.3 var(--body);padding:clamp(18px,4vw,48px) 12px 36px}
 .sheet{position:relative;max-width:816px;min-height:1056px;margin:0 auto;background:var(--paper);display:flex;flex-direction:column;
-  padding:clamp(30px,7vw,72px) var(--pad) clamp(26px,5vw,48px);
+  padding:clamp(30px,7vw,76px) var(--pad) clamp(26px,5vw,52px);
   box-shadow:0 1px 1px rgba(0,0,0,.08),0 18px 44px -22px rgba(0,0,0,.35)}
-.clip{position:absolute;right:clamp(14px,5vw,56px);top:-14px;width:100px;transform:rotate(2.2deg)}
+.clip{position:absolute;right:clamp(14px,5vw,56px);top:-14px;width:100px;transform:rotate(1.6deg)}
 .clip img{display:block;width:100px;height:120px;object-fit:cover;object-position:50% 16%;filter:none;background:#eee;
   box-shadow:0 1px 2px rgba(0,0,0,.18),0 8px 16px -8px rgba(0,0,0,.4)}
 .clip svg{position:absolute;left:35px;top:-13px;width:26px;height:56px}
 
-/* letterhead: the firm types its own name */
-.firm{font:700 30px/1.15 var(--mark);text-align:center;max-width:calc(100% - 236px);margin:0 auto 54px;min-height:1.15em;outline:0;
-  border-bottom:1px dashed transparent;letter-spacing:.01em;overflow-wrap:anywhere}
-.firm:empty::before{content:"Your firm";color:#A9ACB0;font-weight:400;font-style:italic}
-.firm:hover,.firm:focus{border-bottom-color:#BFC2C6}
+/* letterhead block, top left: wordmark, then small address lines */
+.lh{max-width:calc(100% - 150px);margin:0 0 30px}
+.mark{font:700 27px/1.15 var(--sans);letter-spacing:-.01em;margin:0 0 6px;overflow-wrap:anywhere}
+.addr{font:400 11.5px/1.4 var(--sans)}
 
-p{margin:0 0 14px;text-align:justify}
-.to{text-align:left;margin-bottom:18px}
-h2{font:700 15.5px/1.36 var(--body);text-decoration:underline;text-underline-offset:2px;margin:6px 0 13px}
-u{text-underline-offset:2px}
+p{margin:0 0 15px;text-align:justify}
+.l{text-align:left}
 a{color:var(--link)}
 
-/* blanks */
-.fm{display:inline-block;min-width:108px;border-bottom:1px solid var(--ink);text-align:center;cursor:text;vertical-align:baseline;min-height:1.2em;line-height:1.2}
-.fm:not(:empty){min-width:0;border-bottom:0;cursor:auto}
-.bl{appearance:none;border:0;background:none;padding:0 5px;margin:0 2px;cursor:pointer;color:var(--pen);
-  font:400 20px/1.1 var(--hand);display:inline-block;min-width:124px;text-align:left;vertical-align:baseline;
-  border-bottom:1px solid var(--ink);min-height:1.2em;transition:background-color .15s}
-.bl:hover,.bl:focus-visible{background:rgba(255,225,90,.4);outline:0}
-.type{display:inline-block;min-width:168px;padding:0 5px;border-bottom:1px solid var(--ink);outline:0;min-height:1.2em;line-height:1.2;vertical-align:baseline;transition:background-color .15s}
-.type:hover,.type:focus{background:rgba(255,225,90,.4)}
-.bl.caret:empty::after,.ln.caret .w:empty::after{content:"";display:inline-block;width:1.5px;height:.9em;background:var(--pen);vertical-align:-2px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
+/* fields: yellow while they wait, plain text once filled */
+.f{background:var(--hl);-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:0;outline:0;transition:background-color .25s}
+.f.mine{cursor:pointer}
+.f.mine:hover,.f.mine:focus-visible{background:#FFD400}
+.f.mine.done{background:transparent;cursor:auto}
+#role.done{cursor:pointer;border-bottom:1px dotted #8A8D91}
+.f.firm{cursor:text;min-width:1ch;display:inline-block;min-height:1.15em;vertical-align:baseline}
+.f.firm:empty::before,.f.fm:empty::before{content:attr(data-ph)}
+.f.firm:hover,.f.firm:focus{background:#FFD400}
+.f.firm.has,.f.fm.has{background:transparent}
+.f.firm.has:hover,.f.firm.has:focus{background:#FFF7A8}
+.f.fm{cursor:pointer}.f.fm.has{cursor:auto}
+a.f{color:inherit;text-decoration:none;cursor:pointer}
+a.f:hover,a.f:focus-visible{background:#FFD400}
 
-/* basis: square bullets, ruled lines */
-ul.basis{list-style:none;margin:2px 0 16px;padding:0 0 0 clamp(18px,5vw,48px)}
-ul.basis li{display:grid;grid-template-columns:24px 1fr;align-items:start}
-ul.basis li::before{content:"";width:5px;height:5px;background:var(--ink);margin-top:19px}
-.ln{display:block;padding:0 4px;margin:0;cursor:pointer;text-align:left;min-height:34px;color:var(--pen);font:400 20px/34px var(--hand);
-  background:repeating-linear-gradient(to bottom,transparent 0 33px,var(--ink) 33px 34px);transition:background-color .15s}
-.ln:hover,.ln:focus-visible{background-color:rgba(255,225,90,.4);outline:0}
-.ln.done{cursor:auto}.ln.done:hover{background-color:transparent}
-.ln a{color:inherit;margin-left:6px;white-space:nowrap}
+.sig{margin:26px 0 0}
+.sig .line{width:min(290px,100%);border-bottom:1px solid var(--ink);height:44px;display:flex;align-items:flex-end;padding:0 2px 3px}
+.sig p{margin:2px 0 0;text-align:left}
+.hand{font:400 26px/1 var(--hand);color:var(--pen)}
+.acc{margin:26px 0 0}
+.acc .row{display:flex;flex-wrap:wrap;gap:6px 40px;align-items:flex-end}
+.acc .date{display:flex;align-items:flex-end;gap:8px}
+.acc .date .line{width:190px}
+.acc .date .hand{font-size:22px}
 
-/* signatures */
-.close{margin:8px 0 0;text-align:left}
-.sign{display:flex;align-items:flex-end;position:relative;width:min(300px,100%);height:50px;border-bottom:1px solid var(--ink);padding:0 4px 1px;
-  font:400 27px/1 var(--hand);color:var(--pen);text-decoration:none}
-a.sign{cursor:pointer;transition:background-color .15s}
-a.sign:hover,a.sign:focus-visible{background:rgba(255,225,90,.4);outline:0}
-.flag{position:absolute;right:calc(100% + 6px);bottom:5px;width:calc(var(--pad) + 6px);min-width:86px;height:23px;background:var(--flag);
-  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%);
-  font:700 11.5px/23px var(--body);color:#3D3200;text-align:right;padding-right:16px}
-.under{margin:3px 0 0;text-align:left}
-.ack{margin:30px 0 0;text-align:left}
-.ack .bl{min-width:44px;text-align:center;cursor:default}
-.ack .bl:hover{background:none}
-
-.encl{margin:30px 0 0}
-.encl p{margin:0 0 4px;text-align:left}
-.encl ol{margin:0;padding:0 0 0 clamp(18px,5vw,48px);list-style:none;counter-reset:e}
-.encl li{counter-increment:e;display:grid;grid-template-columns:24px 1fr}
-.encl li::before{content:counter(e) "."}
-
-.fn{margin:auto 0 0;padding-top:34px;font:italic 400 12.5px/1.35 var(--body);text-align:left}
-.pg{margin:18px 0 0;padding-bottom:6px;border-bottom:1px solid #9A9DA1;text-align:right;font-size:13px}
-.pg b{font-weight:400;font-size:16px}
-.foot{max-width:816px;margin:16px auto 0;display:flex;gap:20px;font:400 14px/1.4 var(--body)}
+.encl{margin:28px 0 0}
+.encl p{margin:0 0 3px;text-align:left}
+.encl ol{margin:0;padding:0 0 0 30px}
+.pg{margin:auto 0 0;padding:30px 0 6px;border-bottom:1px solid #9A9DA1;text-align:right;font:400 12.5px/1 var(--sans)}
+.pg b{font-weight:400;font-size:15px}
+.foot{max-width:816px;margin:16px auto 0;display:flex;gap:20px;font:400 14px/1.4 var(--sans)}
 .foot a{color:#55585C;text-decoration:none}.foot a:hover{color:#000;text-decoration:underline}
 
 @media (max-width:600px){
-  body{font-size:15px}
   .sheet{min-height:0}
   .clip{width:76px}.clip img{width:76px;height:92px}.clip svg{left:25px}
-  .firm{font-size:24px;text-align:left;max-width:calc(100% - 92px);margin:0 0 40px}
+  .lh{max-width:calc(100% - 96px)}.mark{font-size:22px}
   p{text-align:left}
-  .bl,.ln{font-size:18.5px}
-  .flag{right:auto;left:calc(-1*var(--pad) - 10px);width:86px}
-  a.sign{padding-left:58px}
 }
-@media (prefers-reduced-motion:reduce){.bl.caret:empty::after,.ln.caret .w:empty::after{animation:none}}
 </style>
 </head>
 <body>
@@ -105,40 +82,48 @@ a.sign:hover,a.sign:focus-visible{background:rgba(255,225,90,.4);outline:0}
     <img src="../../assets/portrait.webp" width="900" height="882" alt="Haoyuan Luo">
   </div>
 
-  <div class="firm" id="firm" contenteditable="true" spellcheck="false" role="textbox" aria-label="Your firm"></div>
+  <div class="lh">
+    <div class="mark"><span class="f firm" id="firm" contenteditable="true" spellcheck="false" role="textbox" aria-label="Firm name" data-ph="[Firm name]" data-max="60"></span></div>
+    <div class="addr"><span class="f firm" contenteditable="true" spellcheck="false" role="textbox" aria-label="Office address" data-ph="[Office address]" data-max="90"></span></div>
+  </div>
 
-  <p class="to" id="date">22 December 2026</p>
-  <p class="to">Haoyuan Luo<br>Davis, California</p>
-  <p class="to">Dear Haoyuan,</p>
+  <p class="l" id="date">22 December 2026</p>
+  <p class="l">Haoyuan Luo<br>Davis, California</p>
+  <p class="l">Re: Offer of Employment with <span class="f fm" data-ph="[Firm name]"></span></p>
+  <p class="l">Dear Haoyuan:</p>
 
-  <p>We at <span class="fm"></span>* (the “Firm”) are pleased to offer you employment on the terms set out in this letter.</p>
+  <p><span class="f fm" data-ph="[Firm name]"></span> (the “Firm”) is pleased to offer you the position of <span class="f mine" id="role" role="button" tabindex="0" data-cycle="Financial Analyst Intern|FP&amp;A Intern|Investment Research Intern|Credit Risk Intern">[Position]</span>. Your start date will be in <span class="f mine" role="button" tabindex="0" data-fill="summer 2027">[Start date]</span>.</p>
 
-  <h2>Role within the Firm</h2>
-  <p>Your title will be <button class="bl" id="role" type="button" aria-label="Title" data-cycle="Financial Analyst Intern|FP&amp;A Intern|Investment Research Intern|Credit Risk Intern"></button>. You will start in <button class="bl" id="start" type="button" aria-label="Start date" data-fill="summer 2027" style="min-width:104px"></button>.</p>
+  <p>You will receive a salary of <span class="f firm" contenteditable="true" spellcheck="false" role="textbox" aria-label="Salary" data-ph="[Salary]" data-max="40"></span>, paid on the Firm’s regular payroll schedule and subject to payroll deductions and tax withholdings.</p>
 
-  <h2>Compensation</h2>
-  <p><u>Salary</u>: <span class="type" id="pay" contenteditable="true" spellcheck="false" role="textbox" aria-label="Salary"></span> (less applicable taxes and deductions).</p>
+  <p>You are being offered this position on the basis of your own work and experience.
+    <span class="f mine" role="button" tabindex="0" data-fill="You spent four months in quantitative research at Huayuan Securities, where you screened 49 candidate stock-selection signals.">[Quantitative research]</span>
+    <span class="f mine" role="button" tabindex="0" data-fill="Before that you supported a semiconductor-memory IPO in its investment banking division.">[Investment banking]</span>
+    <span class="f mine" role="button" tabindex="0" data-href="../../finreason.html" data-encl="Enclosure 1" data-fill="Your system for checking XBRL filings scored 98.38% in the development phase of the FinReason Cup 2026, and the paper describing it was accepted">[Verification system]</span>
+    <span class="f mine" role="button" tabindex="0" data-href="../../book.html" data-encl="Enclosure 2" data-fill="You placed 9th of 251 teams forecasting a bank’s transaction volume and 6th of 39 predicting loan defaults">[Competitions]</span>
+    <span class="f mine" role="button" tabindex="0" data-href="../../market-entry.html" data-encl="Enclosure 3" data-fill="You wrote a 16-page study on entering the US personal-audio market, with 55 numbered sources">[Market study]</span></p>
 
-  <h2>Basis for this Offer</h2>
-  <p>You are being offered employment on the basis of the following work.</p>
-  <ul class="basis">
-    <li><div class="ln" role="button" tabindex="0" aria-label="Basis 1" data-fill="Four months in quantitative research at Huayuan Securities, screening 49 stock-selection signals."><span class="w"></span></div></li>
-    <li><div class="ln" role="button" tabindex="0" aria-label="Basis 2" data-fill="Before that, support on a semiconductor-memory IPO in the investment banking division."><span class="w"></span></div></li>
-    <li><div class="ln" role="button" tabindex="0" aria-label="Basis 3" data-href="../../finreason.html" data-encl="Encl. 1" data-fill="A system that checks XBRL filings, 98.38% in the development phase, paper accepted."><span class="w"></span></div></li>
-    <li><div class="ln" role="button" tabindex="0" aria-label="Basis 4" data-href="../../book.html" data-encl="Encl. 2" data-fill="9th of 251 forecasting a bank's transaction volume, 6th of 39 predicting loan defaults."><span class="w"></span></div></li>
-    <li><div class="ln" role="button" tabindex="0" aria-label="Basis 5" data-href="../../market-entry.html" data-encl="Encl. 3" data-fill="A 16-page study on entering the US personal-audio market, 55 numbered sources."><span class="w"></span></div></li>
-  </ul>
+  <p>Your employment with the Firm will be at will. You or the Firm may end it at any time, with or without cause and with or without notice.</p>
 
-  <h2>Contingencies</h2>
   <p>This offer is contingent on an interview. To arrange one, the Firm will write to you at <a href="mailto:zixluo@ucdavis.edu">zixluo@ucdavis.edu</a>.</p>
 
-  <p class="close">Sincerely,</p>
-  <a class="sign" id="sign" href="mailto:zixluo@ucdavis.edu?subject=Offer%20of%20employment" aria-label="Sign for the Firm"><span class="flag">Sign here</span></a>
-  <p class="under">Human Resources Executive, <span class="fm"></span></p>
+  <p>Your signed acceptance appears below. This letter takes effect once it is signed on behalf of the Firm.</p>
 
-  <p class="ack">Acknowledged and Agreed on this <span class="bl" id="day">22</span> day of <span id="my">December 2026</span></p>
-  <div class="sign">Haoyuan Luo</div>
-  <p class="under">Haoyuan Luo</p>
+  <p class="l">Sincerely,</p>
+  <div class="sig">
+    <div class="line"><a class="f" id="sign" href="mailto:zixluo@ucdavis.edu?subject=Offer%20of%20employment">[Signature]</a></div>
+    <p><span class="f firm" contenteditable="true" spellcheck="false" role="textbox" aria-label="Name" data-ph="[Name]" data-max="60"></span></p>
+    <p><span class="f firm" contenteditable="true" spellcheck="false" role="textbox" aria-label="Title" data-ph="[Title]" data-max="60"></span></p>
+    <p><span class="f fm" data-ph="[Firm name]"></span></p>
+  </div>
+
+  <div class="acc">
+    <p class="l">Accepted:</p>
+    <div class="row">
+      <div class="sig" style="margin:0"><div class="line hand">Haoyuan Luo</div><p>Haoyuan Luo</p></div>
+      <div class="date"><span>Date</span><div class="sig" style="margin:0"><div class="line hand" id="hdate">22 December 2026</div></div></div>
+    </div>
+  </div>
 
   <div class="encl">
     <p>Enclosures</p>
@@ -150,7 +135,6 @@ a.sign:hover,a.sign:focus-visible{background:rgba(255,225,90,.4);outline:0}
     </ol>
   </div>
 
-  <p class="fn">*Your formal employer will be the firm named at the top of this letter.</p>
   <p class="pg"><b>1</b> of <b>1</b></p>
 </main>
 <nav class="foot">
@@ -160,55 +144,51 @@ a.sign:hover,a.sign:focus-visible{background:rgba(255,225,90,.4);outline:0}
 <script>
 (function(){
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
-  try { var now = new Date();
-    document.getElementById('date').textContent = now.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-    document.getElementById('day').textContent = now.getDate();
-    document.getElementById('my').textContent = now.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
-  } catch(e){}
+  try { var d = new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+    document.getElementById('date').textContent = d; document.getElementById('hdate').textContent = d; } catch(e){}
   function write(el, text, done){
     if (still) { el.textContent = text; done && done(); return; }
-    var i = 0; el.textContent = '';
-    (function tick(){ el.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(tick, 14 + Math.random()*20); else done && done(); })();
+    var i = 0, step = Math.max(1, Math.round(text.length/70)); el.textContent = '';
+    (function tick(){ i = Math.min(text.length, i + step); el.textContent = text.slice(0, i); if (i < text.length) setTimeout(tick, 16); else done && done(); })();
   }
-  /* title and start date */
+  /* his fields: click to fill */
   var role = document.getElementById('role'), opts = role.getAttribute('data-cycle').split('|'), k = -1, busy = false;
-  role.addEventListener('click', function(){ if (busy) return; busy = true; k = (k+1) % opts.length; write(role, opts[k], function(){ busy = false; }); });
-  var start = document.getElementById('start');
-  start.addEventListener('click', function(){ if (!start.textContent) write(start, start.getAttribute('data-fill')); });
-  /* basis lines */
-  var lines = [].slice.call(document.querySelectorAll('.ln'));
-  function nextCaret(){ lines.forEach(function(l){ l.classList.remove('caret'); });
-    for (var i=0;i<lines.length;i++) if (!lines[i].dataset.done) { lines[i].classList.add('caret'); break; } }
-  lines.forEach(function(l){
-    l.addEventListener('click', function(ev){
-      if (ev.target.tagName === 'A' || l.dataset.done) return;
-      l.dataset.done = '1'; l.classList.add('done'); l.removeAttribute('role'); l.removeAttribute('tabindex'); l.removeAttribute('aria-label');
-      write(l.querySelector('.w'), l.getAttribute('data-fill'), function(){
-        var h = l.getAttribute('data-href');
-        if (h) { var a = document.createElement('a'); a.href = h; a.textContent = l.getAttribute('data-encl'); l.appendChild(a); }
+  function fillRole(){ if (busy) return; busy = true; k = (k+1) % opts.length; role.classList.add('done'); role.setAttribute('aria-label','Position, press to change'); write(role, opts[k], function(){ busy = false; }); }
+  [].forEach.call(document.querySelectorAll('.f.mine'), function(el){
+    function go(ev){
+      if (el === role) return fillRole();
+      if (el.dataset.done || (ev && ev.target.tagName === 'A')) return;
+      el.dataset.done = '1'; el.classList.add('done'); el.removeAttribute('role'); el.removeAttribute('tabindex');
+      var h = el.getAttribute('data-href');
+      write(el, el.getAttribute('data-fill'), function(){
+        if (!h) return;
+        var a = document.createElement('a'); a.href = h; a.textContent = el.getAttribute('data-encl');
+        el.appendChild(document.createTextNode(' (')); el.appendChild(a); el.appendChild(document.createTextNode(').'));
       });
-      nextCaret();
-    });
-    l.addEventListener('keydown', function(ev){ if ((ev.key === 'Enter' || ev.key === ' ') && !l.dataset.done) { ev.preventDefault(); l.click(); } });
+    }
+    el.addEventListener('click', go);
+    el.addEventListener('keydown', function(ev){ if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
   });
-  /* what the firm types: its name (mirrored into the letter and the reply subject) and the salary */
+  /* the firm's fields: typed by the visitor, kept as plain text */
   var firm = document.getElementById('firm'), mirrors = [].slice.call(document.querySelectorAll('.fm')), sign = document.getElementById('sign'), base = sign.getAttribute('href');
-  function plain(el, max){
-    el.addEventListener('paste', function(e){ e.preventDefault(); var t = (e.clipboardData || window.clipboardData).getData('text').replace(/\s+/g,' ').slice(0,max); if (!document.execCommand('insertText', false, t)) { el.textContent = (el.textContent + t).slice(0,max); el.dispatchEvent(new Event('input')); } });
+  [].forEach.call(document.querySelectorAll('.f.firm'), function(el){
+    var max = +el.getAttribute('data-max') || 60;
+    el.addEventListener('paste', function(e){ e.preventDefault(); var t = (e.clipboardData || window.clipboardData).getData('text').replace(/\s+/g,' ').slice(0,max);
+      if (!document.execCommand('insertText', false, t)) { el.textContent = (el.textContent + t).slice(0,max); el.dispatchEvent(new Event('input')); } });
     el.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); el.blur(); } });
-  }
-  plain(firm, 60); plain(document.getElementById('pay'), 40);
-  firm.addEventListener('input', function(){
-    var n = firm.textContent.replace(/\s+/g,' ').trim().slice(0,60);
-    if (!n) firm.textContent = '';
-    mirrors.forEach(function(m){ m.textContent = n; });
-    sign.setAttribute('href', n ? base + encodeURIComponent(' from ' + n) : base);
+    el.addEventListener('input', function(){
+      var v = el.textContent.replace(/\s+/g,' ').trim(); if (!v) el.textContent = '';
+      el.classList.toggle('has', !!v);
+      if (el !== firm) return;
+      var n = v.slice(0,60);
+      mirrors.forEach(function(m){ m.textContent = n; m.classList.toggle('has', !!n); });
+      sign.setAttribute('href', n ? base + encodeURIComponent(' from ' + n) : base);
+    });
   });
   mirrors.forEach(function(m){ m.addEventListener('click', function(){ if (!m.textContent) firm.focus(); }); });
-  /* the letter fills in its first lines, then waits */
-  setTimeout(function(){ role.click(); }, 500);
-  setTimeout(function(){ start.click(); }, 1500);
-  setTimeout(function(){ lines[0].click(); }, 2400);
+  /* two fields fill themselves to show how the letter works; the rest wait */
+  setTimeout(fillRole, 600);
+  setTimeout(function(){ var s = document.querySelectorAll('.f.mine')[1]; if (s && !s.dataset.done) s.click(); }, 1500);
 })();
 </script>
 </body>
