@@ -408,3 +408,15 @@ ocr delegate preview: 17 files reviewable (10 are version-number bumps in stubs)
 - Low: `marble()` in chrome.js duplicates `drawBg()` in story.js and index.html (three copies of the same recipe). Left as is; merging them touches the main page's non-module script.
 - Links bumped to `?v=6`.
 - Checked at 1300×800: object page, darkroom page, timeline; navigation test passes; no console errors. Phone size not re-shot this round.
+
+## 2026-12-22 · try/: two trial front pages for the job site (offer letter, spreadsheet)
+
+ocr delegate preview: 2 files reviewable (try/offer/index.html, try/sheet/index.html), both reviewed. Root index.html not touched.
+
+- High, fixed (offer): the "see it" link was appended inside a `<button>`. Firefox does not deliver clicks to links nested in buttons, so the jump would have been dead there. The reason lines are now `div role="button"` with Enter/Space handling; once filled they drop the role and stop highlighting.
+- Medium, fixed (sheet): the document-level key handler swallowed Enter on a focused sheet tab (the tab never opened by keyboard), trapped Tab, and cancelled Cmd/Ctrl/Alt + arrow (browser back). It now ignores modifier chords and focused controls, and leaves Tab alone.
+- Medium, fixed (sheet): `table-layout:fixed` had no table width, so the browser fell back to auto layout and the photo cell was stretched. Width is now set from the column list.
+- Medium, fixed (sheet): on a phone the first selection scrolled the name and photo off screen (a merged cell wider than the window). A cell's left edge is no longer scrolled out of view; the first selection is E13 when visible, otherwise C20.
+- Low, fixed: resize rebuilt the grid and reset scroll on every event; now only when the width changes, scroll kept. Pasted rich text in the letterhead is flattened to plain text. Blank buttons have labels.
+- Facts checked against the existing pages and the resume record: 98.38% vs 33.09% baseline (finreason.html), 9/251, 6/39, 49 signals, 21 formulas, 73 weeks, 16 pages, 55 sources, internship months. One wording fixed: the investment-banking line said "the summer before"; both internships were in 2026.
+- Not covered: no automated tests (checked by hand with Playwright at 1345 px and 390 px, Chromium only; Firefox is not installed in this container). Both pages are English only for now.
