@@ -348,3 +348,14 @@ ocr delegate preview: 18 files reviewable (workspace), all reviewed by hand agai
 - Medium, not changed: `body:has(...)` hides the bar during the intro; browsers without `:has` show the bar over the intro, which still works.
 - Removed dead CSS `.dkprev` (unused since the darkroom block changed earlier).
 - Checked: all 9 object pages, darkroom page, shelf, #machine, #timeline, #sources render in headless Chrome at 1300×800 and 390×844 with no console errors; music carries from an object page to the darkroom page to the app; header current-page mark and dark variant switch; corner TV hides at notes and footer.
+
+## 2026-12-22 · then-again: one palette, sentence-case headings, scrolling home page
+
+ocr delegate preview: 5 files reviewable, all reviewed. No High/Critical found.
+
+- Palette: every warm black and cream (#0c0b0a, #141210, #2c2823, #efeae0, #f0ece4 and relatives) in the darkroom app CSS, darkroom page, object pages and footer mapped to one family derived from ink #0d1020 and silver #dfe2e6. Accent is lime only; mint, pink and the rainbow gradient are gone (halo rays on the "now" side are ink). Film frames drawn on canvas were left alone because they are picture content. Orange stays only in the date stamp.
+- Home page now scrolls inside `#hw`: stage, list of nine objects, darkroom band, footer. `shelf.children` is still only the nine objects (the code relies on that), so the new sections are siblings, not children.
+- Object pages: marble fades out after the hero (`--bgo`), white frame removed, pictures fill their frame with the photo's own ratio (tall photos get a tall frame), corner TV only shows in the hero.
+- Medium, fixed: on phones the 3D object stayed on screen over the next section; it now leaves with the hero as on desktop.
+- Low, fixed: footer brand overflowed at 390px.
+- Checked: 9 object pages, home, darkroom page, #machine, #timeline at 1300×800 and 390×844, no console errors; music hand-off and nav test still pass.

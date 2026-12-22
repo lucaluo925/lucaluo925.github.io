@@ -134,12 +134,11 @@ if(gap) nums.push([gap.about?'≈'+Math.round(gap.v/5)*5:gap.v,gap.about?'years 
 if(D.n) nums.push([D.n[0]+(D.src.length?'<sup><a href="#n1" aria-label="Note 1">1</a></sup>':''),D.n[1]]);
 const DKI=`../../darkroom/img/${D.lk}`;
 document.body.insertAdjacentHTML('afterbegin',`
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gHolo" gradientUnits="userSpaceOnUse" x1="-100" y1="-60" x2="100" y2="60"><stop offset="0" stop-color="#ff5fc8"/><stop offset=".28" stop-color="#7b6bff"/><stop offset=".52" stop-color="#4fd8ff"/><stop offset=".76" stop-color="#6dffb0"/><stop offset="1" stop-color="#d6ff5a"/></linearGradient></defs></svg>
 <canvas id="bg" aria-hidden="true"></canvas>
 ${has3d?'<canvas id="stage" aria-hidden="true"></canvas>':''}
 ${bar('../../',{cta:`../../#machine/${D.lk}/${id}`,here:'objects'})}
 <main>
-<section id="hero" aria-label="${esc(D.t)}">
+<section id="hero" class="${has3d?'':'nosteps'}" aria-label="${esc(D.t)}">
   <div class="pin">
     <div class="hero-t">
       <div class="eyebrow case-n"><i></i>Object ${String(I+1).padStart(2,'0')} of ${ORDER.length}</div>
@@ -168,13 +167,13 @@ ${bar('../../',{cta:`../../#machine/${D.lk}/${id}`,here:'objects'})}
 </section>
 
 <section class="spec" aria-labelledby="hSpec">
-  <div class="sh"><div class="eyebrow">At a glance</div><h2 id="hSpec">Then and now</h2></div>
+  <div class="sh"><h2 id="hSpec">Then and now</h2></div>
   <table><thead><tr><th scope="col"><span class="vh">Detail</span></th><th scope="col"><span class="tg t">${D.y1}</span></th><th scope="col"><span class="tg n">${D.y2}</span></th></tr></thead>
   <tbody>${D.g.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table>
   <dl class="nums">${nums.map(n=>`<div><dt>${n[1]}</dt><dd>${n[0]}</dd></div>`).join('')}</dl>
 </section>
 
-${D.ph.now?`<section id="cmp" aria-labelledby="hCmp"><div class="eyebrow">Side by side</div><h2 id="hCmp">Drag to compare</h2><p class="sub">${D.y1} on the left, ${D.y2} on the right.</p>
+${D.ph.now?`<section id="cmp" aria-labelledby="hCmp"><h2 id="hCmp">Drag to compare</h2><p class="sub">${D.y1} on the left, ${D.y2} on the right.</p>
   <div class="slider" id="slider"><img src="${img('raw-'+id+'-now')}" alt="${esc(D.ph.now[0])}" loading="lazy"><img class="a" src="${img('raw-'+id+'-then')}" alt="${esc(D.ph.then[0])}" loading="lazy">
   <span class="tg t">${D.y1}</span><span class="tg n">${D.y2}</span><div class="bar"><b>&harr;</b></div><input type="range" min="0" max="100" value="50" aria-label="Compare then and now"></div></section>`:''}
 
@@ -216,7 +215,6 @@ function drawBg(){
     val=Math.max(70,Math.min(248,val)); const k=(j*w+i)*4; im.data[k]=val;im.data[k+1]=val+1;im.data[k+2]=val+4;im.data[k+3]=255; }
   ox.putImageData(im,0,0); x.imageSmoothingQuality='high'; x.drawImage(o,0,0,W,H);
   x.fillStyle='rgba(236,238,242,.68)'; x.fillRect(0,0,W,H);
-  x.strokeStyle='#fff'; x.lineWidth=6; const m=Math.min(W,H); x.strokeRect(m*.05+24,m*.07+24,W-48-m*.1,H-48-m*.14);
 }
 drawBg(); addEventListener('resize',drawBg);
 addEventListener('pointermove',e=>{ const r=document.documentElement.style; r.setProperty('--px',((e.clientX/innerWidth-.5)*-18).toFixed(1)+'px'); r.setProperty('--py',((e.clientY/innerHeight-.5)*-18).toFixed(1)+'px'); mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5; });
@@ -260,8 +258,8 @@ function heroFrame(){
   $('yN').classList.toggle('on',p>(model?th[th.length-1]-.1:.55));
   if(model){
     const hh=Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*cam.position.z, hw=hh*cam.aspect, s=small?(model.view.small||model.view.scale*.7):model.view.scale;
-    const out=ramp(scrollY,hero.offsetTop+hero.offsetHeight-innerHeight,hero.offsetTop+hero.offsetHeight-innerHeight*.2);
-    root.position.set(small?0:hw*.42,small?-hh*.42:-hh*.06+out*hh*1.4,0); root.scale.setScalar(s);
+    const out=ramp(scrollY,hero.offsetTop+hero.offsetHeight-innerHeight,hero.offsetTop+hero.offsetHeight-innerHeight*.55);
+    root.position.set(small?0:hw*.42,(small?-hh*.42:-hh*.06)+out*hh*1.4,0); root.scale.setScalar(s);
     model.pose(p); model.group.rotation.x+=my*.08; model.group.rotation.y+=mx*.18; model.tick(1/60,M.on,reduce);
     shadow.position.set(root.position.x,root.position.y-3.2*s,0); shadow.scale.setScalar(s);
     $('stage').style.opacity=(1-out).toFixed(3); if(out<1) renderer.render(scene,cam);
@@ -281,7 +279,7 @@ function heroFrame(){
 ['slider','ba'].forEach(k=>{ const sl=$(k); if(sl){ const inp=sl.querySelector('input'); inp.addEventListener('input',()=>sl.style.setProperty('--x',inp.value+'%')); } });
 
 /* ---------- loop ---------- */
-function loop(){ heroFrame(); const H=document.documentElement.scrollHeight-innerHeight; $('prog').style.width=(scrollY/Math.max(1,H)*100).toFixed(2)+'%'; requestAnimationFrame(loop); }
+function loop(){ heroFrame(); document.documentElement.style.setProperty('--bgo',(1-ramp(scrollY,hero.offsetHeight-innerHeight*1.2,hero.offsetHeight-innerHeight*.3)).toFixed(3)); const H=document.documentElement.scrollHeight-innerHeight; $('prog').style.width=(scrollY/Math.max(1,H)*100).toFixed(2)+'%'; requestAnimationFrame(loop); }
 requestAnimationFrame(loop);
 
 /* ---------- the TV in the corner ---------- */
@@ -336,3 +334,7 @@ addEventListener('resize',()=>{ if(tvB){ const r=$('tvbig').getBoundingClientRec
 requestAnimationFrame(tvLoop);
 // the corner TV steps aside at the notes and footer, so it never covers them
 if('IntersectionObserver' in window){ const seen=new Set(); const io=new IntersectionObserver(es=>{ es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)); $('tvdock').classList.toggle('away',seen.size>0); }); ['src','site'].forEach(k=>$(k)&&io.observe($(k))); }
+// and it only sits in the hero, where nothing else needs that corner
+if('IntersectionObserver' in window){ new IntersectionObserver(es=>$('tvdock').classList.toggle('off',!es[0].isIntersecting)).observe(hero); }
+// a tall photo gets a tall frame instead of a hard crop
+document.querySelectorAll('.wide:not(.sm):not(.drawn) img').forEach(im=>{ const f=()=>{ const r=im.naturalWidth/im.naturalHeight, w=im.closest('.wide'); if(r<.95) w.classList.add('tall'); else w.querySelector('.ph').style.aspectRatio=Math.min(1.78,Math.max(1.2,r)).toFixed(3); }; if(im.complete&&im.naturalWidth) f(); else im.addEventListener('load',f,{once:true}); });
