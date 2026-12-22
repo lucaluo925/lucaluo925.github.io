@@ -563,3 +563,20 @@ ocr delegate preview: 4 files reviewable (assets/doc.css, enclosure-1.html, encl
 - Wording was checked with the sentence script from the owner's review skill: 65 English sentences, mean 10.6 words, none over 30 words, two flagged for clause markers and both read as single-clause on inspection. No dash, no "not X but Y". Chinese has no colon, semicolon, dash or ellipsis.
 - The facts are the same as in the previous version; nothing new was added in this pass.
 - Checked: Chromium at 1345 px and 390 px, both languages, no console errors, no horizontal scroll, links resolve. Not covered: Firefox, Safari, automated tests.
+## 2026-12-22 then-again 首页第一张大图换成循环视频
+
+范围：`then-again/index.html`（第一张大图的标记、1 条样式、暂停键脚本，iframe 版本号 15→16）；新增 `then-again/img/hero-walkman.{webm,mp4,jpg}`。
+
+做了什么
+- 用 `o/models.js` 里现成的 Walkman 3D 模型离线渲染 180 帧（1600×900，30fps，6 秒）：舱门打开、磁带进去、合上，再原路退回，首尾相接。编码成 webm（498KB）和 mp4（730KB），另存一帧做封面。渲染用的临时页面没有提交。
+- 第一张大图从“深蓝底 + 抠图浮动”改为浅灰底的整幅视频，文字和按钮改回深色字、蓝色按钮，和另外两张一致。
+- 暂停键现在真的控制视频；视频滚出屏幕自动暂停，滚回来时只有用户没手动暂停才继续；系统开了“减少动态效果”时不自动播放，只显示封面。
+
+审查结论（ocr delegate preview，手工看）
+- High：无。
+- Medium：`video.play()` 返回的 Promise 在被拦截自动播放时会 reject，三处调用都接了 `.catch`，按钮状态由 `play`/`pause` 事件同步，不会出现按钮显示“播放中”而画面不动。
+- Low：`.htile.dk` 的样式和 `hfloat` 关键帧现在没有元素使用，留在样式里没删。
+- Low：视频里的 Walkman 是站内自己建的模型，不是真机照片，和九宫格、物件页里的实物照片不是同一个东西。
+
+测试：1300 和 390 宽下视频自动播放（2.5 秒时 currentTime 2.5）、点暂停后停住、滚走再滚回仍保持暂停；无 JS 报错；`shell.py` 通过。
+没验证：Safari 和 iOS 的自动播放；线上缓存；真机 GPU。
