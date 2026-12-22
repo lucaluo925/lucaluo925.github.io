@@ -1,14 +1,15 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap');
 
 /* ============================================================
    Haoyuan Luo — quiet editorial + terminal
    tokens
    ============================================================ */
 :root{
-  --bg:#F6F6F3;--bg-2:#EDEDE9;--card:#FCFCFA;
-  --ink:#14151A;--ink-2:#767B85;--line:rgba(20,21,26,.13);--line-2:rgba(20,21,26,.07);
-  --acc:#2244E8;--acc-ink:#FFFFFF;--acc-text:#2244E8;--acc-soft:#E7EBFF;
-  --sans:"Mona Sans","Helvetica Neue",Arial,"PingFang SC","Noto Sans SC",sans-serif;
+  --bg:#F7F6F2;--bg-2:#EFEEE8;--card:#FCFBF7;
+  --ink:#191917;--ink-2:#6C6C66;--line:rgba(24,24,22,.14);--line-2:rgba(24,24,22,.07);
+  --acc:#2244E8;--acc-ink:#FFFFFF;--acc-text:#2244E8;--acc-soft:rgba(34,68,232,.09);
+  --serif:"Newsreader",Georgia,"Songti SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Noto Sans SC",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --hand:var(--mono);
   --ease:cubic-bezier(.22,1,.36,1);--io:cubic-bezier(.76,0,.24,1);
@@ -16,15 +17,15 @@
   --duo:grayscale(1) contrast(1.04) sepia(.5) hue-rotate(188deg) saturate(3.6) brightness(.96);
   color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0D0E11;--bg-2:#16181D;--card:#121419;--ink:#ECEDEA;--ink-2:#868C97;
-  --line:rgba(236,237,234,.15);--line-2:rgba(236,237,234,.08);
-  --acc:#4D74FF;--acc-ink:#0B0C0F;--acc-text:#8EA8FF;--acc-soft:rgba(77,116,255,.15);
+  --bg:#111110;--bg-2:#1A1A18;--card:#171715;--ink:#EDEDE7;--ink-2:#8E8E86;
+  --line:rgba(238,238,232,.16);--line-2:rgba(238,238,232,.08);
+  --acc:#7D9BFF;--acc-ink:#111110;--acc-text:#7D9BFF;--acc-soft:rgba(125,155,255,.13);
   --duo:grayscale(1) contrast(1.1) sepia(.5) hue-rotate(190deg) saturate(3.2) brightness(.88);
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0D0E11;--bg-2:#16181D;--card:#121419;--ink:#ECEDEA;--ink-2:#868C97;
-  --line:rgba(236,237,234,.15);--line-2:rgba(236,237,234,.08);
-  --acc:#4D74FF;--acc-ink:#0B0C0F;--acc-text:#8EA8FF;--acc-soft:rgba(77,116,255,.15);
+  --bg:#111110;--bg-2:#1A1A18;--card:#171715;--ink:#EDEDE7;--ink-2:#8E8E86;
+  --line:rgba(238,238,232,.16);--line-2:rgba(238,238,232,.08);
+  --acc:#7D9BFF;--acc-ink:#111110;--acc-text:#7D9BFF;--acc-soft:rgba(125,155,255,.13);
   --duo:grayscale(1) contrast(1.1) sepia(.5) hue-rotate(190deg) saturate(3.2) brightness(.88);
   color-scheme:dark}
 
@@ -44,7 +45,7 @@ html[data-lang="en"] [lang="zh"],html[data-lang="zh"] [lang="en"]{display:none!i
 .mute{color:var(--ink-2)}
 
 /* type primitives */
-.H{font-weight:570;text-transform:none;letter-spacing:-.028em;line-height:1.0}
+.H{font-family:var(--serif);font-weight:500;text-transform:none;letter-spacing:-.028em;line-height:1.0}
 html[data-lang="zh"] .H{letter-spacing:-.01em;line-height:1.14;font-weight:600}
 .hand{font-family:var(--mono);font-weight:500;font-size:.68em;text-transform:uppercase;letter-spacing:.14em;
   color:var(--ink-2);line-height:1.5}
