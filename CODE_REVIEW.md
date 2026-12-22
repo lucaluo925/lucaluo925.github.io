@@ -390,3 +390,7 @@ ocr delegate preview: 17 files reviewable, all reviewed. No High/Critical found.
 - Tested: home → object → next object → darkroom page → look → back, with music playing throughout (currentTime kept advancing, never paused); 1300×800 and 390×844; no console errors.
 
 - Same day, follow-up: CSS and JS links carry `?v=5` because a browser holding the old stylesheet showed two top bars inside the frame. Bump the number whenever these files change.
+
+## 2026-12-22 · then-again: timeline, credits and darkroom tool restyled
+
+ocr delegate preview: 1 file (then-again/index.html), CSS only, reviewed. No issues found. Timeline and credits lose the white card on marble and sit on plain silver at the 1200px width; headings, buttons and labels in these pages and in the darkroom tool use IBM Plex Sans in normal case. No JS changed. Checked at 1300x800 and 390x844, no console errors.
