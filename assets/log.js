@@ -90,3 +90,19 @@
   var nodes = document.querySelectorAll('.rw .t [lang="' + lang + '"], .rw .t:not(:has([lang]))');
   Array.prototype.forEach.call(nodes, function (el, i) { run(el, i * 55); });
 })();
+
+/* ---------- the record: flip between side A and side B ---------- */
+(function () {
+  var rec = document.querySelector('.rec');
+  if (!rec) return;
+  var disc = rec.querySelector('.disc');
+  function set(side) { rec.setAttribute('data-side', side); try { history.replaceState(null, '', side === 'b' ? '#b' : '#a'); } catch (e) {} }
+  function flip() {
+    var next = rec.getAttribute('data-side') === 'a' ? 'b' : 'a';
+    if (!disc || (window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches)) { set(next); return; }
+    disc.classList.remove('turn'); void disc.offsetWidth; disc.classList.add('turn');
+    setTimeout(function () { set(next); }, 260);
+  }
+  if (location.hash === '#b') rec.setAttribute('data-side', 'b');
+  Array.prototype.forEach.call(rec.querySelectorAll('[data-flip]'), function (el) { el.addEventListener('click', flip); });
+})();
