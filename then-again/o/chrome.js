@@ -17,19 +17,7 @@ export function bar(base,{cta,here,dark}={}){
 }
 
 export function foot(base){
-  return `<footer class="site" id="site">
-  <div class="ft-top">
-    <div><a class="ft-brand" href="${base}#shelf">Then,&nbsp;<b>Again</b></a>
-      <p>Nine objects that were sold twice, and a darkroom that puts your own photos through their years.</p></div>
-    <a class="cta big" href="${base}#machine"><i aria-hidden="true"></i>Open the darkroom</a>
-  </div>
-  <div class="ft-cols">
-    <div><h4>Objects</h4><ul>${OBJ.map(o=>`<li><a href="${base}o/${o[0]}/">${o[1]}</a></li>`).join('')}</ul></div>
-    <div><h4>Darkroom</h4><ul><li><a href="${base}#machine">Open the darkroom</a></li><li><a href="${base}darkroom/#looks">All seven looks</a></li><li><a href="${base}darkroom/#how">How it works</a></li></ul></div>
-    <div><h4>Site</h4><ul><li><a href="${base}#timeline">Timeline</a></li><li><a href="${base}#sources">Credits</a></li><li><a href="${base}../then-again.html">About this project</a></li></ul></div>
-  </div>
-  <div class="ft-bot"><span>&copy; 2026 Haoyuan Luo. Design, code and text.</span><span>Product and company names belong to their owners. This site is not affiliated with or endorsed by any company named.</span></div>
-</footer>`;
+  return `<footer class="site" id="site"><span>&copy; 2026 Haoyuan Luo</span><a href="${base}../then-again.html">About this project</a></footer>`;
 }
 
 // music that carries on from page to page; extra(on) lets a page add its own sound.
@@ -72,4 +60,21 @@ export function embedInit(base,title,onMusic){
   addEventListener('message',e=>{ if(e.origin!==location.origin||e.source!==parent) return; const d=e.data||{}; if(d.ta==='musicState'&&onMusic) onMusic(!!d.on); });
   const ready=()=>say({ta:'ready',title}); if(document.readyState==='complete') ready(); else addEventListener('load',ready);
   return {music:on=>say({ta:'music',on})};
+}
+
+// the marbled ground of the home page, for any page: draws into a fixed canvas and redraws on resize
+export function marble(c,seed=7){
+  const draw=()=>{ const W=c.width=innerWidth, H=c.height=innerHeight, x=c.getContext('2d');
+    const w=220,h=Math.max(60,Math.round(w*H/W)), o=document.createElement('canvas'); o.width=w;o.height=h;
+    const ox=o.getContext('2d'), im=ox.createImageData(w,h);
+    let s=seed; const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+    const G=Array.from({length:4096},rnd), g=(i,j)=>G[((i*73)^(j*151))&4095], sm=t=>t*t*(3-2*t);
+    const n2=(u,v)=>{const i=Math.floor(u),j=Math.floor(v),fu=sm(u-i),fv=sm(v-j); return (g(i,j)*(1-fu)+g(i+1,j)*fu)*(1-fv)+(g(i,j+1)*(1-fu)+g(i+1,j+1)*fu)*fv;};
+    for(let j=0;j<h;j++)for(let i=0;i<w;i++){ const u=i/26,v=j/26, q=n2(u,v)*2.2;
+      const f=.5*n2(u+q,v+q)+.27*n2(u*2.3+q,v*2.3)+.15*n2(u*5,v*5)+.08*n2(u*11,v*11);
+      let val=206+(f-.5)*90; const vein=Math.abs(f-.5); if(vein<.022) val-=70*(1-vein/.022); if(f<.36) val-=(0.36-f)*520;
+      val=Math.max(70,Math.min(248,val)); const k=(j*w+i)*4; im.data[k]=val;im.data[k+1]=val+1;im.data[k+2]=val+4;im.data[k+3]=255; }
+    ox.putImageData(im,0,0); x.imageSmoothingQuality='high'; x.drawImage(o,0,0,W,H);
+    x.fillStyle='rgba(236,238,242,.68)'; x.fillRect(0,0,W,H); };
+  draw(); let t=0; addEventListener('resize',()=>{ clearTimeout(t); t=setTimeout(draw,180); });
 }

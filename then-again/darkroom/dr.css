@@ -129,3 +129,7 @@ h2{font-family:var(--body);font-weight:600;font-size:clamp(28px,3.1vw,46px);line
 #src h3{font:600 13px var(--body);letter-spacing:0;text-transform:none}
 .sh{margin-bottom:5vh}
 .eyebrow{display:none}
+#bg{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+main{position:relative;z-index:1}
+.how{background:rgba(255,255,255,.55)}
+#src{background:transparent}

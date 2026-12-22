@@ -24,26 +24,14 @@
 .topbar .prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:0 50%}
 .topbar.dark .prog{background:var(--lime)}
 
-footer.site{position:relative;z-index:3;background:var(--silver,#dfe2e6);color:#3a4160;padding:10vh var(--gut) 5vh;font-size:14px;line-height:1.6;border-top:1.5px solid var(--ink)}
+footer.site{position:relative;z-index:3;min-height:52px;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:0 var(--gut,clamp(14px,3vw,36px));border-top:1px solid rgba(13,16,32,.14);background:rgba(236,238,242,.96);font:400 13px var(--body);color:#5a617c}
 footer.site a{color:var(--ink);text-decoration:none}
 footer.site a:hover{color:var(--blue)}
-.ft-top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:7vh;border-bottom:1px solid rgba(13,16,32,.18)}
-.ft-brand{font-family:var(--display);font-weight:800;font-size:clamp(27px,7vw,104px);line-height:.9;letter-spacing:-.04em;text-transform:uppercase;display:block;white-space:nowrap}
-.ft-brand b{color:var(--blue)}
-.ft-top p{max-width:30em;margin:18px 0 0;font-size:16px}
-.cta.big{height:52px;padding:0 24px 0 18px;font-size:13px;color:#fff!important}
-.ft-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding:6vh 0}
-.ft-cols h4{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#5a617c;margin:0 0 14px}
-.ft-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.ft-bot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:3vh;border-top:1px solid rgba(13,16,32,.18);font:400 11.5px var(--mono);color:#5a617c}
-.ft-bot span:last-child{max-width:46em;text-align:right}
 
 @media (max-width:820px){
   .topbar{grid-template-columns:auto 1fr;height:54px}
   .bnav{display:none}
   .cta .l{display:none}.cta .s{display:inline}
-  .ft-cols{grid-template-columns:1fr 1fr}
-  .ft-bot span:last-child{text-align:left}
 }
 .bic[aria-pressed="false"] .wv{display:none}
 .bic[aria-pressed="true"] .mute{display:none}
@@ -57,6 +45,3 @@ footer.site a:hover{color:var(--blue)}
 .btn,.cta,.act,.go,.bnav a{font-family:var(--body);font-weight:500;font-size:14px;letter-spacing:0;text-transform:none}
 .bnav a{font-size:14px}
 .cta.big{font-size:15px}
-.ft-cols h4{font:600 13px var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}
-.ft-bot{font:400 12.5px var(--body)}
-footer.site{padding-left:var(--gut);padding-right:var(--gut)}

@@ -582,7 +582,7 @@ body:has(#intro:not([hidden])) .topbar{display:none}
 .btn{font-family:var(--body);font-weight:500;font-size:14px;letter-spacing:0;text-transform:none}
 .dk .btn{font-size:13px}
 .eyebrow,.lab{font-family:var(--body);font-weight:500;font-size:13px;letter-spacing:0;text-transform:none}
-#timeline,#sources{background:var(--silver)}
+#timeline,#sources{background:transparent}
 .sheet{background:transparent!important;border:0!important;outline:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;width:100%!important;max-width:1200px!important;margin:0 auto!important;padding:9vh max(18px,5vw) 12vh!important;box-shadow:none!important}
 .sheet .eyebrow{display:none}
 .sheet h1{font-family:var(--body);font-weight:600;font-size:clamp(34px,4vw,60px);letter-spacing:-.03em;line-height:1.04}
@@ -602,7 +602,7 @@ body:has(#intro:not([hidden])) .topbar{display:none}
 .dkstrip b,.tl-txt b{font-family:var(--body);font-weight:600}
 .dkrow output{font-size:12px}
 </style>
-<link rel="stylesheet" href="o/chrome.css?v=5">
+<link rel="stylesheet" href="o/chrome.css?v=6">
 </head>
 <body>
 
@@ -826,7 +826,6 @@ body:has(#intro:not([hidden])) .topbar{display:none}
     <div class="tl" id="tl"></div>
     <div class="tlaxis" id="tlAxis"></div>
     <p class="note2">Rows marked with a decade use the middle of that decade. The flying car has no green dot because it never returned as a car.</p>
-    <nav class="pager"><a class="btn solid" href="#machine">Open the darkroom</a><a class="btn" href="#shelf">All objects</a></nav>
   </div>
 </section>
 
@@ -861,7 +860,6 @@ body:has(#intro:not([hidden])) .topbar{display:none}
     <p>One page of HTML, CSS and JavaScript with no framework. The darkroom changes your photo pixel by pixel on a canvas, in your own browser. Its two steps, film first and then the print, follow the idea behind <a href="https://github.com/andreavolpato/spektrafilm">spektrafilm</a> by Andrea Volpato and the <a href="https://github.com/JamesQiu2005/SpektraLab">SpektraLab</a> app. The colour of every film look is computed in this page. Light is followed through 81 wavelengths, first into the film and then through the enlarger onto the paper, using the spektrafilm film and paper profiles that Andrea Volpato publishes under CC BY-SA 4.0. The four black and white films and the Multigrade paper are profiles the SpektraLab project traced from the makers' data sheets. We wrote our own simplified version of the calculation, so the results are close to the real engine but not identical. Grain and halation use the particle sizes and reflection strengths that spektrafilm sets for each film, scaled to the size of the frame.</p>
     <p>The other looks also start from published numbers. The instant prints use colour tables from the RawTherapee Film Simulation Collection by Pat David, Pavlov Dmitry and Michael Ezra, taken from the <a href="https://github.com/cedeber/hald-clut">hald-clut</a> repository. The VHS look uses the tape bandwidths and noise levels listed in <a href="https://github.com/valadaptive/ntsc-rs">ntsc-rs</a> by valadaptive. The Develop page is ordered as capture, development, print and scan, the same four stages that spektrafilm, SpektraLab and <a href="https://github.com/reville/lighttable-digital-darkroom">LightTable</a> use, and the preflash and scanner sharpening follow spektrafilm's definitions. RAW files are developed in the page by <a href="https://www.libraw.org">LibRaw</a>, through the <a href="https://github.com/ybouane/LibRaw-Wasm">LibRaw-Wasm</a> build by Youssef Bouane. If that cannot read a file, our own code opens the full size preview the camera stored inside it. The camera phone look runs the JPEG maths with the example tables printed in the JPEG standard, ITU-T T.81 Annex K. The newspaper look uses a 65 line screen at 45 degrees. A double exposure adds the light of the second shot to the first before the film is developed, which is what happens in the camera. A light leak is added the same way, and its colour is worked out from the film's own base, so a colour negative leaks orange and a slide leaks white. The shape of the leak is drawn from random noise, an idea taken from the light leaks in Jonas Wagner's <a href="https://github.com/jwagner/analog-film-emulator">analog-film-emulator</a>. Fade has no data behind it and starts at zero.</p>
     <p> The globe and the marbled ground are drawn on canvas. Sound uses the Web Audio API, and the halos follow the volume of the recording. The site works with a keyboard and respects the reduced motion setting.</p>
-    <nav class="pager"><a class="btn solid" href="#shelf">All objects</a></nav>
   </div>
 </section>
 
@@ -1767,7 +1765,7 @@ function show(){
   let h=location.hash.slice(1); if(h==='about') h='sources'; const parts=h.split('/'), sub=parts[1]||'', from=parts[2]||''; h=parts[0];
   if(CASES.some(c=>c.id===h)){ location.replace('#o/'+h); return; }   // old links
   // object pages and the darkroom's own page open inside this one, so the music never stops and nothing reloads
-  let subUrl=''; if(h==='o'&&CASES.some(c=>c.id===sub)) subUrl='o/'+sub+'/?embed&v=5'; else if(h==='darkroom') subUrl='darkroom/?embed&v=5'+(sub?'#'+sub:'');
+  let subUrl=''; if(h==='o'&&CASES.some(c=>c.id===sub)) subUrl='o/'+sub+'/?embed&v=6'; else if(h==='darkroom') subUrl='darkroom/?embed&v=6'+(sub?'#'+sub:'');
   if(subUrl){ subOpen(subUrl,h==='o'?'shelf':'darkroom'); return; } subClose();
   const i=-1, isCase=false, page=PAGES.includes(h)?h:null;
   shelf.hidden=isCase||!!page; $('hw').hidden=shelf.hidden; if(!shelf.hidden&&page!==lastPage) $('hw').scrollTop=0; lastPage=page; $('case').hidden=!isCase; PAGES.forEach(p=>$(p).hidden=p!==page); $('home').hidden=!(isCase||page);

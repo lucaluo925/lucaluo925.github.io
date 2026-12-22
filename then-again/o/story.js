@@ -1,7 +1,7 @@
 // One engine for all nine object pages. Each page sets <body data-id="...">.
 import * as THREE from '../lib/three/three.module.min.js';
 import { buildModel, envFor, rbox, hole, ramp, ease } from './models.js';
-import { bar, foot, music, embed, embedInit } from './chrome.js?v=5';
+import { bar, foot, music, embed, embedInit } from './chrome.js?v=6';
 
 const C='https://commons.wikimedia.org/wiki/File:';
 const ORDER=['console','camera','tomorrow','television','flying-car','record','instant','flip-phone','walkman'];
@@ -193,6 +193,7 @@ ${D.ph.now?`<section id="cmp" aria-labelledby="hCmp"><h2 id="hCmp">Drag to compa
   ${D.src.length?`<h3>Notes</h3><ol>${D.src.map((s,k)=>`<li id="n${k+1}"><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('')}</ol>`:''}
   <h3>Pictures</h3><ul>${['then','now'].filter(k=>D.ph[k]).map(k=>`<li>${k==='then'?D.y1:D.y2}: ${credit(D.ph[k])}</li>`).join('')}${(D.extra||[]).concat((D.tv||[]).map(t=>[t[0],t[1]+', '+t[2],t[3],t[4],t[5]])).map(e=>`<li>${esc(e[1])}. ${esc(e[2])}, <a href="${esc(e[4])}">${esc(e[3])}</a></li>`).join('')}<li>Darkroom example: Moonliner. HarshLight, <a href="${C}Moonliner_(7492778336).jpg">CC BY 2.0</a>, put through the ${esc(L[0])} look on this site.</li></ul>
   <p>Photos were cut out, recoloured or printed as halftone for this site. Where a photo carries a share-alike licence, the changed version is offered under the same licence. ${has3d?'The 3D object and the corner TV are drawn in code; they are not models of any real product and carry no brand.':'The corner TV is drawn in code.'} Music: Sergei Rachmaninoff, Piano Concerto No. 2, second movement, a public domain recording from Musopen via <a href="https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff_-_piano_concerto_no._2_in_c_minor,_op._18_-_ii._adagio_sostenuto.ogg">Wikimedia Commons</a>.</p>
+  <p>Product and company names belong to their owners and are used only to describe the objects. This site is not affiliated with or endorsed by any company named.</p>
 </section>
 </main>
 ${foot('../../')}
@@ -291,7 +292,6 @@ function heroFrame(){
 let docH=1; const mdoc=()=>{ docH=document.documentElement.scrollHeight-innerHeight; }; mdoc(); addEventListener('resize',mdoc); addEventListener('load',mdoc); setTimeout(mdoc,1500);
 const bgEl=$('bg'), progEl=$('prog');
 function loop(){ frameN++; heroFrame();
-  const o=(1-ramp(scrollY,heroH-innerHeight*1.2,heroH-innerHeight*.3)).toFixed(2); if(o!==bgo){ bgo=o; bgEl.style.opacity=o; bgEl.style.visibility=o==='0.00'?'hidden':''; }
   const w=(scrollY/Math.max(1,docH)).toFixed(4); if(w!==progS){ progS=w; progEl.style.transform='scaleX('+w+')'; }
   requestAnimationFrame(loop); }
 requestAnimationFrame(loop);

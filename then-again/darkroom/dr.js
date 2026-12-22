@@ -1,5 +1,5 @@
 // The darkroom's own page: what it does, the seven looks, how it works. The tool itself lives at ../#machine.
-import { bar, foot, music, OBJ, embed, embedInit } from '../o/chrome.js?v=5';
+import { bar, foot, music, OBJ, embed, embedInit, marble } from '../o/chrome.js?v=6';
 
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=x=>document.getElementById(x);
@@ -27,6 +27,7 @@ const ba=(k,label,cls='')=>`<div class="ba ${cls}" style="--x:50%"><img src="img
   <span class="tg t">Before</span><span class="tg n">${esc(label)}</span><div class="bar"><b>&harr;</b></div><input type="range" min="0" max="100" value="50" aria-label="Compare the photo before and after the ${esc(label)} look"></div>`;
 
 document.body.insertAdjacentHTML('afterbegin',`
+<canvas id="bg" aria-hidden="true"></canvas>
 ${bar('../',{here:'darkroom'})}
 <main>
 <section class="hero">
@@ -94,6 +95,7 @@ ${bar('../',{here:'darkroom'})}
 ${foot('../')}
 <audio id="track" src="../rach2-adagio.mp3" loop preload="none"></audio>`);
 
+marble($('bg'),11);
 if(embed) embedInit('../',document.title); else music($('track'));
 document.querySelectorAll('.ba').forEach(b=>{ const i=b.querySelector('input'); i.addEventListener('input',()=>{ b.style.setProperty('--x',i.value+'%'); b.classList.add('held'); }); });
 document.querySelectorAll('.peek').forEach(p=>p.addEventListener('click',()=>{ const on=p.getAttribute('aria-pressed')!=='true'; p.setAttribute('aria-pressed',on); p.closest('.look').classList.toggle('before',on); }));

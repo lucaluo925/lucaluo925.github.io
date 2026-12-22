@@ -398,3 +398,13 @@ ocr delegate preview: 1 file (then-again/index.html), CSS only, reviewed. No iss
 - Same day: home page cut back to one screen (stage plus a one-line footer). The object list and darkroom band added earlier were removed at the owner's request; their CSS rules remain unused in index.html (Low, dead CSS). ocr preview: 1 file, markup and CSS only, no issues.
 
 - Same day: home footer keeps only "About this project"; the other three links repeated the top bar. Markup only, no review findings.
+
+## 2026-12-22 · then-again: one-line footer and marbled ground on every page
+
+ocr delegate preview: 17 files reviewable (10 are version-number bumps in stubs), all reviewed. No High/Critical found.
+
+- The large footer (brand, three link columns, darkroom button) repeated the top bar on every page; `foot()` now returns one line: copyright and "About this project". The ownership note it carried moved into the notes block of each object page (the darkroom page already had it). Timeline and credits lost their bottom buttons for the same reason.
+- Marble: object pages no longer fade it out after the hero; the darkroom page draws its own through a new shared `marble()` in chrome.js; timeline and credits are transparent over the main page's canvas. Table and "how it works" bands keep a 55% white veil so text stays readable.
+- Low: `marble()` in chrome.js duplicates `drawBg()` in story.js and index.html (three copies of the same recipe). Left as is; merging them touches the main page's non-module script.
+- Links bumped to `?v=6`.
+- Checked at 1300×800: object page, darkroom page, timeline; navigation test passes; no console errors. Phone size not re-shot this round.
