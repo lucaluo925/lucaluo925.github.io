@@ -1,5 +1,5 @@
 // The darkroom's own page: what it does, the seven looks, how it works. The tool itself lives at ../#machine.
-import { bar, foot, music, OBJ } from '../o/chrome.js';
+import { bar, foot, music, OBJ, embed, embedInit } from '../o/chrome.js';
 
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=x=>document.getElementById(x);
@@ -54,9 +54,9 @@ ${bar('../',{here:'darkroom'})}
       <button type="button" class="peek" aria-pressed="false">Before</button></div>
     <div class="lt"><span class="yr">${l[1]}</span><h3>${esc(l[2])}</h3><p>${esc(l[3])}</p>
       <p class="seen">Seen on ${l[4].map(o=>`<a href="../o/${o}/">${esc(T[o])}</a>`).join(' and ')}</p>
-      <a class="go" href="../#machine/${l[0]}">Open this look <span aria-hidden="true">&rarr;</span></a></div>
+      <a class="go" href="../#machine/${l[0]}">Open this look</a></div>
   </article>`).join('')}
-    <a class="look own" href="../#machine"><span class="plus" aria-hidden="true">+</span><span class="lt"><span class="yr">You</span><h3>Your own photo</h3><p>Open the darkroom, drop in a photo or a RAW file, and try every year on it.</p><span class="go">Open the darkroom <span aria-hidden="true">&rarr;</span></span></span></a></div>
+    <a class="look own" href="../#machine"><span class="plus" aria-hidden="true">+</span><span class="lt"><span class="yr">You</span><h3>Your own photo</h3><p>Open the darkroom, drop in a photo or a RAW file, and try every year on it.</p><span class="go">Open the darkroom</span></span></a></div>
 </section>
 
 <section class="how" id="how" aria-labelledby="hHow">
@@ -94,7 +94,7 @@ ${bar('../',{here:'darkroom'})}
 ${foot('../')}
 <audio id="track" src="../rach2-adagio.mp3" loop preload="none"></audio>`);
 
-music($('track'));
+if(embed) embedInit('../',document.title); else music($('track'));
 document.querySelectorAll('.ba').forEach(b=>{ const i=b.querySelector('input'); i.addEventListener('input',()=>{ b.style.setProperty('--x',i.value+'%'); b.classList.add('held'); }); });
 document.querySelectorAll('.peek').forEach(p=>p.addEventListener('click',()=>{ const on=p.getAttribute('aria-pressed')!=='true'; p.setAttribute('aria-pressed',on); p.closest('.look').classList.toggle('before',on); }));
 

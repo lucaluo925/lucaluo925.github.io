@@ -1,7 +1,7 @@
 // One engine for all nine object pages. Each page sets <body data-id="...">.
 import * as THREE from '../lib/three/three.module.min.js';
 import { buildModel, envFor, rbox, hole, ramp, ease } from './models.js';
-import { bar, foot, music } from './chrome.js';
+import { bar, foot, music, embed, embedInit } from './chrome.js';
 
 const C='https://commons.wikimedia.org/wiki/File:';
 const ORDER=['console','camera','tomorrow','television','flying-car','record','instant','flip-phone','walkman'];
@@ -178,7 +178,7 @@ ${D.ph.now?`<section id="cmp" aria-labelledby="hCmp"><h2 id="hCmp">Drag to compa
   <span class="tg t">${D.y1}</span><span class="tg n">${D.y2}</span><div class="bar"><b>&harr;</b></div><input type="range" min="0" max="100" value="50" aria-label="Compare then and now"></div></section>`:''}
 
 <section id="dk" aria-labelledby="hDk">
-  <div><div class="eyebrow" style="color:var(--blue)">The darkroom &middot; look ${L[0]}</div><h2 id="hDk">Put your own photo through ${esc(L[0])}</h2><p>${esc(L[2])}</p><p class="free">Free, in your browser. Your photo never leaves your device.</p>
+  <div><h2 id="hDk">Put your own photo through ${esc(L[0])}</h2><p>${esc(L[2])}</p><p class="free">Free, in your browser. Your photo never leaves your device.</p>
     <div class="row"><a class="btn lime" href="../../#machine/${D.lk}/${id}">Open ${esc(L[1])}</a><a class="btn ghost" href="../../darkroom/#looks">See all seven looks</a></div></div>
   <div class="ba" id="ba" style="--x:50%"><img src="${DKI}-after.webp" alt="The Moonliner rocket with the ${esc(L[0])} look" loading="lazy" decoding="async"><img class="b" src="${DKI}-before.webp" alt="The same photo before" loading="lazy" decoding="async">
     <span class="tg t">Before</span><span class="tg n">${esc(L[0])}</span><div class="bar"><b>&harr;</b></div><input type="range" min="0" max="100" value="50" aria-label="Compare the photo before and after the ${esc(L[0])} look"></div>
@@ -222,6 +222,7 @@ let mx=0,my=0;
 
 /* ---------- music: shared with every page, plus this page's own sound ---------- */
 const track=$('track'); let actx=null, wob=null, crackle=null;
+let cardAng=0, frameN=0, hot=150, bgo='', progS='';
 function extra(on){ const a=$('act');
   if(a&&(id==='walkman'||id==='record')){ a.setAttribute('aria-pressed',on); $('actLab').textContent=on?'Stop':D.act; }
   if(on&&(id==='walkman'||id==='record')){ track.preservesPitch=false; if(!actx){ try{ actx=new AudioContext(); const s=actx.createMediaElementSource(track), lp=actx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=id==='record'?9000:7000; s.connect(lp).connect(actx.destination); }catch(e){} }
@@ -230,7 +231,10 @@ function extra(on){ const a=$('act');
   else if(!on){ clearInterval(wob); track.playbackRate=1; if(crackle){ crackle.stop(); crackle=null; } } }
 function startCrackle(){ const n=actx.createBufferSource(), b=actx.createBuffer(1,actx.sampleRate*2,actx.sampleRate), d=b.getChannelData(0);
   for(let i=0;i<d.length;i++) d[i]=Math.random()<.0009?(Math.random()*2-1)*.5:(Math.random()*2-1)*.008; n.buffer=b; n.loop=true; const gn=actx.createGain(); gn.gain.value=.5; n.connect(gn).connect(actx.destination); n.start(); return n; }
-const M=music(track,extra);
+let M;
+if(embed){ let on=false; const E=embedInit('../../',document.title,v=>{ on=v; const a=$('act'); if(a&&(id==='walkman'||id==='record')){ a.setAttribute('aria-pressed',v); $('actLab').textContent=v?'Stop':D.act; } hot=frameN+200; });
+  M={ get on(){ return on; }, set(v){ E.music(v); } }; }
+else M=music(track,extra);
 
 /* ---------- hero: a drawn object for four of them, a turning card for the rest ---------- */
 const hero=$('hero'), steps=[...$('steps').children];
@@ -252,7 +256,7 @@ if(has3d){
 const act=$('act');
 if(act) act.onclick=()=>{ hot=frameN+480; if(id==='walkman'||id==='record') M.set(!M.on); else if(id==='instant') model.again(); else if(id==='flip-phone'){ model.toggle(); const on=act.getAttribute('aria-pressed')!=='true'; act.setAttribute('aria-pressed',on); $('actLab').textContent=on?'Flip it open':D.act; } };
 
-let cardAng=0, frameN=0, hot=150, bgo='', progS='';
+
 function heroFrame(){
   const pT=heroP(); pS=pS<0||reduce?pT:pS+(pT-pS)*.16; if(Math.abs(pT-pS)<.0004) pS=pT; const p=pS;
   if(scrollY>heroTop+heroH+40){ if(model) $('stage').style.visibility='hidden'; return; } if(model) $('stage').style.visibility='';

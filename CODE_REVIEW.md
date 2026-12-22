@@ -376,3 +376,15 @@ ocr delegate preview: 7 files reviewable, all reviewed. No High/Critical found.
 - The dark bands are gone: footer, notes, the darkroom block on object pages, the darkroom band on the home page, the menu overlay and the whole darkroom/ page are silver or white with ink text. The top bar is light on every page except over the tool itself. Only the darkroom tool (#machine) and the corner-TV pop-up stay dark.
 - Entrance page no longer opens (call removed, menu entry removed). Its markup and code are still in index.html, unused; left in place so nothing that references `intro` breaks. Low: dead code to delete later.
 - `func.py` line "intro shown, bar hidden" now reports False/flex by design.
+
+## 2026-12-22 · then-again: pages open inside the main page; type and grid pass
+
+ocr delegate preview: 17 files reviewable, all reviewed. No High/Critical found.
+
+- Object pages and the darkroom's own page now open in a frame inside index.html (`#o/<id>`, `#darkroom`), so the audio element is never torn down and music does not stop between pages. Direct visits to `o/<id>/` or `darkroom/` redirect to the main page, which opens them in place (`?solo` or `?still` skips this, for tests).
+- Messages between frame and main page are checked for same origin and for the expected window on both sides; only three message types are accepted (`ready`, `go` with a hash string, `music`). Links inside the frame are handed to the main page; other-site links open in a new tab.
+- Medium, accepted: the frame costs one extra document; a direct visit to an object URL loads the stub, then the main page, then the frame.
+- Medium, fixed before commit: in the frame on phones the hero title sat on top of the picture (my own override).
+- Low: walkman wow/flutter and record crackle no longer apply inside the frame, because the sound now belongs to the main page.
+- Type: section headings, buttons, nav and small labels use IBM Plex Sans in normal case; Syne stays on the page title, brand and big figures. All sections share one gutter that caps content at 1200px.
+- Tested: home → object → next object → darkroom page → look → back, with music playing throughout (currentTime kept advancing, never paused); 1300×800 and 390×844; no console errors.

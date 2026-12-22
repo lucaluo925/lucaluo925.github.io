@@ -24,7 +24,7 @@
 .topbar .prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:0 50%}
 .topbar.dark .prog{background:var(--lime)}
 
-footer.site{position:relative;z-index:3;background:var(--silver,#dfe2e6);color:#3a4160;padding:10vh clamp(18px,5vw,72px) 5vh;font-size:14px;line-height:1.6;border-top:1.5px solid var(--ink)}
+footer.site{position:relative;z-index:3;background:var(--silver,#dfe2e6);color:#3a4160;padding:10vh var(--gut) 5vh;font-size:14px;line-height:1.6;border-top:1.5px solid var(--ink)}
 footer.site a{color:var(--ink);text-decoration:none}
 footer.site a:hover{color:var(--blue)}
 .ft-top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:7vh;border-bottom:1px solid rgba(13,16,32,.18)}
@@ -50,3 +50,13 @@ footer.site a:hover{color:var(--blue)}
 .cta.big{background:var(--ink)}
 .cta.big i{background:var(--lime)}
 .cta.big:hover{background:var(--blue)}
+.embed .topbar{display:none}
+
+/* ---- type and layout pass: the wide display face is for the title and the big figures only ---- */
+:root{--gut:max(clamp(18px,5vw,72px),calc(50% - 600px))}
+.btn,.cta,.act,.go,.bnav a{font-family:var(--body);font-weight:500;font-size:14px;letter-spacing:0;text-transform:none}
+.bnav a{font-size:14px}
+.cta.big{font-size:15px}
+.ft-cols h4{font:600 13px var(--body);letter-spacing:0;text-transform:none;color:var(--ink)}
+.ft-bot{font:400 12.5px var(--body)}
+footer.site{padding-left:var(--gut);padding-right:var(--gut)}
