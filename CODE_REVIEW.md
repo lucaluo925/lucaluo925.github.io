@@ -359,3 +359,12 @@ ocr delegate preview: 5 files reviewable, all reviewed. No High/Critical found.
 - Medium, fixed: on phones the 3D object stayed on screen over the next section; it now leaves with the hero as on desktop.
 - Low, fixed: footer brand overflowed at 390px.
 - Checked: 9 object pages, home, darkroom page, #machine, #timeline at 1300×800 and 390×844, no console errors; music hand-off and nav test still pass.
+
+## 2026-12-22 · then-again: music hand-off without the stutter, smoother scroll
+
+ocr delegate preview: 6 files reviewable, all reviewed. No High/Critical found.
+
+- Music stutter, cause found in code (Medium, fixed): on arrival the old code called play() before the saved position was set, so it played from 0:00 for a moment and then jumped; the object pages also did play → pause → play. Volume was .75 on the main page and 1 elsewhere, and every object page ran the sound through a low-pass filter, so the tone changed at each page. Now: seek first, then play at volume 0, fade in over 450 ms; fade out on clicking a link; one volume everywhere; the filter only on the walkman and record pages; the saved position is advanced by the time the page took to load.
+- Not fixable without merging the pages into one document: a short gap of silence while the next page loads. It is now a dip, not a cut.
+- Scroll (Medium, fixed): per-frame writes of `--bgo`, `--px/--py` and `--amp` on the root element forced a style pass over the whole page each frame; they now go on the one element that uses them and only when the value changes. Progress bar uses transform instead of width. Top bar lost its backdrop blur (it sat over the WebGL canvas). The 3D hero is drawn only while something moves and not at all after the hero; the corner TV stops drawing when hidden. Hero animation follows an eased copy of the scroll position, so wheel steps do not show as jumps.
+- Could not verify here: frame rate on a real GPU (this container renders WebGL in software: 50 fps before and after on the walkman page, 60 on the console page), and the seek position (local test server has no Range support).

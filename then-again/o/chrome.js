@@ -32,17 +32,27 @@ export function foot(base){
 </footer>`;
 }
 
-// music that carries on from page to page; extra(on) lets a page add its own sound
+// music that carries on from page to page; extra(on) lets a page add its own sound.
+// It never starts from the top and jumps: the position is set first, then it plays, then it fades in.
+export const VOL=.75;
+export function fade(track,to,ms){ const from=track.volume, t0=performance.now(); clearInterval(track._f);
+  track._f=setInterval(()=>{ const k=Math.min(1,(performance.now()-t0)/ms); track.volume=from+(to-from)*k; if(k>=1) clearInterval(track._f); },16); }
 export function music(track,extra){
   let playing=false; const btn=document.getElementById('mus'), MK='ta-music';
-  const set=on=>{ playing=on; btn.setAttribute('aria-pressed',on); if(on) track.play().catch(()=>{}); else track.pause(); extra&&extra(on); };
+  const start=()=>{ track.volume=0; return track.play().then(()=>{ playing=true; btn.setAttribute('aria-pressed','true'); extra&&extra(true); fade(track,VOL,450); }); };
+  const set=on=>{ if(on){ start().catch(()=>{}); } else { playing=false; btn.setAttribute('aria-pressed','false'); track.pause(); extra&&extra(false); } };
   btn.onclick=()=>set(!playing);
-  const save=()=>{ try{ sessionStorage.setItem(MK,JSON.stringify({on:!track.paused,t:track.currentTime||0})); }catch(e){} };
+  const save=()=>{ try{ sessionStorage.setItem(MK,JSON.stringify({on:playing,t:track.currentTime||0,ts:Date.now()})); }catch(e){} };
   addEventListener('pagehide',save); track.addEventListener('play',save); track.addEventListener('pause',save);
+  // leaving for another page of the site: let the sound dip instead of cutting
+  addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('a[href]'); if(!a||!playing||a.target==='_blank'||a.origin!==location.origin||(a.pathname===location.pathname&&a.hash)) return; fade(track,0,140); },true);
+  addEventListener('pageshow',e=>{ if(e.persisted&&playing) fade(track,VOL,300); });
   let st=null; try{ st=JSON.parse(sessionStorage.getItem(MK)||'null'); }catch(e){}
-  if(st&&st.on){ track.preload='auto'; const seek=()=>{ try{ track.currentTime=st.t||0; }catch(e){} }; if(track.readyState>=1) seek(); else track.addEventListener('loadedmetadata',seek,{once:true});
-    track.play().then(()=>{ track.pause(); set(true); }).catch(()=>{ btn.classList.add('wait');
-      const go=()=>{ btn.classList.remove('wait'); if(!playing) set(true); ['pointerdown','keydown','touchstart'].forEach(e=>removeEventListener(e,go,true)); };
-      ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,go,true)); }); }
+  if(st&&st.on){ track.preload='auto'; const gap=st.ts?Math.min(4,Math.max(0,(Date.now()-st.ts)/1000)):0;
+    const ready=()=>{ try{ const d=track.duration||0, t=(st.t||0)+gap; track.currentTime=d?t%d:t; }catch(e){}
+      start().catch(()=>{ btn.classList.add('wait');
+        const go=()=>{ btn.classList.remove('wait'); if(!playing) set(true); ['pointerdown','keydown','touchstart'].forEach(e=>removeEventListener(e,go,true)); };
+        ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,go,true)); }); };
+    if(track.readyState>=1) ready(); else { track.addEventListener('loadedmetadata',ready,{once:true}); track.load(); } }
   return {set,get on(){ return playing; }};
 }

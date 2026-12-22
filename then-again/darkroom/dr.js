@@ -105,4 +105,4 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]still\b/.test(
     const x=t>=1?50:50+Math.sin(t*Math.PI*2)*38; hb.style.setProperty('--x',x+'%'); hb.querySelector('input').value=x; if(t<1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }
-const prog=$('prog'); addEventListener('scroll',()=>{ const H=document.documentElement.scrollHeight-innerHeight; prog.style.width=(scrollY/Math.max(1,H)*100).toFixed(2)+'%'; },{passive:true});
+const prog=$('prog'); addEventListener('scroll',()=>{ const H=document.documentElement.scrollHeight-innerHeight; prog.style.transform='scaleX('+(scrollY/Math.max(1,H)).toFixed(4)+')'; },{passive:true});

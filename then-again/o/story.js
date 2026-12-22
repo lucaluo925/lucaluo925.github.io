@@ -156,13 +156,13 @@ ${bar('../../',{cta:`../../#machine/${D.lk}/${id}`,here:'objects'})}
 
 <section class="mod then" aria-labelledby="hThen">
   <div class="mh"><div class="lab"><i></i>In its time &middot; ${D.y1}</div><h2 id="hThen">${esc(D.th)}</h2><p>${esc(D.tp)}</p></div>
-  <figure class="wide"><div class="ph"><img src="${img('raw-'+id+'-then')}" alt="${esc(D.ph.then[0])}" loading="lazy"></div><figcaption>${credit(D.ph.then)}</figcaption></figure>
-  ${D.extra?`<div class="extra">${D.extra.map(e=>`<figure class="wide sm"><div class="ph"><img src="${img(e[0])}" alt="${esc(e[1])}" loading="lazy"></div><figcaption>${esc(e[1])}. ${esc(e[2])}, <a href="${esc(e[4])}">${esc(e[3])}</a></figcaption></figure>`).join('')}</div>`:''}
+  <figure class="wide"><div class="ph"><img src="${img('raw-'+id+'-then')}" alt="${esc(D.ph.then[0])}" loading="lazy" decoding="async"></div><figcaption>${credit(D.ph.then)}</figcaption></figure>
+  ${D.extra?`<div class="extra">${D.extra.map(e=>`<figure class="wide sm"><div class="ph"><img src="${img(e[0])}" alt="${esc(e[1])}" loading="lazy" decoding="async"></div><figcaption>${esc(e[1])}. ${esc(e[2])}, <a href="${esc(e[4])}">${esc(e[3])}</a></figcaption></figure>`).join('')}</div>`:''}
 </section>
 
 <section class="mod now" aria-labelledby="hNow">
   <div class="mh"><div class="lab"><i class="n"></i>Brought back &middot; ${D.y2}</div><h2 id="hNow">${esc(D.nh)}</h2><p>${esc(D.np)}${fn}</p></div>
-  ${D.ph.now?`<figure class="wide"><div class="ph"><img src="${img('raw-'+id+'-now')}" alt="${esc(D.ph.now[0])}" loading="lazy"></div><figcaption>${credit(D.ph.now)}</figcaption></figure>`
+  ${D.ph.now?`<figure class="wide"><div class="ph"><img src="${img('raw-'+id+'-now')}" alt="${esc(D.ph.now[0])}" loading="lazy" decoding="async"></div><figcaption>${credit(D.ph.now)}</figcaption></figure>`
    :`<figure class="wide drawn"><div class="ph">${DR}</div><figcaption>${esc(D.drawNote)}</figcaption></figure>`}
 </section>
 
@@ -174,13 +174,13 @@ ${bar('../../',{cta:`../../#machine/${D.lk}/${id}`,here:'objects'})}
 </section>
 
 ${D.ph.now?`<section id="cmp" aria-labelledby="hCmp"><h2 id="hCmp">Drag to compare</h2><p class="sub">${D.y1} on the left, ${D.y2} on the right.</p>
-  <div class="slider" id="slider"><img src="${img('raw-'+id+'-now')}" alt="${esc(D.ph.now[0])}" loading="lazy"><img class="a" src="${img('raw-'+id+'-then')}" alt="${esc(D.ph.then[0])}" loading="lazy">
+  <div class="slider" id="slider"><img src="${img('raw-'+id+'-now')}" alt="${esc(D.ph.now[0])}" loading="lazy" decoding="async"><img class="a" src="${img('raw-'+id+'-then')}" alt="${esc(D.ph.then[0])}" loading="lazy" decoding="async">
   <span class="tg t">${D.y1}</span><span class="tg n">${D.y2}</span><div class="bar"><b>&harr;</b></div><input type="range" min="0" max="100" value="50" aria-label="Compare then and now"></div></section>`:''}
 
 <section id="dk" aria-labelledby="hDk">
   <div><div class="eyebrow" style="color:var(--lime)">The darkroom &middot; look ${L[0]}</div><h2 id="hDk">Put your own photo through ${esc(L[0])}</h2><p>${esc(L[2])}</p><p class="free">Free, in your browser. Your photo never leaves your device.</p>
     <div class="row"><a class="btn lime" href="../../#machine/${D.lk}/${id}">Open ${esc(L[1])}</a><a class="btn ghost" href="../../darkroom/#looks">See all seven looks</a></div></div>
-  <div class="ba" id="ba" style="--x:50%"><img src="${DKI}-after.webp" alt="The Moonliner rocket with the ${esc(L[0])} look" loading="lazy"><img class="b" src="${DKI}-before.webp" alt="The same photo before" loading="lazy">
+  <div class="ba" id="ba" style="--x:50%"><img src="${DKI}-after.webp" alt="The Moonliner rocket with the ${esc(L[0])} look" loading="lazy" decoding="async"><img class="b" src="${DKI}-before.webp" alt="The same photo before" loading="lazy" decoding="async">
     <span class="tg t">Before</span><span class="tg n">${esc(L[0])}</span><div class="bar"><b>&harr;</b></div><input type="range" min="0" max="100" value="50" aria-label="Compare the photo before and after the ${esc(L[0])} look"></div>
 </section>
 
@@ -217,24 +217,26 @@ function drawBg(){
   x.fillStyle='rgba(236,238,242,.68)'; x.fillRect(0,0,W,H);
 }
 drawBg(); addEventListener('resize',drawBg);
-addEventListener('pointermove',e=>{ const r=document.documentElement.style; r.setProperty('--px',((e.clientX/innerWidth-.5)*-18).toFixed(1)+'px'); r.setProperty('--py',((e.clientY/innerHeight-.5)*-18).toFixed(1)+'px'); mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5; });
+addEventListener('pointermove',e=>{ mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5; },{passive:true});
 let mx=0,my=0;
 
 /* ---------- music: shared with every page, plus this page's own sound ---------- */
 const track=$('track'); let actx=null, wob=null, crackle=null;
 function extra(on){ const a=$('act');
   if(a&&(id==='walkman'||id==='record')){ a.setAttribute('aria-pressed',on); $('actLab').textContent=on?'Stop':D.act; }
-  if(on){ track.preservesPitch=false; if(!actx){ try{ actx=new AudioContext(); const s=actx.createMediaElementSource(track), lp=actx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=id==='record'?9000:7000; s.connect(lp).connect(actx.destination); }catch(e){} }
+  if(on&&(id==='walkman'||id==='record')){ track.preservesPitch=false; if(!actx){ try{ actx=new AudioContext(); const s=actx.createMediaElementSource(track), lp=actx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=id==='record'?9000:7000; s.connect(lp).connect(actx.destination); }catch(e){} }
     actx&&actx.resume(); clearInterval(wob); if(id==='walkman') wob=setInterval(()=>{ track.playbackRate=1+Math.sin(performance.now()/380)*.004+Math.sin(performance.now()/47)*.0015; },60);
     if(id==='record'&&actx&&!crackle) crackle=startCrackle(); }
-  else { clearInterval(wob); track.playbackRate=1; if(crackle){ crackle.stop(); crackle=null; } } }
+  else if(!on){ clearInterval(wob); track.playbackRate=1; if(crackle){ crackle.stop(); crackle=null; } } }
 function startCrackle(){ const n=actx.createBufferSource(), b=actx.createBuffer(1,actx.sampleRate*2,actx.sampleRate), d=b.getChannelData(0);
   for(let i=0;i<d.length;i++) d[i]=Math.random()<.0009?(Math.random()*2-1)*.5:(Math.random()*2-1)*.008; n.buffer=b; n.loop=true; const gn=actx.createGain(); gn.gain.value=.5; n.connect(gn).connect(actx.destination); n.start(); return n; }
 const M=music(track,extra);
 
 /* ---------- hero: a drawn object for four of them, a turning card for the rest ---------- */
 const hero=$('hero'), steps=[...$('steps').children];
-const heroP=()=>Math.min(1,Math.max(0,(scrollY-hero.offsetTop)/Math.max(1,hero.offsetHeight-innerHeight)));
+let heroTop=0, heroH=1; const measure=()=>{ heroTop=hero.offsetTop; heroH=hero.offsetHeight; }; measure(); addEventListener('resize',measure);
+const heroP=()=>Math.min(1,Math.max(0,(scrollY-heroTop)/Math.max(1,heroH-innerHeight)));
+let pS=-1, lastKey='';
 let model=null, renderer=null, scene=null, cam=null, root=null, shadow=null;
 if(has3d){
   const cv=$('stage'); renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
@@ -248,21 +250,24 @@ if(has3d){
   const size=()=>{ renderer.setSize(innerWidth,innerHeight,false); cam.aspect=innerWidth/innerHeight; cam.updateProjectionMatrix(); }; size(); addEventListener('resize',size);
 }
 const act=$('act');
-if(act) act.onclick=()=>{ if(id==='walkman'||id==='record') M.set(!M.on); else if(id==='instant') model.again(); else if(id==='flip-phone'){ model.toggle(); const on=act.getAttribute('aria-pressed')!=='true'; act.setAttribute('aria-pressed',on); $('actLab').textContent=on?'Flip it open':D.act; } };
+if(act) act.onclick=()=>{ hot=frameN+480; if(id==='walkman'||id==='record') M.set(!M.on); else if(id==='instant') model.again(); else if(id==='flip-phone'){ model.toggle(); const on=act.getAttribute('aria-pressed')!=='true'; act.setAttribute('aria-pressed',on); $('actLab').textContent=on?'Flip it open':D.act; } };
 
-let cardAng=0;
+let cardAng=0, frameN=0, hot=150, bgo='', progS='';
 function heroFrame(){
-  const p=heroP(); const th=model?model.steps:[0,.4,.62];
+  const pT=heroP(); pS=pS<0||reduce?pT:pS+(pT-pS)*.16; if(Math.abs(pT-pS)<.0004) pS=pT; const p=pS;
+  if(scrollY>heroTop+heroH+40){ if(model) $('stage').style.visibility='hidden'; return; } if(model) $('stage').style.visibility='';
+  const th=model?model.steps:[0,.4,.62];
   steps.forEach((li,i)=>li.classList.toggle('on',p>=th[i]&&!(p>=th[i+1])));
   $('cue').style.opacity=p>.04?0:1; if(act) act.classList.toggle('ready',p>(model?th[th.length-1]:.6));
   $('yN').classList.toggle('on',p>(model?th[th.length-1]-.1:.55));
   if(model){
     const hh=Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*cam.position.z, hw=hh*cam.aspect, s=small?(model.view.small||model.view.scale*.7):model.view.scale;
-    const out=ramp(scrollY,hero.offsetTop+hero.offsetHeight-innerHeight,hero.offsetTop+hero.offsetHeight-innerHeight*.55);
+    const out=ramp(scrollY,heroTop+heroH-innerHeight,heroTop+heroH-innerHeight*.55);
     root.position.set(small?0:hw*.42,(small?-hh*.42:-hh*.06)+out*hh*1.4,0); root.scale.setScalar(s);
     model.pose(p); model.group.rotation.x+=my*.08; model.group.rotation.y+=mx*.18; model.tick(1/60,M.on,reduce);
     shadow.position.set(root.position.x,root.position.y-3.2*s,0); shadow.scale.setScalar(s);
-    $('stage').style.opacity=(1-out).toFixed(3); if(out<1) renderer.render(scene,cam);
+    const key=p.toFixed(4)+'|'+out.toFixed(3)+'|'+mx.toFixed(3)+'|'+my.toFixed(3)+'|'+innerWidth+'x'+innerHeight; if(key!==lastKey){ lastKey=key; hot=frameN+(id==='instant'?420:150); }   // the models ease on their own, so keep drawing a while after the last change
+    if(frameN<hot||M.on){ $('stage').style.opacity=(1-out).toFixed(3); if(out<1) renderer.render(scene,cam); }
   } else {
     const flipT=ease(ramp(p,.4,.62)); const tgt=flipT*180; cardAng+=(tgt-cardAng)*(reduce?1:.14);
     const card=$('card'), obj=$('obj'); obj.classList.toggle('now',cardAng>90);
@@ -279,7 +284,12 @@ function heroFrame(){
 ['slider','ba'].forEach(k=>{ const sl=$(k); if(sl){ const inp=sl.querySelector('input'); inp.addEventListener('input',()=>sl.style.setProperty('--x',inp.value+'%')); } });
 
 /* ---------- loop ---------- */
-function loop(){ heroFrame(); document.documentElement.style.setProperty('--bgo',(1-ramp(scrollY,hero.offsetHeight-innerHeight*1.2,hero.offsetHeight-innerHeight*.3)).toFixed(3)); const H=document.documentElement.scrollHeight-innerHeight; $('prog').style.width=(scrollY/Math.max(1,H)*100).toFixed(2)+'%'; requestAnimationFrame(loop); }
+let docH=1; const mdoc=()=>{ docH=document.documentElement.scrollHeight-innerHeight; }; mdoc(); addEventListener('resize',mdoc); addEventListener('load',mdoc); setTimeout(mdoc,1500);
+const bgEl=$('bg'), progEl=$('prog');
+function loop(){ frameN++; heroFrame();
+  const o=(1-ramp(scrollY,heroH-innerHeight*1.2,heroH-innerHeight*.3)).toFixed(2); if(o!==bgo){ bgo=o; bgEl.style.opacity=o; bgEl.style.visibility=o==='0.00'?'hidden':''; }
+  const w=(scrollY/Math.max(1,docH)).toFixed(4); if(w!==progS){ progS=w; progEl.style.transform='scaleX('+w+')'; }
+  requestAnimationFrame(loop); }
 requestAnimationFrame(loop);
 
 /* ---------- the TV in the corner ---------- */
@@ -319,7 +329,7 @@ let tvB=null, tvOn=false, ch=0, chT=0, paused=false, noise=0, lastS=0;
 function setChan(i){ ch=(i+CH.length)%CH.length; chT=performance.now(); noise=1; const c=CH[ch];
   $('tvcap').innerHTML=`<b>${esc(D.t)} &middot; ${esc(c.h)}</b><span>${esc(c.t)}</span><small>${c.c?`${esc(c.c[1])}, ${esc(c.c[2])}`:'Drawn for this site'}</small>`; }
 function tvLoop(now){ const t=now/1000;
-  if(!tvOn){ if(now-lastS>50){ lastS=now; drawChan(CH[CH.length-1],t); tvS.tv.u.uTime.value=t; tvS.tv.g.rotation.y=.35+Math.sin(t*.7)*.06; tvS.r.render(tvS.sc,tvS.c); } }
+  if(!tvOn){ const dk=$('tvdock'); if(!dk.classList.contains('off')&&!dk.classList.contains('away')&&now-lastS>66){ lastS=now; drawChan(CH[CH.length-1],t); tvS.tv.u.uTime.value=t; tvS.tv.g.rotation.y=.35+Math.sin(t*.7)*.06; tvS.r.render(tvS.sc,tvS.c); } }
   else { if(!paused&&now-chT>7000) setChan(ch+1); drawChan(CH[ch],t); noise*=.9; const u=tvB.tv.u; u.uTime.value=t; u.uNoise.value=noise; u.uOn.value=Math.min(1,u.uOn.value+.05); tvB.r.render(tvB.sc,tvB.c); }
   requestAnimationFrame(tvLoop); }
 function tvOpen(){ const room=$('tvroom'); room.hidden=false; requestAnimationFrame(()=>room.classList.add('on')); tvOn=true;

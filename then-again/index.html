@@ -1137,22 +1137,32 @@ track.addEventListener('error',()=>{ musOK=false; mus.hidden=true; $('musCredit'
 function wire(){ if(analyser) return; try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume();
     const src=ac.createMediaElementSource(track); analyser=ac.createAnalyser(); analyser.fftSize=256; fbuf=new Uint8Array(analyser.frequencyBinCount);
     src.connect(analyser); analyser.connect(ac.destination); }catch(e){} }
-function setMusic(on){ if(!musOK) return; if(on){ wire(); track.volume=.75; track.play().then(()=>mus.setAttribute('aria-pressed','true')).catch(()=>mus.setAttribute('aria-pressed','false')); }
-  else{ track.pause(); mus.setAttribute('aria-pressed','false'); } }
-mus.addEventListener('click',()=>setMusic(track.paused));
-/* music carries across pages: remember it on leaving, pick it up on arrival.
+const VOL=.75;
+function fadeTo(to,ms){ const from=track.volume, t0=performance.now(); clearInterval(track._f);
+  track._f=setInterval(()=>{ const k=Math.min(1,(performance.now()-t0)/ms); track.volume=from+(to-from)*k; if(k>=1) clearInterval(track._f); },16); }
+let musOn=false;
+function startMusic(){ wire(); track.volume=0; return track.play().then(()=>{ musOn=true; mus.setAttribute('aria-pressed','true'); fadeTo(VOL,450); }); }
+function setMusic(on){ if(!musOK) return; if(on){ startMusic().catch(()=>mus.setAttribute('aria-pressed','false')); }
+  else{ musOn=false; track.pause(); mus.setAttribute('aria-pressed','false'); } }
+mus.addEventListener('click',()=>setMusic(!musOn));
+/* music carries across pages: remember it on leaving, pick it up on arrival at the same place, and fade instead of cutting.
    Browsers refuse sound before the first tap on a new page, so if that happens the button pulses and the first tap anywhere resumes it. */
 const MK='ta-music';
-const saveMus=()=>{ try{ sessionStorage.setItem(MK,JSON.stringify({on:!track.paused,t:track.currentTime||0})); }catch(e){} };
+const saveMus=()=>{ try{ sessionStorage.setItem(MK,JSON.stringify({on:musOn,t:track.currentTime||0,ts:Date.now()})); }catch(e){} };
 addEventListener('pagehide',saveMus); track.addEventListener('play',saveMus); track.addEventListener('pause',saveMus);
+addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('a[href]'); if(!a||!musOn||a.target==='_blank'||a.origin!==location.origin||(a.pathname===location.pathname&&a.hash)) return; fadeTo(0,reduce?140:500); },true);
+addEventListener('pageshow',e=>{ if(e.persisted&&musOn) fadeTo(VOL,300); });
 (()=>{ let st=null; try{ st=JSON.parse(sessionStorage.getItem(MK)||'null'); }catch(e){} if(!st||!st.on) return;
-  const seek=()=>{ try{ track.currentTime=st.t||0; }catch(e){} }; if(track.readyState>=1) seek(); else track.addEventListener('loadedmetadata',seek,{once:true});
-  wire(); track.volume=.75; track.play().then(()=>mus.setAttribute('aria-pressed','true')).catch(()=>{ mus.classList.add('wait');
-    const go=()=>{ mus.classList.remove('wait'); setMusic(true); ['pointerdown','keydown','touchstart'].forEach(e=>removeEventListener(e,go,true)); };
-    ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,go,true)); }); })();
+  const gap=st.ts?Math.min(4,Math.max(0,(Date.now()-st.ts)/1000)):0;
+  const ready=()=>{ try{ const d=track.duration||0, t=(st.t||0)+gap; track.currentTime=d?t%d:t; }catch(e){}
+    startMusic().catch(()=>{ mus.classList.add('wait');
+      const go=()=>{ mus.classList.remove('wait'); if(!musOn) setMusic(true); ['pointerdown','keydown','touchstart'].forEach(e=>removeEventListener(e,go,true)); };
+      ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,go,true)); }); };
+  if(track.readyState>=1) ready(); else track.addEventListener('loadedmetadata',ready,{once:true}); })();
 let amp=0;
 function level(){ if(analyser&&!track.paused){ analyser.getByteFrequencyData(fbuf); let s=0; for(let i=1;i<40;i++) s+=fbuf[i]; const v=Math.min(1,s/40/150); amp+=(v-amp)*.25; }
-  else amp*=.9; document.documentElement.style.setProperty('--amp',amp.toFixed(3)); }
+  else amp*=.9; const av=amp<.004?'0':amp.toFixed(2); if(av!==ampSet){ ampSet=av; shelf.style.setProperty('--amp',av); intro.style.setProperty('--amp',av); } }
+let ampSet='0';
 
 /* ---------- entrance ---------- */
 const intro=$('intro'), ig=$('introGlobe').getContext('2d'); let introOn=false, ispin=0;

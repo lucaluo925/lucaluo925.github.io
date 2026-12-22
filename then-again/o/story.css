@@ -14,8 +14,8 @@ a{color:inherit}
 [hidden]{display:none!important}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 
-#bg{opacity:var(--bgo,1);position:fixed;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);display:block;z-index:0;translate:var(--px,0) var(--py,0);transition:translate .5s ease-out}
-#stage{position:fixed;inset:0;width:100vw;height:100vh;z-index:2;pointer-events:none;display:block;transition:opacity .35s}
+#bg{position:fixed;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);display:block;z-index:0}
+#stage{position:fixed;inset:0;width:100vw;height:100vh;z-index:2;pointer-events:none;display:block}
 main{position:relative;z-index:3}
 
 /* 1 · hero */
