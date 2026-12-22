@@ -609,3 +609,13 @@ ocr delegate preview: 1 file reviewable (record/index.html, modified), reviewed.
 
 测试：九个物件页 1300 宽无报错；五个图片页首屏图片底边 519–544px，文字块顶边 645px，不重叠；四个 3D 页无报错；390 宽看了 console 和 television；首页九宫格对比行截图检查；`shell.py` 通过。
 没验证：四个 3D 页在手机宽度下物件和文字是否重叠只看了 walkman；Safari；线上；真机 GPU。
+
+## 2026-12-22 · Enclosure 3 filled in from the report; the "21 formulas" figure put back where it belongs
+
+ocr delegate preview: 7 files reviewable (assets/doc.css, enclosure-3.html, record/index.html, frozen-protocol.html, projects.html, finreason.html, then-again.html, all modified), reviewed. No findings.
+
+- Source check, read-only on the owner's Mac. The 16-page market study confirms 16 pages, 55 distinct source IDs, prices collected on 2026-08-19, three price bases, the 100 to 499 dollar band, seven local institutions in three cities, a 90-day plan in four stages and three budget scenarios. Enclosure 3 now states these. The client brand, the campaign name and all company names stay out of the page (checked by script).
+- Corrected in Enclosure 3: the earlier text said the densest price band was measured over "five competing brands". The report says it is the brand's own products that are densest in that band. That sentence and the "Sample" definition are gone.
+- "21 predeclared formulas" comes from the alpha research framework's small-sample diagnostic (10 CSI 300 stocks, daily data 2024-12 to 2026-08), per the owner's own portfolio note. It is not a figure of the frozen-protocol paper, whose family is fixed at 61 tests. Fixed in two places: the title on four older pages now reads "Frozen protocol for A-share factor research"; the record sheet's Projects tab lists the two as separate rows, and only the paper row links to Enclosure 4.
+- assets/doc.css: two table variants (text in both columns; a wider figure column).
+- Checked: Chromium at 1345 px and 390 px, both languages, no console errors, no horizontal scroll, links resolve. Wording script: 79 English sentences, none over 30 words. Not covered: Firefox, Safari, automated tests.

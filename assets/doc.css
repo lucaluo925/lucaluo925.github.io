@@ -28,6 +28,9 @@ table{width:calc(100% - 3.1em);margin:2px 0 14px 3.1em;border-collapse:collapse}
 th,td{border:1px solid var(--ink);padding:4px 9px;vertical-align:top;text-align:left;font-weight:400}
 thead th{font-weight:700}
 td:last-child,th:last-child{width:24%;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.w td:last-child,table.w th:last-child{width:38%}
+table.t td:first-child,table.t th:first-child{width:32%}
+table.t td:last-child,table.t th:last-child{width:auto;text-align:left;white-space:normal}
 
 .pg{margin:auto 0 0;padding:30px 0 6px;border-bottom:1px solid #9A9DA1;text-align:right;font:400 12.5px/1 var(--sans)}
 .pg b{font-weight:400;font-size:15px}
@@ -35,4 +38,4 @@ td:last-child,th:last-child{width:24%;text-align:right;white-space:nowrap;font-v
 .foot a{color:#55585C;text-decoration:none}.foot a:hover{color:#000;text-decoration:underline}
 .foot b{color:#000;font-weight:700}
 .foot .sp{margin-left:auto}
-@media (max-width:600px){.sheet{min-height:0}p,.c{text-align:left}.c,h2{grid-template-columns:2.7em 1fr}table{width:calc(100% - 2.7em);margin-left:2.7em}td:last-child,th:last-child{width:30%}}
+@media (max-width:600px){.sheet{min-height:0}p,.c{text-align:left}.c,h2{grid-template-columns:2.7em 1fr}table{width:calc(100% - 2.7em);margin-left:2.7em}td:last-child,th:last-child{width:30%}table.w td:last-child,table.w th:last-child{width:50%}table.t td:first-child,table.t th:first-child{width:40%}}
