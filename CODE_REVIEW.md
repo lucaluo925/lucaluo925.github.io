@@ -441,3 +441,13 @@ ocr delegate preview: 1 file reviewable (try/offer/index.html, +151 −81), revi
 - Low, fixed: paste into the two typed fields relied on execCommand alone; a plain-text fallback now follows it.
 - All text goes in through textContent; no innerHTML in this file.
 - Checked: 1345 px and 390 px in Chromium, no console errors, no horizontal scroll, keyboard fill of a line, enclosure links resolve. Not covered: Firefox and Safari, automated tests, Chinese version.
+## 2026-12-22 · then-again: Apple-style interface on the marble ground
+
+ocr delegate preview: 17 files reviewable (10 version bumps), all reviewed. No High/Critical found.
+
+- References looked at: Apple (AirPods Max page), Linear, Sonos, Analogue top bars. Common pattern taken: one slim row on the page grid, name on the left, links and a single small filled button on the right, borderless icon glyphs, no outlined circles.
+- Top bar rebuilt to that pattern: 48px, content on the 1200px grid, brand + current object name on the left, Objects / Darkroom / Timeline / About + sound glyphs + one blue pill on the right. "About" moved from the footer into the nav; footers carry only the copyright line.
+- Owner then asked for Apple's look throughout, keeping only the marble. Done as an override block at the end of each stylesheet: system font stack (SF on Apple devices) replaces Syne, IBM Plex Sans and IBM Plex Mono; ink #1d1d1f, grey #6e6e73, blue #0071e3, hairline #d2d2d7; pill buttons; 18–28px radii. Lime, starbursts, sparkles, dashed arcs and thorn strokes are gone. Home is a 3×3 grid of white tiles with name and years; the hover flip to the "now" side is off there.
+- Medium: these are overrides stacked on older rules, so the stylesheets now hold three generations of the same selectors. They work, but the files should be flattened in a quiet moment. The Google Fonts links are still in the HTML and now unused (Low).
+- Medium, fixed before commit: on phones the tile pictures overflowed their tiles.
+- Links bumped to `?v=10`. Checked at 1300×800 and 390×844: home, object page, darkroom page, darkroom tool, timeline, About; navigation and music test passes; no console errors.

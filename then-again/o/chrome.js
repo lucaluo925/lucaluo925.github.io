@@ -3,21 +3,20 @@
 export const OBJ=[['console','The box under the TV'],['camera','The date in the corner'],['tomorrow','Tomorrow, rebuilt'],['television','Already looking back'],['flying-car','The car that never came'],['record','The record that came back'],['instant','One button, one photo'],['flip-phone','The phone that snapped shut'],['walkman','Music you carry']];
 const MUS='<svg viewBox="0 0 20 20"><path d="M8 15V5l8-2v10"/><circle cx="6" cy="15" r="2"/><circle cx="14" cy="13" r="2"/></svg>';
 
-export function bar(base,{cta,here,dark}={}){
-  const nav=[['objects','Objects',base+'#shelf'],['darkroom','Darkroom',base+'darkroom/'],['timeline','Timeline',base+'#timeline']];
-  return `<header class="topbar${dark?' dark':''}" id="bar">
+export function bar(base,{cta,here,dark,crumb}={}){
+  const nav=[['objects','Objects',base+'#shelf'],['darkroom','Darkroom',base+'darkroom/'],['timeline','Timeline',base+'#timeline'],['about','About',base+'#sources']];
+  return `<header class="topbar${dark?' dark':''}" id="bar"><div class="tb">
   <a class="brand" href="${base}#shelf" aria-label="Then, Again, all objects">Then,&nbsp;<b>Again</b></a>
+  <span class="crumbt" id="crumbt">${crumb||''}</span>
   <nav class="bnav" aria-label="Site">${nav.map(n=>`<a href="${n[2]}"${n[0]===here?' aria-current="page"':''}>${n[1]}</a>`).join('')}</nav>
-  <div class="bact">
-    <button class="bic" id="mus" type="button" aria-pressed="false" aria-label="Music: Rachmaninoff, Piano Concerto No. 2, second movement" title="Music">${MUS}</button>
-    <a class="cta" href="${cta||base+'#machine'}"><i aria-hidden="true"></i><span class="l">Open the darkroom</span><span class="s">Darkroom</span></a>
-  </div>
-  <div class="prog" id="prog"></div>
+  <button class="bic" id="mus" type="button" aria-pressed="false" aria-label="Music: Rachmaninoff, Piano Concerto No. 2, second movement" title="Music">${MUS}</button>
+  <a class="cta" href="${cta||base+'#machine'}"><span class="l">Open the darkroom</span><span class="s">Darkroom</span></a>
+  </div><div class="prog" id="prog"></div>
 </header>`;
 }
 
 export function foot(base){
-  return `<footer class="site" id="site"><span>&copy; 2026 Haoyuan Luo</span><a href="${base}#sources">About</a></footer>`;
+  return `<footer class="site" id="site"><span>&copy; 2026 Haoyuan Luo. Design, code and text.</span></footer>`;
 }
 
 // music that carries on from page to page; extra(on) lets a page add its own sound.

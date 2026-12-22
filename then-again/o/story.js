@@ -1,7 +1,7 @@
 // One engine for all nine object pages. Each page sets <body data-id="...">.
 import * as THREE from '../lib/three/three.module.min.js';
 import { buildModel, envFor, rbox, hole, ramp, ease } from './models.js';
-import { bar, foot, music, embed, embedInit } from './chrome.js?v=8';
+import { bar, foot, music, embed, embedInit } from './chrome.js?v=10';
 
 const C='https://commons.wikimedia.org/wiki/File:';
 const ORDER=['console','camera','tomorrow','television','flying-car','record','instant','flip-phone','walkman'];
@@ -136,7 +136,7 @@ const DKI=`../../darkroom/img/${D.lk}`;
 document.body.insertAdjacentHTML('afterbegin',`
 <canvas id="bg" aria-hidden="true"></canvas>
 ${has3d?'<canvas id="stage" aria-hidden="true"></canvas>':''}
-${bar('../../',{cta:`../../#machine/${D.lk}/${id}`,here:'objects'})}
+${bar('../../',{cta:`../../#machine/${D.lk}/${id}`,here:'objects',crumb:esc(D.t)})}
 <main>
 <section id="hero" class="${has3d?'':'nosteps'}" aria-label="${esc(D.t)}">
   <div class="pin">
