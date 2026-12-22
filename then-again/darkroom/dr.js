@@ -1,5 +1,5 @@
 // The darkroom's own page: what it does, the seven looks, how it works. The tool itself lives at ../#machine.
-import { bar, foot, music, OBJ, embed, embedInit, marble } from '../o/chrome.js?v=10';
+import { bar, foot, music, OBJ, embed, embedInit, marble, reveal } from '../o/chrome.js?v=11';
 
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=x=>document.getElementById(x);
@@ -76,3 +76,4 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]still\b/.test(
   requestAnimationFrame(step);
 }
 const prog=$('prog'); addEventListener('scroll',()=>{ const H=document.documentElement.scrollHeight-innerHeight; prog.style.transform='scaleX('+(scrollY/Math.max(1,H)).toFixed(4)+')'; },{passive:true});
+reveal([['.hero .ht>*',80],['.hero-ba'],['.looks .sh>*',80],['.look',70]]);

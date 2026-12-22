@@ -590,6 +590,15 @@ body{color:var(--ink);-webkit-font-smoothing:antialiased}
 .obj{overflow:hidden;min-height:0}.obj .face img,.obj .face svg{max-width:100%;max-height:100%}
 .obj .f-now{display:none}
 .olab{display:grid;gap:2px;text-align:center;margin-top:8px}
+.obj,#shelf.arrive .obj{animation:tile .9s cubic-bezier(.28,.11,.32,1) backwards!important;animation-delay:calc(var(--i)*60ms + 80ms)!important}
+@keyframes tile{from{opacity:0;transform:translateY(28px)}}
+.obj .card{transition:transform .5s cubic-bezier(.28,.11,.32,1)!important}
+.obj:hover .card,.obj:focus-visible .card{transform:scale(1.05)!important}
+.obj{transition:background .3s,box-shadow .4s cubic-bezier(.28,.11,.32,1),opacity .3s}
+#sub{transition:opacity .45s cubic-bezier(.28,.11,.32,1)}
+.sheet>*{animation:tile .8s cubic-bezier(.28,.11,.32,1) backwards}.sheet>*:nth-child(2){animation-delay:.08s}.sheet>*:nth-child(n+3){animation-delay:.16s}
+#mus[aria-pressed="true"]{background:transparent!important}
+@media (prefers-reduced-motion:reduce){ .obj,.sheet>*{animation:none!important} }
 .olab b{font:600 17px var(--body);letter-spacing:-.01em;color:var(--ink)}
 .olab i{font:400 12px var(--body);color:var(--grey)}
 #shelf.leaving .obj{opacity:.25;scale:1}#shelf.leaving .obj.chosen{opacity:1;scale:1;translate:none!important}
@@ -638,7 +647,7 @@ body{color:var(--ink);-webkit-font-smoothing:antialiased}
 .dkstrip b,.tl-txt b{font-family:var(--body);font-weight:600}
 .dkrow output{font-size:12px}
 </style>
-<link rel="stylesheet" href="o/chrome.css?v=10">
+<link rel="stylesheet" href="o/chrome.css?v=11">
 </head>
 <body>
 
@@ -1800,7 +1809,7 @@ function show(){
   let h=location.hash.slice(1); if(h==='about') h='sources'; const parts=h.split('/'), sub=parts[1]||'', from=parts[2]||''; h=parts[0];
   if(CASES.some(c=>c.id===h)){ location.replace('#o/'+h); return; }   // old links
   // object pages and the darkroom's own page open inside this one, so the music never stops and nothing reloads
-  let subUrl=''; if(h==='o'&&CASES.some(c=>c.id===sub)) subUrl='o/'+sub+'/?embed&v=10'; else if(h==='darkroom') subUrl='darkroom/?embed&v=10'+(sub?'#'+sub:'');
+  let subUrl=''; if(h==='o'&&CASES.some(c=>c.id===sub)) subUrl='o/'+sub+'/?embed&v=11'; else if(h==='darkroom') subUrl='darkroom/?embed&v=11'+(sub?'#'+sub:'');
   if(subUrl){ subOpen(subUrl,h==='o'?'shelf':'darkroom'); return; } subClose();
   const i=-1, isCase=false, page=PAGES.includes(h)?h:null;
   shelf.hidden=isCase||!!page; $('hw').hidden=shelf.hidden; if(!shelf.hidden&&page!==lastPage) $('hw').scrollTop=0; lastPage=page; $('case').hidden=!isCase; PAGES.forEach(p=>$(p).hidden=p!==page); $('home').hidden=!(isCase||page);

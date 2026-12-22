@@ -1,7 +1,7 @@
 // One engine for all nine object pages. Each page sets <body data-id="...">.
 import * as THREE from '../lib/three/three.module.min.js';
 import { buildModel, envFor, rbox, hole, ramp, ease } from './models.js';
-import { bar, foot, music, embed, embedInit } from './chrome.js?v=10';
+import { bar, foot, music, embed, embedInit, reveal } from './chrome.js?v=11';
 
 const C='https://commons.wikimedia.org/wiki/File:';
 const ORDER=['console','camera','tomorrow','television','flying-car','record','instant','flip-phone','walkman'];
@@ -345,3 +345,4 @@ if('IntersectionObserver' in window){ const seen=new Set(); const io=new Interse
 if('IntersectionObserver' in window){ new IntersectionObserver(es=>$('tvdock').classList.toggle('off',!es[0].isIntersecting)).observe(hero); }
 // a tall photo gets a tall frame instead of a hard crop
 document.querySelectorAll('.wide:not(.sm):not(.drawn) img').forEach(im=>{ const f=()=>{ const r=im.naturalWidth/im.naturalHeight, w=im.closest('.wide'); if(r<.95) w.classList.add('tall'); else w.querySelector('.ph').style.aspectRatio=Math.min(1.78,Math.max(1.2,r)).toFixed(3); }; if(im.complete&&im.naturalWidth) f(); else im.addEventListener('load',f,{once:true}); });
+document.querySelectorAll('.wide').forEach(w=>w.classList.add('zoom')); reveal([['.hero-t>*:not(.act):not(.steps)',70],['.mh>*',90],['.wide'],['.spec .sh'],['.spec table'],['#dk>*',120],['#next a',100]]);

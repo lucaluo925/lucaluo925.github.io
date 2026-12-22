@@ -77,3 +77,12 @@ export function marble(c,seed=7){
     x.fillStyle='rgba(236,238,242,.68)'; x.fillRect(0,0,W,H); };
   draw(); let t=0; addEventListener('resize',()=>{ clearTimeout(t); t=setTimeout(draw,180); });
 }
+
+// Apple-style entrance: things rise and fade in once, as they come into view. sel: list of [selector, stagger ms].
+export function reveal(groups){
+  const off=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]still\b/.test(location.search)||!('IntersectionObserver' in window);
+  const els=[]; groups.forEach(([sel,stag])=>document.querySelectorAll(sel).forEach((el,i)=>{ el.classList.add('rv'); if(stag) el.style.transitionDelay=Math.min(i*stag,480)+'ms'; els.push(el); }));
+  if(off){ els.forEach(e=>e.classList.add('in')); return; }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{threshold:.01});
+  els.forEach(e=>io.observe(e));
+}

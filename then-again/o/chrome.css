@@ -84,3 +84,15 @@ body{color:var(--ink);-webkit-font-smoothing:antialiased}
 .bic[aria-pressed="true"],.topbar.dark .bic[aria-pressed="true"]{color:var(--blue)}
 .topbar .prog{display:none}
 footer.site{background:rgba(245,245,247,.92);border-top:1px solid var(--hair);font-size:12px;color:var(--grey)}
+
+/* ---- motion, after Apple: frosted bar, slow rise-and-fade on entry, gentle hover ---- */
+.topbar{background:rgba(250,250,252,.8);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);transition:background .3s}
+.topbar.dark{background:rgba(22,22,23,.8)}
+.bnav a,.bic,.cta{transition:opacity .2s,background .2s,color .2s}
+.bic[aria-pressed="true"],#mus[aria-pressed="true"],.topbar.dark .bic[aria-pressed="true"]{background:transparent!important;color:var(--blue)!important;opacity:1}
+.bic.wait,#mus.wait{animation:none;color:var(--blue);opacity:1}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.28,.11,.32,1),transform .9s cubic-bezier(.28,.11,.32,1);will-change:opacity,transform}
+.rv.in{opacity:1;transform:none}
+.rv.zoom img{transform:scale(1.06);transition:transform 1.4s cubic-bezier(.28,.11,.32,1)}
+.rv.zoom.in img{transform:none}
+@media (prefers-reduced-motion:reduce){ .rv,.rv.zoom img{opacity:1;transform:none;transition:none} }

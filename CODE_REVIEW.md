@@ -462,3 +462,13 @@ ocr delegate preview: 1 file reviewable (try/offer/index.html, modified), review
 - Low, left as is: typed input in the firm's fields is not length-limited (paste is); long text wraps. Without JavaScript the owner's fields stay as bracketed labels.
 - All text goes in through textContent; no innerHTML.
 - Checked: 1345 px and 390 px in Chromium, no console errors, no horizontal scroll, keyboard fill, enclosure links resolve. Not covered: Firefox, Safari, automated tests, Chinese version.
+
+## 2026-12-22 · then-again: motion after Apple; music button no longer fills blue
+
+ocr delegate preview: 17 files reviewable (10 version bumps), all reviewed. No High/Critical left open.
+
+- High, fixed: the music button turned into a solid blue square when on. An old rule gave the pressed state the accent colour as its background; when the accent changed from lime to blue, the icon (also blue) vanished into it. Pressed state is now a blue glyph on no background, on every page.
+- Motion added: frosted top bar (blur restored), elements rise 36px and fade in over 0.9s the first time they enter view (one shared `reveal()` in chrome.js, Apple's easing curve), pictures settle from 106% to 100%, home tiles arrive in sequence, hover lifts are slow and small, page swaps fade over 0.45s. All of it is off under reduced-motion and under `?still`.
+- Medium, found in test and fixed: with a bottom margin on the observer the last elements of a page could never count as "in view" and stayed invisible; margin removed. The hero's action button and step list are excluded from the reveal because they have their own show/hide logic.
+- Known limit: the reveal is a one-time entrance, not Apple's scroll-scrubbed sequences; those need per-page choreography.
+- Links bumped to `?v=11`. Tested: button colours read back from the page, all reveal elements visible after scrolling an object page and the darkroom page end to end, navigation and music test, no console errors.
