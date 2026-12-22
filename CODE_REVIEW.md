@@ -580,3 +580,12 @@ ocr delegate preview: 4 files reviewable (assets/doc.css, enclosure-1.html, encl
 
 测试：1300 和 390 宽下视频自动播放（2.5 秒时 currentTime 2.5）、点暂停后停住、滚走再滚回仍保持暂停；无 JS 报错；`shell.py` 通过。
 没验证：Safari 和 iOS 的自动播放；线上缓存；真机 GPU。
+
+## 2026-12-22 · Record sheet: Chinese version
+
+ocr delegate preview: 1 file reviewable (record/index.html, modified), reviewed. No findings.
+
+- Each cell may carry a Chinese value `z` beside `v`; one formula has a Chinese form `fz` because it names a sheet tab. Tab names have `nz`. The URL hash keeps the English tab name in both languages, so record/#competitions still opens the right tab.
+- A language link sits at the right of the title bar. It reads and writes the shared key `luca.lang` inside try/catch, relabels the title, tabs, back link and status bar, then rebuilds the grid and restores the selected cell and scroll position.
+- The grid is still built with innerHTML from the page's own static data. The patch script asserted that no Chinese value contains `<`, `>` or `&`.
+- Checked: Chromium at 1345 px and 390 px, both languages, no console errors, no cell text wider than its cell in either language, hash deep link, language kept on reload. Not covered: Firefox, Safari, automated tests.
