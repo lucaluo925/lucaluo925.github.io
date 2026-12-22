@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-title-en="Enclosure 4, A-Share Factor Research: the Frozen Protocol" data-title-zh="附件 4，A 股因子研究的冻结协议">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Enclosure 4, A-Share Factor Research: the Frozen Protocol</title>
+<script>try{if(localStorage.getItem('luca.lang')==='zh')document.documentElement.setAttribute('data-lang','zh')}catch(e){}</script>
+<link rel="stylesheet" href="assets/doc.css">
+</head>
+<body>
+<main class="sheet">
+  <section lang="en">
+    <h1>Enclosure 4</h1>
+    <p class="ttl" style="text-indent:0">A-Share Factor Research: the Frozen Protocol</p>
+    <table>
+      <tr><th scope="row">Paper</th><td>Accepted as a poster at the Agenthon 2026 workshop, NeurIPS 2026</td></tr>
+      <tr><th scope="row">Author</th><td>Sole author</td></tr>
+      <tr><th scope="row">Question</th><td>When an agent can generate thousands of readable factor formulas, which rules have to be frozen, and when, for a reported result to mean what it says?</td></tr>
+    </table>
+    <h2>Experiment</h2>
+    <p>On a pure-null panel, where every discovery is false by construction, 61 grammar-generated factors were tested under four rules across 200 replications.</p>
+    <table class="n">
+      <caption>Share of runs that report a false discovery</caption>
+      <tr><th scope="row">Preregistered Holm protocol over the full family</th><td>1.0%</td></tr>
+      <tr><th scope="row">Each factor tested at 5%</th><td>65.0%</td></tr>
+      <tr><th scope="row">Best of 128 hidden specifications per factor</th><td>42.0%</td></tr>
+      <tr><th scope="row">Family cut to the two smallest p-values</th><td>44.5%</td></tr>
+    </table>
+    <h2>Why it happens</h2>
+    <p>Dependence among formulaic factors shrinks 61 nominal tests to about 20.6 effective ones (Li and Ji estimator). That accounts for the 65%.</p>
+    <h2>The protocol</h2>
+    <p>For the A-share study the family is fixed at m = 61, two candidates plus 59 historical tests. Every candidate is bound by SHA⁠-⁠256, a 2 × 86 × 60 response cube is built once, and results are replayed independently before anything is reported.</p>
+    <h2>Scope</h2>
+    <p>The paper reports offline evidence and makes no claim about live trading or returns.</p>
+    <p class="pg"><b>1</b> of <b>1</b></p>
+  </section>
+  <section lang="zh">
+    <h1>附件 4</h1>
+    <p class="ttl" style="text-indent:0">A 股因子研究的冻结协议</p>
+    <table>
+      <tr><th scope="row">论文</th><td>被 NeurIPS 2026 的 Agenthon 2026 研讨会录用为海报</td></tr>
+      <tr><th scope="row">作者</th><td>独立作者</td></tr>
+      <tr><th scope="row">问题</th><td>智能体可以批量生成几千条可读的因子公式，哪些规则必须冻结、在什么时候冻结，报告出来的结果才算数</td></tr>
+    </table>
+    <h2>实验</h2>
+    <p>在一个纯零假设面板上，任何发现按构造都是假的。61 个由文法生成的因子在四种规则下各做 200 次重复。</p>
+    <table class="n">
+      <caption>各规则下出现假发现的比例</caption>
+      <tr><th scope="row">对整个检验族做预注册的 Holm 校正</th><td>1.0%</td></tr>
+      <tr><th scope="row">每个因子按 5% 单独检验</th><td>65.0%</td></tr>
+      <tr><th scope="row">每个因子从 128 个未披露的设定里挑最好的</th><td>42.0%</td></tr>
+      <tr><th scope="row">把检验族缩到 p 值最小的两个</th><td>44.5%</td></tr>
+    </table>
+    <h2>原因</h2>
+    <p>公式类因子彼此相关，61 个名义检验只相当于约 20.6 个有效检验（Li 与 Ji 的估计方法），65% 就是这么来的。</p>
+    <h2>协议</h2>
+    <p>A 股研究的检验族固定为 m = 61，即 2 个候选加 59 个历史检验。每个候选用 SHA⁠-⁠256 绑定，2 × 86 × 60 的响应立方只生成一次，结果先独立回放再报告。</p>
+    <h2>范围</h2>
+    <p>论文只报告离线证据，不涉及实盘交易和收益。</p>
+    <p class="pg">第 <b>1</b> 页 共 <b>1</b> 页</p>
+  </section>
+</main>
+<nav class="foot">
+  <a href="./"><span lang="en">Offer letter</span><span lang="zh">录用信</span></a>
+  <span><span lang="en">Enclosures</span><span lang="zh">附件</span> <a href="enclosure-1.html">1</a> <a href="record/#competitions">2</a> <a href="enclosure-3.html">3</a> <b>4</b></span>
+  <a href="#" id="lang" class="sp" role="button">中文</a>
+</nav>
+<script src="assets/doc.js"></script>
+</body>
+</html>

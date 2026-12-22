@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-title-en="Enclosure 1, XBRL Filing Verification" data-title-zh="附件 1，XBRL 财报核验">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Enclosure 1, XBRL Filing Verification</title>
+<script>try{if(localStorage.getItem('luca.lang')==='zh')document.documentElement.setAttribute('data-lang','zh')}catch(e){}</script>
+<link rel="stylesheet" href="assets/doc.css">
+</head>
+<body>
+<main class="sheet">
+  <section lang="en">
+    <h1>Enclosure 1</h1>
+    <p class="ttl" style="text-indent:0">XBRL Filing Verification</p>
+    <table>
+      <tr><th scope="row">Event</th><td>IEEE Big Data Cup 2026, FinReason Cup, Task 3 (Financial Audit Verification)</td></tr>
+      <tr><th scope="row">Entry</th><td>Sole entrant</td></tr>
+      <tr><th scope="row">Result</th><td>98.38% accuracy on the development set. The baseline scored 33.09%.</td></tr>
+      <tr><th scope="row">Standing</th><td>1st of 10 teams on the development leaderboard. The runner-up scored 98.24%.</td></tr>
+      <tr><th scope="row">Paper</th><td>Working-notes paper accepted. Two reviewers each scored it 4 out of 4.</td></tr>
+    </table>
+    <h2>The task</h2>
+    <p>Each case is an SEC XBRL filing and two questions about one concept: what the filing reports, and what its own calculation relationships imply. Each case is built around a flagged data-quality rule, so the two numbers disagree.</p>
+    <h2>The system</h2>
+    <p>No model runs at inference. Each case is routed by the rule logic the committee published, then checked with the computation that rule requires.</p>
+    <h2>Two findings</h2>
+    <p>The reference parser resolved calculation locators from the label attribute, which returns nothing when a filing omits a separator. Resolving them through xlink:href moved the dominant rule from 30.82% to 93.10%.</p>
+    <p>The three data-quality rules need three different computations, and the published rule logic tells them apart. 54 of 54 dimensional cross-check cases carry a whitelisted axis, and 0 of the 34 others do.</p>
+    <h2>How it was run</h2>
+    <p>Every change had a written hypothesis and a threshold before it was run, and every experiment is in an append-only log. Five hypotheses were falsified and are reported in full. In one of them, routing uncertain cases to a language model scored three cases worse than leaving them to the rules.</p>
+    <table class="n">
+      <caption>Accuracy by data-quality rule</caption>
+      <tr><th scope="row">DQC_0126 (464 cases)</th><td>99.14%</td></tr>
+      <tr><th scope="row">DQC_0015</th><td>97.48%</td></tr>
+      <tr><th scope="row">DQC_0117</th><td>94.44%</td></tr>
+    </table>
+    <p class="pg"><b>1</b> of <b>1</b></p>
+  </section>
+  <section lang="zh">
+    <h1>附件 1</h1>
+    <p class="ttl" style="text-indent:0">XBRL 财报核验</p>
+    <table>
+      <tr><th scope="row">赛事</th><td>IEEE Big Data Cup 2026，FinReason Cup 任务三（财务审计核验）</td></tr>
+      <tr><th scope="row">参赛方式</th><td>单人参赛</td></tr>
+      <tr><th scope="row">成绩</th><td>开发集准确率 98.38%，基线为 33.09%</td></tr>
+      <tr><th scope="row">排名</th><td>开发阶段排行榜 10 支队伍中第 1 名，第 2 名为 98.24%</td></tr>
+      <tr><th scope="row">论文</th><td>工作笔记论文已被录用，两位审稿人均给出 4 分，满分 4 分</td></tr>
+    </table>
+    <h2>任务</h2>
+    <p>每道题给出一份美国证监会的 XBRL 财报，针对同一个科目问两个数，一个是财报披露的数，一个是财报自身的勾稽关系推出来的数。每道题都围绕一条被触发的数据质量规则出题，所以两个数总是对不上。</p>
+    <h2>系统</h2>
+    <p>推理阶段不调用任何模型。每道题先按组委会公布的规则逻辑分流，再用这条规则对应的算法核验。</p>
+    <h2>两个发现</h2>
+    <p>官方参考解析器按 label 属性解析勾稽关系的定位符，财报省略分隔符时它什么都取不到。改成按 xlink:href 解析后，占比最大的那条规则从 30.82% 升到 93.10%。</p>
+    <p>三条数据质量规则需要三种不同的算法，公布的规则逻辑可以把它们分开。54 道维度交叉核对题全部带有白名单里的轴，其余 34 道一道都没有。</p>
+    <h2>做法</h2>
+    <p>每次改动在运行前都写下假设和门槛，所有实验记在只追加的日志里。有五个假设被证伪，全部如实报告。其中一个是把拿不准的题交给语言模型，结果比交给规则多错三道。</p>
+    <table class="n">
+      <caption>各数据质量规则的准确率</caption>
+      <tr><th scope="row">DQC_0126（464 题）</th><td>99.14%</td></tr>
+      <tr><th scope="row">DQC_0015</th><td>97.48%</td></tr>
+      <tr><th scope="row">DQC_0117</th><td>94.44%</td></tr>
+    </table>
+    <p class="pg">第 <b>1</b> 页 共 <b>1</b> 页</p>
+  </section>
+</main>
+<nav class="foot">
+  <a href="./"><span lang="en">Offer letter</span><span lang="zh">录用信</span></a>
+  <span><span lang="en">Enclosures</span><span lang="zh">附件</span> <b>1</b> <a href="record/#competitions">2</a> <a href="enclosure-3.html">3</a> <a href="enclosure-4.html">4</a></span>
+  <a href="#" id="lang" class="sp" role="button">中文</a>
+</nav>
+<script src="assets/doc.js"></script>
+</body>
+</html>

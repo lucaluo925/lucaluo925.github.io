@@ -505,3 +505,15 @@ ocr delegate preview: 4 files reviewable (index.html modified, record/index.html
 
 测试：1300×800 和 390×844 截图无 console error；大图按钮进暗房、卡片翻页键滚动 834px、图标导航进物件页，`shell.py` 音乐连续性仍通过。
 没验证：真机 GPU 帧率；线上缓存。
+
+## 2026-12-22 · Enclosures 1, 3 and 4 as one-page documents
+
+ocr delegate preview: 7 files reviewable (index.html and record/index.html modified; assets/doc.css, assets/doc.js, enclosure-1.html, enclosure-3.html, enclosure-4.html added), all reviewed. No High/Critical found.
+
+- Three new pages in the letter's paper style: a centred "Enclosure N" heading, a bordered facts table, short sections under bold underlined headings, one figures table where the page has figures, "1 of 1". English and Chinese in two `<section lang>` blocks; the footer carries a link back to the letter, links to the four enclosures and the language toggle.
+- Content is restated from finreason.html, market-entry.html and frozen-protocol.html, which are left in place and untouched. Four facts come from the owner's own record rather than those pages: sole entrant, 1st of 10 teams, five competing brands in the price sample, study written in Chinese.
+- The letter and the record sheet now link to the new pages. The record sheet has a link back to the letter in its title bar.
+- Medium (rule: no `var`), fixed in the new file: assets/doc.js uses const/let. The inline scripts in index.html and record/index.html keep the older style of the rest of the site.
+- Low, noted, not changed: the language-toggle logic exists twice (inline in index.html, and in assets/doc.js). A small inline script in the head of the four pages sets the stored language before first paint, so a Chinese reader does not see English flash.
+- Open check for the owner: frozen-protocol.html is titled "A-share factor research with 21 pre-registered formulas" while its own text fixes the family at m = 61. Enclosure 4 uses only the figures in the page text.
+- Checked: Chromium at 1345 px and 390 px, both languages, no console errors, no horizontal scroll, all links resolve, language kept across pages, Chinese copy free of colon, semicolon, dash and ellipsis (script). Not covered: Firefox, Safari, automated tests.
