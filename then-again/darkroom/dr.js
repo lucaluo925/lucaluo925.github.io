@@ -27,7 +27,7 @@ const ba=(k,label,cls='')=>`<div class="ba ${cls}" style="--x:50%"><img src="img
   <span class="tg t">Before</span><span class="tg n">${esc(label)}</span><div class="bar"><b>&harr;</b></div><input type="range" min="0" max="100" value="50" aria-label="Compare the photo before and after the ${esc(label)} look"></div>`;
 
 document.body.insertAdjacentHTML('afterbegin',`
-${bar('../',{here:'darkroom',dark:true})}
+${bar('../',{here:'darkroom'})}
 <main>
 <section class="hero">
   <div class="ht">

@@ -125,19 +125,19 @@ sup a{color:var(--blue);text-decoration:none}
 
 /* 7 · darkroom */
 /* fade into the dark room and back out, instead of a hard edge */
-#dk{position:relative;background:linear-gradient(to bottom,rgba(13,16,32,0) 0,rgba(13,16,32,.55) 12vh,#0d1020 30vh,#0d1020 calc(100% - 26vh),rgba(13,16,32,.55) calc(100% - 12vh),rgba(13,16,32,0) 100%);color:#e8eaf0;padding:34vh clamp(18px,5vw,72px) 32vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
-#dk h2{color:#fff}
+#dk{position:relative;background:#fff;color:var(--ink);padding:14vh clamp(18px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+#dk h2{color:var(--ink)}
 #dk p{font-size:clamp(16px,1.25vw,18.5px);line-height:1.6;margin:0 0 1em;max-width:32em}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 18px;font:500 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1.5px solid var(--ink);background:#fff;cursor:pointer}
 .btn:hover{background:var(--lime)}
 .btn.solid{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn.solid:hover{background:var(--ink);border-color:var(--ink)}
-.btn.lime{background:var(--lime);border-color:var(--lime);color:var(--ink)}
-.btn.lime:hover{background:#fff;border-color:#fff}
+.btn.lime{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.lime:hover{background:var(--blue);border-color:var(--blue)}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
-.btn.ghost:hover{background:#fff;color:var(--ink)}
-#dk .free{font:500 12px var(--mono);letter-spacing:.06em;color:#c4c8d4}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--lime)}
+#dk .free{font:500 12px var(--mono);letter-spacing:.06em;color:#5a617c}
 .ba{width:100%;aspect-ratio:2/3;max-height:78vh;justify-self:center;border:0;border-radius:14px;background:#000}
 .ba img{object-fit:cover;background:#000}
 .ba .bar{background:var(--lime)}
@@ -150,12 +150,13 @@ sup a{color:var(--blue);text-decoration:none}
 #next img{width:clamp(64px,8vw,120px);height:auto}
 #next small{display:block;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
 #next b{font-family:var(--display);font-weight:800;font-size:clamp(18px,1.9vw,28px);letter-spacing:-.02em;line-height:1.05}
-#src{position:relative;background:#080a14;color:#9aa0ae;padding:8vh clamp(18px,5vw,72px) 0;font-size:12.5px;line-height:1.6}
-#src h3{font:500 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin:2.2em 0 .7em}
+#src{position:relative;background:var(--silver);color:#3a4160;padding:8vh clamp(18px,5vw,72px) 0;font-size:12.5px;line-height:1.6}
+#src h3{font:500 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:2.2em 0 .7em}
 #src h3:first-child{margin-top:0}
-#src a{color:var(--lime)}
+#src a{color:var(--blue)}
+#src{padding-bottom:8vh}
 #src ul,#src ol{margin:0;padding-left:1.4em;max-width:980px}
-#src ol li::marker{font-family:var(--mono);color:#fff}
+#src ol li::marker{font-family:var(--mono);color:var(--ink)}
 #src p{max-width:980px;margin:.4em 0}
 
 /* corner TV */
@@ -195,7 +196,6 @@ sup a{color:var(--blue);text-decoration:none}
   .nums dd{font-size:clamp(28px,8.4vw,44px)}
   .nums div{padding-bottom:22px;border-bottom:1px solid rgba(13,16,32,.16)}
   .ba{max-height:70vh;width:min(100%,60vh)}
-  #dk{padding:30vh 18px 30vh}
   #next{grid-template-columns:1fr}
   #next a+a{border-left:0;border-top:1.5px solid var(--ink)}
   #tvdock{left:auto;right:10px;width:84px;height:72px}

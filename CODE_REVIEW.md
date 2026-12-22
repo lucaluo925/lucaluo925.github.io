@@ -368,3 +368,11 @@ ocr delegate preview: 6 files reviewable, all reviewed. No High/Critical found.
 - Not fixable without merging the pages into one document: a short gap of silence while the next page loads. It is now a dip, not a cut.
 - Scroll (Medium, fixed): per-frame writes of `--bgo`, `--px/--py` and `--amp` on the root element forced a style pass over the whole page each frame; they now go on the one element that uses them and only when the value changes. Progress bar uses transform instead of width. Top bar lost its backdrop blur (it sat over the WebGL canvas). The 3D hero is drawn only while something moves and not at all after the hero; the corner TV stops drawing when hidden. Hero animation follows an eased copy of the scroll position, so wheel steps do not show as jumps.
 - Could not verify here: frame rate on a real GPU (this container renders WebGL in software: 50 fps before and after on the walkman page, 60 on the console page), and the seek position (local test server has no Range support).
+
+## 2026-12-22 · then-again: light everywhere, entrance page off
+
+ocr delegate preview: 7 files reviewable, all reviewed. No High/Critical found.
+
+- The dark bands are gone: footer, notes, the darkroom block on object pages, the darkroom band on the home page, the menu overlay and the whole darkroom/ page are silver or white with ink text. The top bar is light on every page except over the tool itself. Only the darkroom tool (#machine) and the corner-TV pop-up stay dark.
+- Entrance page no longer opens (call removed, menu entry removed). Its markup and code are still in index.html, unused; left in place so nothing that references `intro` breaks. Low: dead code to delete later.
+- `func.py` line "intro shown, bar hidden" now reports False/flex by design.

@@ -178,7 +178,7 @@ ${D.ph.now?`<section id="cmp" aria-labelledby="hCmp"><h2 id="hCmp">Drag to compa
   <span class="tg t">${D.y1}</span><span class="tg n">${D.y2}</span><div class="bar"><b>&harr;</b></div><input type="range" min="0" max="100" value="50" aria-label="Compare then and now"></div></section>`:''}
 
 <section id="dk" aria-labelledby="hDk">
-  <div><div class="eyebrow" style="color:var(--lime)">The darkroom &middot; look ${L[0]}</div><h2 id="hDk">Put your own photo through ${esc(L[0])}</h2><p>${esc(L[2])}</p><p class="free">Free, in your browser. Your photo never leaves your device.</p>
+  <div><div class="eyebrow" style="color:var(--blue)">The darkroom &middot; look ${L[0]}</div><h2 id="hDk">Put your own photo through ${esc(L[0])}</h2><p>${esc(L[2])}</p><p class="free">Free, in your browser. Your photo never leaves your device.</p>
     <div class="row"><a class="btn lime" href="../../#machine/${D.lk}/${id}">Open ${esc(L[1])}</a><a class="btn ghost" href="../../darkroom/#looks">See all seven looks</a></div></div>
   <div class="ba" id="ba" style="--x:50%"><img src="${DKI}-after.webp" alt="The Moonliner rocket with the ${esc(L[0])} look" loading="lazy" decoding="async"><img class="b" src="${DKI}-before.webp" alt="The same photo before" loading="lazy" decoding="async">
     <span class="tg t">Before</span><span class="tg n">${esc(L[0])}</span><div class="bar"><b>&harr;</b></div><input type="range" min="0" max="100" value="50" aria-label="Compare the photo before and after the ${esc(L[0])} look"></div>
