@@ -16,7 +16,7 @@ export function bar(base,{cta,here,dark,crumb}={}){
 }
 
 export function foot(base){
-  return `<footer class="site" id="site"><span>&copy; 2026 Haoyuan Luo. Design, code and text.</span></footer>`;
+  return `<footer class="site" id="site"><span>Copyright &copy; 2026 Haoyuan Luo. Design, code and text.</span><a href="${base}#sources">About</a></footer>`;
 }
 
 // music that carries on from page to page; extra(on) lets a page add its own sound.

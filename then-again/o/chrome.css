@@ -135,3 +135,7 @@ html:not(.embed) .lnav{top:48px}
 @media (max-width:640px){ .lnav a:not(.lbuy){display:none} .lnav b{font-size:17px} }
 [id]{scroll-margin-top:70px}
 .krow{scroll-padding-left:var(--gut)}
+
+/* legal row at the foot of every page, as Apple sets it: small grey type, a hairline above, one link on the right */
+footer.site,.hfoot{display:flex!important;justify-content:space-between;align-items:center;gap:16px;margin:clamp(40px,8vh,90px) var(--gut) 0;padding:17px 0 21px!important;border-top:1px solid var(--hair);background:transparent!important;font:400 12px/1.33 var(--body)!important;color:var(--grey)!important}
+footer.site a,.hfoot a{color:#424245;text-decoration:none}footer.site a:hover,.hfoot a:hover{text-decoration:underline}

@@ -745,3 +745,22 @@ ocr delegate preview: 7 files reviewable (assets/doc.css, enclosure-3.html, reco
 
 测试：walkman 页 1300 和 390 宽——开始在第 1 张，5.6 秒后到第 2 张，暂停后再等 5.6 秒不动，点第 1 个圆点回到第 1 张；九个物件页 × 2 个宽度无 JS 报错、无横向溢出、第一张左边对齐页面边距；首页卡片行初始 `scrollLeft` 为 0；`shell.py` 通过。
 没验证：线上；真手机；Safari。
+
+## 2026-12-22 then-again 图集文字缩成一行标题加正文；页脚改成法律行；首页视频加地面和阴影
+
+范围：`o/story.js`、`o/story.css`、`o/chrome.js`（`foot()`）、`o/chrome.css`、`darkroom/dr.js`、`index.html`；视频文件改名为 `img/hero-walkman-3.*`（旧的 `-2` 删除）；全部 `?v=` 升到 27。
+
+做了什么
+- 图集幻灯片的文字：原来整段正文都是 24px 粗体，现在拆成一行粗体标题（`h3`，28px）加一段 17px 灰色正文，接近 Apple highlights 一张一句话的比例。内容没删。
+- 页脚：全站统一成 Apple 的法律行样式——12px 灰字，上方一条细线，左边 “Copyright © 2026 Haoyuan Luo. Design, code and text.”，右边只有一个 “About” 链接（符合“底部只留一个 About”）。
+- 首页视频重渲染：镜头略微俯视，加了地面分界和物件脚下的柔和阴影，阴影随机身起伏变淡。动作不变（放进去、合上、播放，后半段循环）。视频在卡片里上移了 13%，标题不再压到机身。
+- 暗房介绍页：把通知外壳“已就绪”的调用挪到画大理石底之前，减少从工具返回时的空白时间。
+
+审查结论（ocr delegate preview，手工看）
+- High：无。
+- Medium：再次替换视频时按上次的教训改了文件名（`-3`），没有沿用旧名。
+- Low：页脚样式用 `!important` 压了两处旧规则（`chrome.css` 第 27、86 行附近的 `footer.site`）。
+- Low：`.hvid` 用 `top:-13%; height:113%` 上移，画面比原来多裁掉一点左右两边。
+
+测试：首页视频时长 9.2 秒、文件名为 `hero-walkman-3.webm`、自动播放；15 个地址 × 2 个宽度无 JS 报错、无横向溢出；`shell.py` 通过；首页首屏、图集、页脚截图检查。
+没验证：返回暗房页的等待时间是否真的变短（无头浏览器里是软件渲染，不代表真机）；线上；真手机；Safari。

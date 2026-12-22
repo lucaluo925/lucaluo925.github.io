@@ -1,5 +1,5 @@
 // The darkroom's own page: what it does, the seven looks, how it works. The tool itself lives at ../#machine.
-import { bar, foot, music, OBJ, embed, embedInit, marble, reveal, compare, dragScroll } from '../o/chrome.js?v=25';
+import { bar, foot, music, OBJ, embed, embedInit, marble, reveal, compare, dragScroll } from '../o/chrome.js?v=26';
 
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=x=>document.getElementById(x);
@@ -62,8 +62,8 @@ ${bar('../',{here:'darkroom'})}
 ${foot('../')}
 <audio id="track" src="../rach2-adagio.mp3" loop preload="none"></audio>`);
 
+if(embed) embedInit('../',document.title); else music($('track'));   /* tell the shell we are ready before the heavier drawing below */
 marble($('bg'),11);
-if(embed) embedInit('../',document.title); else music($('track'));
 document.querySelectorAll('.ba').forEach(compare);
 { const kr=$('krow'); dragScroll(kr); const st=()=>Math.min(kr.clientWidth*.8,392*2); $('kPrev').onclick=()=>kr.scrollBy({left:-st()}); $('kNext').onclick=()=>kr.scrollBy({left:st()});
   kr.addEventListener('click',e=>{ const b=e.target.closest('.kplus'); if(!b) return; const on=b.parentNode.classList.toggle('open'); b.setAttribute('aria-expanded',on); }); }

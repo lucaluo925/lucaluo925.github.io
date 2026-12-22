@@ -343,3 +343,7 @@ h2{font-weight:600;font-size:clamp(32px,4vw,56px);line-height:1.07;letter-spacin
 .srow{scroll-padding-left:var(--gut)}
 .sc.drawn .ph{display:flex!important;align-items:center;justify-content:center;padding:18px 0}.sc.drawn .ph svg{height:100%!important;width:auto!important;max-width:80%}
 .sc figcaption sup{font-size:.55em;font-weight:400}
+
+/* one short line carries the slide, as on Apple's highlights; the paragraph sits under it in body text */
+.sc figcaption h3{font:600 clamp(21px,2.2vw,28px)/1.14 var(--display);letter-spacing:.007em;color:var(--ink);margin:0 0 8px}
+.sc figcaption p{font:400 clamp(14px,1.2vw,17px)/1.47 var(--body)!important;color:var(--grey)!important;letter-spacing:0;max-width:44em}
