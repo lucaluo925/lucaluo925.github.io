@@ -553,3 +553,13 @@ ocr delegate preview: 7 files reviewable (index.html and record/index.html modif
 
 测试：五个页面 1300 和 390 宽无 JS 报错；火箭、点唱机首屏图片在卡片框内（1300 宽 193–607px，390 宽 522–763px），不压标题；`shell.py` 音乐连续性通过。
 没验证：真机 GPU；线上缓存；Safari。
+
+## 2026-12-22 · Enclosures 1, 3 and 4 rewritten as numbered clauses
+
+ocr delegate preview: 4 files reviewable (assets/doc.css, enclosure-1.html, enclosure-3.html, enclosure-4.html, all modified), reviewed. No findings.
+
+- Why: the owner asked for contract format and found the first wording machine-like (report-style headings such as "The task" and "Two findings", a facts table on top, summary sentences). The letter itself is unchanged.
+- Layout: one opening sentence, then numbered articles ("1. Definitions", Chinese "第一条 定义") with numbered clauses (1.1, 1.2) in a hanging-number grid. Defined terms are quoted where defined and capitalised after. Figures that are a list sit in one bordered table inside a clause. The facts table at the top is gone.
+- Wording was checked with the sentence script from the owner's review skill: 65 English sentences, mean 10.6 words, none over 30 words, two flagged for clause markers and both read as single-clause on inspection. No dash, no "not X but Y". Chinese has no colon, semicolon, dash or ellipsis.
+- The facts are the same as in the previous version; nothing new was added in this pass.
+- Checked: Chromium at 1345 px and 390 px, both languages, no console errors, no horizontal scroll, links resolve. Not covered: Firefox, Safari, automated tests.

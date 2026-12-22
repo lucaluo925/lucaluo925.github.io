@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en" data-title-en="Enclosure 4, A-Share Factor Research: the Frozen Protocol" data-title-zh="附件 4，A 股因子研究的冻结协议">
+<html lang="en" data-lang="en" data-title-en="Enclosure 4, Frozen protocol for A-share factor research" data-title-zh="附件 4，A 股因子研究的冻结协议">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Enclosure 4, A-Share Factor Research: the Frozen Protocol</title>
+<title>Enclosure 4, Frozen protocol for A-share factor research</title>
 <script>try{if(localStorage.getItem('luca.lang')==='zh')document.documentElement.setAttribute('data-lang','zh')}catch(e){}</script>
 <link rel="stylesheet" href="assets/doc.css">
 </head>
@@ -12,52 +12,72 @@
 <main class="sheet">
   <section lang="en">
     <h1>Enclosure 4</h1>
-    <p class="ttl" style="text-indent:0">A-Share Factor Research: the Frozen Protocol</p>
+    <p class="ttl">Frozen protocol for A-share factor research</p>
+    <p>This Enclosure forms part of the offer letter from the Firm to you.</p>
+    <h2><span>1.</span><span>Definitions</span></h2>
+    <div class="c"><span>1.1</span><span>“Paper” means your paper on which rules of a factor study have to be frozen before its results are read.</span></div>
+    <div class="c"><span>1.2</span><span>“Null Panel” means a simulated panel on which every discovery is false by construction.</span></div>
+    <div class="c"><span>1.3</span><span>“Error Rate” means the share of runs on the Null Panel that report a discovery.</span></div>
+    <div class="c"><span>1.4</span><span>“Family” means the set of factors tested together.</span></div>
+    <h2><span>2.</span><span>The Paper</span></h2>
+    <div class="c"><span>2.1</span><span>You are the sole author of the Paper.</span></div>
+    <div class="c"><span>2.2</span><span>The Agenthon 2026 workshop at NeurIPS 2026 accepted the Paper as a poster.</span></div>
+    <h2><span>3.</span><span>Experiment</span></h2>
+    <div class="c"><span>3.1</span><span>In the Paper you tested 61 factors generated from a grammar on the Null Panel.</span></div>
+    <div class="c"><span>3.2</span><span>You ran each of four rules 200 times.</span></div>
+    <div class="c"><span>3.3</span><span>The table below gives the Error Rate under each rule.</span></div>
     <table>
-      <tr><th scope="row">Paper</th><td>Accepted as a poster at the Agenthon 2026 workshop, NeurIPS 2026</td></tr>
-      <tr><th scope="row">Author</th><td>Sole author</td></tr>
-      <tr><th scope="row">Question</th><td>When an agent can generate thousands of readable factor formulas, which rules have to be frozen, and when, for a reported result to mean what it says?</td></tr>
+      <thead><tr><th scope="col">Rule</th><th scope="col">Error Rate</th></tr></thead>
+      <tbody>
+        <tr><td>A preregistered Holm correction over the whole Family</td><td>1.0%</td></tr>
+        <tr><td>Each factor tested alone at 5%</td><td>65.0%</td></tr>
+        <tr><td>The best of 128 undisclosed specifications for each factor</td><td>42.0%</td></tr>
+        <tr><td>The Family cut down to its two smallest p-values</td><td>44.5%</td></tr>
+      </tbody>
     </table>
-    <h2>Experiment</h2>
-    <p>On a pure-null panel, where every discovery is false by construction, 61 grammar-generated factors were tested under four rules across 200 replications.</p>
-    <table class="n">
-      <caption>Share of runs that report a false discovery</caption>
-      <tr><th scope="row">Preregistered Holm protocol over the full family</th><td>1.0%</td></tr>
-      <tr><th scope="row">Each factor tested at 5%</th><td>65.0%</td></tr>
-      <tr><th scope="row">Best of 128 hidden specifications per factor</th><td>42.0%</td></tr>
-      <tr><th scope="row">Family cut to the two smallest p-values</th><td>44.5%</td></tr>
-    </table>
-    <h2>Why it happens</h2>
-    <p>Dependence among formulaic factors shrinks 61 nominal tests to about 20.6 effective ones (Li and Ji estimator). That accounts for the 65%.</p>
-    <h2>The protocol</h2>
-    <p>For the A-share study the family is fixed at m = 61, two candidates plus 59 historical tests. Every candidate is bound by SHA⁠-⁠256, a 2 × 86 × 60 response cube is built once, and results are replayed independently before anything is reported.</p>
-    <h2>Scope</h2>
-    <p>The paper reports offline evidence and makes no claim about live trading or returns.</p>
+    <div class="c"><span>3.4</span><span>Formulaic factors move together, so the 61 tests behave like about 20.6 independent tests under the Li and Ji estimator. This is the source of the 65.0%.</span></div>
+    <h2><span>4.</span><span>Protocol</span></h2>
+    <div class="c"><span>4.1</span><span>For the A-share study the Family is fixed at 61 tests. Two are candidates and 59 are historical tests.</span></div>
+    <div class="c"><span>4.2</span><span>Each candidate is bound by a SHA⁠-⁠256 hash.</span></div>
+    <div class="c"><span>4.3</span><span>The response cube measures 2 by 86 by 60 and is built once.</span></div>
+    <div class="c"><span>4.4</span><span>An independent replay comes before any result is reported.</span></div>
+    <h2><span>5.</span><span>Scope</span></h2>
+    <div class="c"><span>5.1</span><span>The Paper rests on offline evidence only.</span></div>
     <p class="pg"><b>1</b> of <b>1</b></p>
   </section>
   <section lang="zh">
     <h1>附件 4</h1>
-    <p class="ttl" style="text-indent:0">A 股因子研究的冻结协议</p>
+    <p class="ttl">A 股因子研究的冻结协议</p>
+    <p>本附件是公司致你的录用信的一部分。</p>
+    <h2><span>第一条</span><span>定义</span></h2>
+    <div class="c"><span>1.1</span><span>“论文”指你写的一篇论文，讨论因子研究的哪些规则必须在看结果之前冻结。</span></div>
+    <div class="c"><span>1.2</span><span>“零面板”指一个模拟面板，上面的任何发现按构造都是假的。</span></div>
+    <div class="c"><span>1.3</span><span>“误报率”指零面板上的全部运行里，报出发现的占多大比例。</span></div>
+    <div class="c"><span>1.4</span><span>“检验族”指放在一起检验的那一组因子。</span></div>
+    <h2><span>第二条</span><span>论文</span></h2>
+    <div class="c"><span>2.1</span><span>论文由你一人署名。</span></div>
+    <div class="c"><span>2.2</span><span>NeurIPS 2026 的 Agenthon 2026 研讨会把论文录用为海报。</span></div>
+    <h2><span>第三条</span><span>实验</span></h2>
+    <div class="c"><span>3.1</span><span>你在零面板上检验了 61 个由文法生成的因子。</span></div>
+    <div class="c"><span>3.2</span><span>四种规则各运行 200 次。</span></div>
+    <div class="c"><span>3.3</span><span>各规则下的误报率见下表。</span></div>
     <table>
-      <tr><th scope="row">论文</th><td>被 NeurIPS 2026 的 Agenthon 2026 研讨会录用为海报</td></tr>
-      <tr><th scope="row">作者</th><td>独立作者</td></tr>
-      <tr><th scope="row">问题</th><td>智能体可以批量生成几千条可读的因子公式，哪些规则必须冻结、在什么时候冻结，报告出来的结果才算数</td></tr>
+      <thead><tr><th scope="col">规则</th><th scope="col">误报率</th></tr></thead>
+      <tbody>
+        <tr><td>对整个检验族做预注册的 Holm 校正</td><td>1.0%</td></tr>
+        <tr><td>每个因子按 5% 单独检验</td><td>65.0%</td></tr>
+        <tr><td>每个因子从 128 个未披露的设定里取最好的一个</td><td>42.0%</td></tr>
+        <tr><td>把检验族缩到 p 值最小的两个</td><td>44.5%</td></tr>
+      </tbody>
     </table>
-    <h2>实验</h2>
-    <p>在一个纯零假设面板上，任何发现按构造都是假的。61 个由文法生成的因子在四种规则下各做 200 次重复。</p>
-    <table class="n">
-      <caption>各规则下出现假发现的比例</caption>
-      <tr><th scope="row">对整个检验族做预注册的 Holm 校正</th><td>1.0%</td></tr>
-      <tr><th scope="row">每个因子按 5% 单独检验</th><td>65.0%</td></tr>
-      <tr><th scope="row">每个因子从 128 个未披露的设定里挑最好的</th><td>42.0%</td></tr>
-      <tr><th scope="row">把检验族缩到 p 值最小的两个</th><td>44.5%</td></tr>
-    </table>
-    <h2>原因</h2>
-    <p>公式类因子彼此相关，61 个名义检验只相当于约 20.6 个有效检验（Li 与 Ji 的估计方法），65% 就是这么来的。</p>
-    <h2>协议</h2>
-    <p>A 股研究的检验族固定为 m = 61，即 2 个候选加 59 个历史检验。每个候选用 SHA⁠-⁠256 绑定，2 × 86 × 60 的响应立方只生成一次，结果先独立回放再报告。</p>
-    <h2>范围</h2>
-    <p>论文只报告离线证据，不涉及实盘交易和收益。</p>
+    <div class="c"><span>3.4</span><span>公式类因子彼此相关，按 Li 与 Ji 的估计方法，61 个检验只相当于约 20.6 个独立检验。65.0% 由此而来。</span></div>
+    <h2><span>第四条</span><span>协议</span></h2>
+    <div class="c"><span>4.1</span><span>A 股研究的检验族固定为 61 个检验，其中 2 个是候选，59 个是历史检验。</span></div>
+    <div class="c"><span>4.2</span><span>每个候选用 SHA⁠-⁠256 哈希绑定。</span></div>
+    <div class="c"><span>4.3</span><span>响应立方的大小为 2 乘 86 乘 60，只生成一次。</span></div>
+    <div class="c"><span>4.4</span><span>结果先经过独立回放，再对外报告。</span></div>
+    <h2><span>第五条</span><span>范围</span></h2>
+    <div class="c"><span>5.1</span><span>论文只用离线证据。</span></div>
     <p class="pg">第 <b>1</b> 页 共 <b>1</b> 页</p>
   </section>
 </main>
