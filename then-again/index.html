@@ -615,6 +615,10 @@ body{color:var(--ink);-webkit-font-smoothing:antialiased}
 .htile.dk.paused .hpic img{animation-play-state:paused}
 @keyframes hfloat{0%,100%{transform:translateY(-10px) rotate(-3deg)}50%{transform:translateY(12px) rotate(2.5deg)}}
 .htile .hvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+/* rows pulled sideways by hand: no scrollbar, no snapping while the hand is on them */
+.krow,.srow{cursor:grab;-webkit-user-select:none;user-select:none;scrollbar-width:none;-ms-overflow-style:none}.krow::-webkit-scrollbar,.srow::-webkit-scrollbar{display:none;width:0;height:0}
+.krow.pull,.srow.pull{cursor:grabbing;scroll-snap-type:none!important;scroll-behavior:auto!important}
+.krow img,.srow img{-webkit-user-drag:none}
 .hpp{position:absolute;right:18px;top:18px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(210,210,215,.64);cursor:pointer;display:grid;place-items:center;transition:opacity .1s linear,transform .2s ease}
 .hpp:active{transform:scale(.92)}.hpp svg{width:16px;height:16px;fill:none;stroke:rgba(0,0,0,.72);stroke-width:2.4;stroke-linecap:round}
 .hpp .pl{display:none;fill:rgba(0,0,0,.72);stroke:none}.hpp[aria-pressed="true"] .pl{display:block}.hpp[aria-pressed="true"] .pa{display:none}
@@ -722,7 +726,7 @@ body{color:var(--ink);-webkit-font-smoothing:antialiased}
 .dkstrip b,.tl-txt b{font-family:var(--body);font-weight:600}
 .dkrow output{font-size:12px}
 </style>
-<link rel="stylesheet" href="o/chrome.css?v=19">
+<link rel="stylesheet" href="o/chrome.css?v=20">
 </head>
 <body>
 
@@ -810,7 +814,7 @@ body{color:var(--ink);-webkit-font-smoothing:antialiased}
 <iframe id="sub" title="Page" hidden></iframe>
 <div id="hw">
 <nav class="chap" aria-label="Objects"><a href="#o/console"><img src="img/cut-console.webp" alt=""><span>Console</span></a><a href="#o/camera"><img src="img/cut-camera.webp" alt=""><span>Camera</span></a><a href="#o/tomorrow"><img src="img/cut-tomorrow.webp" alt=""><span>Rocket</span></a><a href="#o/television"><img src="img/cut-television.webp" alt=""><span>Jukebox</span></a><a href="#o/flying-car"><img src="img/cut-flying-car.webp" alt=""><span>Flying car</span></a><a href="#o/record"><img src="img/cut-record.webp" alt=""><span>Record</span></a><a href="#o/instant"><img src="img/cut-instant.webp" alt=""><span>Instant</span></a><a href="#o/flip-phone"><img src="img/cut-flip-phone.webp" alt=""><span>Flip phone</span></a><a href="#o/walkman"><img src="img/cut-walkman.webp" alt=""><span>Walkman</span></a><a href="#darkroom"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="26" height="22" rx="4"/><circle cx="20" cy="20" r="6"/></svg><span>Darkroom</span></a><a href="#timeline"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20h28M12 14v12M28 14v12"/></svg><span>Timeline</span></a></nav>
-<section class="heros" aria-label="Featured objects"><article class="htile vid"><video class="hvid" id="hvid" muted playsinline preload="metadata" poster="img/hero-walkman.jpg" aria-label="A cassette goes into a tape player and plays, drawn in 3D"><source src="img/hero-walkman.webm" type="video/webm"><source src="img/hero-walkman.mp4" type="video/mp4"></video><button type="button" class="hpp" id="hpp" aria-label="Pause the motion" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M7 5v10M13 5v10"/><path class="pl" d="M7 5l8 5-8 5z"/></svg></button>
+<section class="heros" aria-label="Featured objects"><article class="htile vid"><video class="hvid" id="hvid" muted playsinline preload="metadata" poster="img/hero-walkman-2.jpg" aria-label="A cassette goes into a tape player and plays, drawn in 3D"><source src="img/hero-walkman-2.webm" type="video/webm"><source src="img/hero-walkman-2.mp4" type="video/mp4"></video><button type="button" class="hpp" id="hpp" aria-label="Pause the motion" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M7 5v10M13 5v10"/><path class="pl" d="M7 5l8 5-8 5z"/></svg></button>
   <div class="hcopy"><h2>Music you carry</h2><p>In 1979 a tape player left the house for the first time.</p><small>1979 to 2019</small></div>
   <div class="hbtn"><a class="hp w" href="#o/walkman">Learn more</a><a class="hp o" href="#machine/1977/walkman">Try the look</a></div></article><article class="htile "><div class="hpic"><img src="img/cut-instant.webp" alt="" loading="lazy"></div>
   <div class="hcopy"><h2>One button, one photo</h2><p>Press once, and the print develops in your hand.</p><small>1977 to 2017</small></div>
@@ -1288,7 +1292,16 @@ function startMusic(){ wire(); track.volume=0; return track.play().then(()=>{ mu
 function setMusic(on){ if(!musOK) return; if(on){ startMusic().catch(()=>mus.setAttribute('aria-pressed','false')); }
   else{ musOn=false; track.pause(); mus.setAttribute('aria-pressed','false'); subSay({ta:'musicState',on:false}); } }
 mus.addEventListener('click',()=>setMusic(!musOn));
-{ const kr=$('krow'), step=()=>Math.min(kr.clientWidth*.8,392*2); $('kPrev').onclick=()=>kr.scrollBy({left:-step()}); $('kNext').onclick=()=>kr.scrollBy({left:step()});
+function dragScroll(el){   /* a row you can pull sideways with the mouse as well as a finger; a pull never counts as a click on what is under it */
+  let st=null, moved=false;
+  el.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse'||e.button) return; st={x:e.clientX,l:el.scrollLeft,id:e.pointerId}; moved=false; });
+  el.addEventListener('pointermove',e=>{ if(!st||e.pointerId!==st.id) return; const dx=e.clientX-st.x; if(!moved){ if(Math.abs(dx)<8) return; moved=true; el.classList.add('pull'); try{ el.setPointerCapture(e.pointerId); }catch(_){} } el.scrollLeft=st.l-dx; });
+  const end=()=>{ if(!st) return; st=null; el.classList.remove('pull'); };
+  el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
+  el.addEventListener('click',e=>{ if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; } },true);
+  el.addEventListener('dragstart',e=>e.preventDefault());
+}
+{ const kr=$('krow'); dragScroll(kr); const step=()=>Math.min(kr.clientWidth*.8,392*2); $('kPrev').onclick=()=>kr.scrollBy({left:-step()}); $('kNext').onclick=()=>kr.scrollBy({left:step()});
   kr.addEventListener('click',e=>{ const b=e.target.closest('.kplus'); if(!b) return; const on=b.parentNode.classList.toggle('open'); b.setAttribute('aria-expanded',on); });
   const pp=$('hpp'), hv=$('hvid'); let want=!reduce;
   const sync=()=>{ const on=hv.paused; pp.setAttribute('aria-pressed',on); pp.setAttribute('aria-label',on?'Play the motion':'Pause the motion'); };
@@ -1903,7 +1916,7 @@ function show(){
   let h=location.hash.slice(1); if(h==='about') h='sources'; const parts=h.split('/'), sub=parts[1]||'', from=parts[2]||''; h=parts[0];
   if(CASES.some(c=>c.id===h)){ location.replace('#o/'+h); return; }   // old links
   // object pages and the darkroom's own page open inside this one, so the music never stops and nothing reloads
-  let subUrl=''; if(h==='o'&&CASES.some(c=>c.id===sub)) subUrl='o/'+sub+'/?embed&v=19'; else if(h==='darkroom') subUrl='darkroom/?embed&v=19'+(sub?'#'+sub:'');
+  let subUrl=''; if(h==='o'&&CASES.some(c=>c.id===sub)) subUrl='o/'+sub+'/?embed&v=20'; else if(h==='darkroom') subUrl='darkroom/?embed&v=20'+(sub?'#'+sub:'');
   if(subUrl){ subOpen(subUrl,h==='o'?'shelf':'darkroom'); return; } subClose();
   const i=-1, isCase=false, page=PAGES.includes(h)?h:null;
   shelf.hidden=isCase||!!page; $('hw').hidden=shelf.hidden; if(!shelf.hidden&&page!==lastPage) $('hw').scrollTop=0; lastPage=page; $('case').hidden=!isCase; PAGES.forEach(p=>$(p).hidden=p!==page); $('home').hidden=!(isCase||page);

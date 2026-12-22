@@ -103,3 +103,8 @@ footer.site{background:rgba(245,245,247,.92);border-top:1px solid var(--hair);fo
 .ba img{pointer-events:none;-webkit-user-drag:none}
 .ba input{pointer-events:none!important;position:absolute!important;inset:auto!important;left:50%!important;bottom:0!important;width:1px!important;height:1px!important;opacity:0!important}
 .ba:focus-within{outline:2px solid #0071e3;outline-offset:4px}
+
+/* rows pulled sideways by hand: no scrollbar, no snapping while the hand is on them */
+.krow,.srow{cursor:grab;-webkit-user-select:none;user-select:none;scrollbar-width:none;-ms-overflow-style:none}.krow::-webkit-scrollbar,.srow::-webkit-scrollbar{display:none;width:0;height:0}
+.krow.pull,.srow.pull{cursor:grabbing;scroll-snap-type:none!important;scroll-behavior:auto!important}
+.krow img,.srow img{-webkit-user-drag:none}

@@ -1,7 +1,7 @@
 // One engine for all nine object pages. Each page sets <body data-id="...">.
 import * as THREE from '../lib/three/three.module.min.js';
 import { buildModel, envFor, rbox, hole, ramp, ease } from './models.js';
-import { bar, foot, music, embed, embedInit, reveal, compare } from './chrome.js?v=19';
+import { bar, foot, music, embed, embedInit, reveal, compare, dragScroll } from './chrome.js?v=20';
 
 const C='https://commons.wikimedia.org/wiki/File:';
 const ORDER=['console','camera','tomorrow','television','flying-car','record','instant','flip-phone','walkman'];
@@ -278,7 +278,7 @@ function heroFrame(){
 
 /* ---------- picture row ---------- */
 document.querySelectorAll('.sc .ph img').forEach(im=>{ const f=()=>{ if(im.naturalWidth/im.naturalHeight<.95) im.closest('.sc').classList.add('tall'); }; if(im.complete&&im.naturalWidth) f(); else im.addEventListener('load',f); });   /* upright photos are shown whole, not cropped */
-{ const sr=$('srow'), pad=$('spad'); const st=()=>Math.min(sr.clientWidth*.8,600); $('sPrev').onclick=()=>sr.scrollBy({left:-st()}); $('sNext').onclick=()=>sr.scrollBy({left:st()});
+{ const sr=$('srow'), pad=$('spad'); dragScroll(sr); const st=()=>Math.min(sr.clientWidth*.8,600); $('sPrev').onclick=()=>sr.scrollBy({left:-st()}); $('sNext').onclick=()=>sr.scrollBy({left:st()});
   const fit=()=>{ pad.hidden=sr.scrollWidth<=sr.clientWidth+4; }; fit(); addEventListener('resize',fit); addEventListener('load',fit); }
 /* ---------- compare slider ---------- */
 { const sl=$('ba'); if(sl) compare(sl); }

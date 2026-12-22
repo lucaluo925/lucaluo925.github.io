@@ -100,3 +100,13 @@ export function compare(b){
     set(st.p+(e.clientX-st.x)/Math.max(1,b.clientWidth)*100); });
   b.addEventListener('pointerup',end); b.addEventListener('pointercancel',end); b.addEventListener('dragstart',e=>e.preventDefault());
 }
+
+export function dragScroll(el){   /* a row you can pull sideways with the mouse as well as a finger; a pull never counts as a click on what is under it */
+  let st=null, moved=false;
+  el.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse'||e.button) return; st={x:e.clientX,l:el.scrollLeft,id:e.pointerId}; moved=false; });
+  el.addEventListener('pointermove',e=>{ if(!st||e.pointerId!==st.id) return; const dx=e.clientX-st.x; if(!moved){ if(Math.abs(dx)<8) return; moved=true; el.classList.add('pull'); try{ el.setPointerCapture(e.pointerId); }catch(_){} } el.scrollLeft=st.l-dx; });
+  const end=()=>{ if(!st) return; st=null; el.classList.remove('pull'); };
+  el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
+  el.addEventListener('click',e=>{ if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; } },true);
+  el.addEventListener('dragstart',e=>e.preventDefault());
+}
