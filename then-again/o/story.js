@@ -1,7 +1,7 @@
 // One engine for all nine object pages. Each page sets <body data-id="...">.
 import * as THREE from '../lib/three/three.module.min.js';
 import { buildModel, envFor, rbox, hole, ramp, ease } from './models.js';
-import { bar, foot, music, embed, embedInit, reveal } from './chrome.js?v=18';
+import { bar, foot, music, embed, embedInit, reveal, compare } from './chrome.js?v=19';
 
 const C='https://commons.wikimedia.org/wiki/File:';
 const ORDER=['console','camera','tomorrow','television','flying-car','record','instant','flip-phone','walkman'];
@@ -277,10 +277,11 @@ function heroFrame(){
 }
 
 /* ---------- picture row ---------- */
+document.querySelectorAll('.sc .ph img').forEach(im=>{ const f=()=>{ if(im.naturalWidth/im.naturalHeight<.95) im.closest('.sc').classList.add('tall'); }; if(im.complete&&im.naturalWidth) f(); else im.addEventListener('load',f); });   /* upright photos are shown whole, not cropped */
 { const sr=$('srow'), pad=$('spad'); const st=()=>Math.min(sr.clientWidth*.8,600); $('sPrev').onclick=()=>sr.scrollBy({left:-st()}); $('sNext').onclick=()=>sr.scrollBy({left:st()});
   const fit=()=>{ pad.hidden=sr.scrollWidth<=sr.clientWidth+4; }; fit(); addEventListener('resize',fit); addEventListener('load',fit); }
 /* ---------- compare slider ---------- */
-['ba'].forEach(k=>{ const sl=$(k); if(sl){ const inp=sl.querySelector('input'); inp.addEventListener('input',()=>sl.style.setProperty('--x',inp.value+'%')); } });
+{ const sl=$('ba'); if(sl) compare(sl); }
 
 /* ---------- loop ---------- */
 let docH=1; const mdoc=()=>{ docH=document.documentElement.scrollHeight-innerHeight; }; mdoc(); addEventListener('resize',mdoc); addEventListener('load',mdoc); setTimeout(mdoc,1500);

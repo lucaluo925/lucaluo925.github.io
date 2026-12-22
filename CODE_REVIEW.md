@@ -619,3 +619,21 @@ ocr delegate preview: 7 files reviewable (assets/doc.css, enclosure-3.html, reco
 - "21 predeclared formulas" comes from the alpha research framework's small-sample diagnostic (10 CSI 300 stocks, daily data 2024-12 to 2026-08), per the owner's own portfolio note. It is not a figure of the frozen-protocol paper, whose family is fixed at 61 tests. Fixed in two places: the title on four older pages now reads "Frozen protocol for A-share factor research"; the record sheet's Projects tab lists the two as separate rows, and only the paper row links to Enclosure 4.
 - assets/doc.css: two table variants (text in both columns; a wider figure column).
 - Checked: Chromium at 1345 px and 390 px, both languages, no console errors, no horizontal scroll, links resolve. Wording script: 79 English sentences, none over 30 words. Not covered: Firefox, Safari, automated tests.
+## 2026-12-22 then-again 视频只放进去不拿出来；前后对比图去掉拖柄并防误触；竖幅照片不裁切
+
+范围：`then-again/o/chrome.js`（新增 `compare()`）、`o/chrome.css`、`o/story.js`、`o/story.css`、`darkroom/dr.js`、`index.html`、`img/hero-walkman.{webm,mp4,jpg}`；全部 `?v=` 升到 19。
+
+做了什么
+- 首页视频重渲染：前 3.2 秒磁带放进去、舱门合上，后 6 秒机身轻微摆动、带盘转动。去掉 `loop`，播完后跳回 3.2 秒只重复后半段，所以不会再出现“拿出来”。编码时在 3.2 秒强制了关键帧。
+- 前后对比图（九个物件页底部一张、暗房介绍页首屏一张和七张卡片各一张）：中间的竖线和圆形拖柄不再显示；改为直接按住图片左右拖。防误触规则在 `compare()` 里：点一下不动；手指先上下移动超过 10px 就放弃，让页面正常滚动；横向移动超过 10px 且明显大于纵向（1.5 倍）才开始拖；拖动是相对位移，不会跳到手指位置。隐藏的 range 输入框保留给键盘方向键，聚焦时图片有蓝色外框。
+- 物件页图片卡片：竖幅照片改为完整显示（`object-fit:contain`），不再裁掉上下。
+
+审查结论（ocr delegate preview，手工看）
+- High：无。
+- Medium：暗房介绍页首屏的对比图有自动来回演示，`compare()` 内部记的位置和它不同步，按下时会从 50% 跳。已在 `pointerdown` 时先读当前 `--x`。
+- Medium：视频“跳回 3.2 秒”依赖服务器支持 Range 请求。不支持时浏览器会从头播，也就是会再看到一次放进去，但不会出现倒放。GitHub Pages 支持 Range。
+- Low：去掉拖柄后，第一次看到的人没有“可以拖”的视觉提示，只有鼠标变成抓手和左右两个标签。
+- 已证伪：本地 `python -m http.server` 下视频播完回到 0 而不是 3.2——是本地服务器不支持 Range 导致的，换 RangeHTTPServer 后播完 1.2 秒时 currentTime 为 4.2，逻辑正确。
+
+测试：物件页和暗房页各测一张对比图——点击后仍是 50%，纵向拖 60px 后仍是 50%，横向拖四分之一宽后到 72.5%，拖柄 `display:none`；14 个页面 × 2 个宽度无 JS 报错、无横向溢出；四个 3D 页 390 宽截图物件和文字不重叠；`shell.py` 通过。
+没验证：真手机触摸（只用鼠标事件模拟）；Safari；线上；真机 GPU。

@@ -722,7 +722,7 @@ body{color:var(--ink);-webkit-font-smoothing:antialiased}
 .dkstrip b,.tl-txt b{font-family:var(--body);font-weight:600}
 .dkrow output{font-size:12px}
 </style>
-<link rel="stylesheet" href="o/chrome.css?v=18">
+<link rel="stylesheet" href="o/chrome.css?v=19">
 </head>
 <body>
 
@@ -810,7 +810,7 @@ body{color:var(--ink);-webkit-font-smoothing:antialiased}
 <iframe id="sub" title="Page" hidden></iframe>
 <div id="hw">
 <nav class="chap" aria-label="Objects"><a href="#o/console"><img src="img/cut-console.webp" alt=""><span>Console</span></a><a href="#o/camera"><img src="img/cut-camera.webp" alt=""><span>Camera</span></a><a href="#o/tomorrow"><img src="img/cut-tomorrow.webp" alt=""><span>Rocket</span></a><a href="#o/television"><img src="img/cut-television.webp" alt=""><span>Jukebox</span></a><a href="#o/flying-car"><img src="img/cut-flying-car.webp" alt=""><span>Flying car</span></a><a href="#o/record"><img src="img/cut-record.webp" alt=""><span>Record</span></a><a href="#o/instant"><img src="img/cut-instant.webp" alt=""><span>Instant</span></a><a href="#o/flip-phone"><img src="img/cut-flip-phone.webp" alt=""><span>Flip phone</span></a><a href="#o/walkman"><img src="img/cut-walkman.webp" alt=""><span>Walkman</span></a><a href="#darkroom"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="26" height="22" rx="4"/><circle cx="20" cy="20" r="6"/></svg><span>Darkroom</span></a><a href="#timeline"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20h28M12 14v12M28 14v12"/></svg><span>Timeline</span></a></nav>
-<section class="heros" aria-label="Featured objects"><article class="htile vid"><video class="hvid" id="hvid" muted loop playsinline preload="metadata" poster="img/hero-walkman.jpg" aria-label="A cassette going into a tape player, drawn in 3D"><source src="img/hero-walkman.webm" type="video/webm"><source src="img/hero-walkman.mp4" type="video/mp4"></video><button type="button" class="hpp" id="hpp" aria-label="Pause the motion" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M7 5v10M13 5v10"/><path class="pl" d="M7 5l8 5-8 5z"/></svg></button>
+<section class="heros" aria-label="Featured objects"><article class="htile vid"><video class="hvid" id="hvid" muted playsinline preload="metadata" poster="img/hero-walkman.jpg" aria-label="A cassette goes into a tape player and plays, drawn in 3D"><source src="img/hero-walkman.webm" type="video/webm"><source src="img/hero-walkman.mp4" type="video/mp4"></video><button type="button" class="hpp" id="hpp" aria-label="Pause the motion" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M7 5v10M13 5v10"/><path class="pl" d="M7 5l8 5-8 5z"/></svg></button>
   <div class="hcopy"><h2>Music you carry</h2><p>In 1979 a tape player left the house for the first time.</p><small>1979 to 2019</small></div>
   <div class="hbtn"><a class="hp w" href="#o/walkman">Learn more</a><a class="hp o" href="#machine/1977/walkman">Try the look</a></div></article><article class="htile "><div class="hpic"><img src="img/cut-instant.webp" alt="" loading="lazy"></div>
   <div class="hcopy"><h2>One button, one photo</h2><p>Press once, and the print develops in your hand.</p><small>1977 to 2017</small></div>
@@ -1292,7 +1292,8 @@ mus.addEventListener('click',()=>setMusic(!musOn));
   kr.addEventListener('click',e=>{ const b=e.target.closest('.kplus'); if(!b) return; const on=b.parentNode.classList.toggle('open'); b.setAttribute('aria-expanded',on); });
   const pp=$('hpp'), hv=$('hvid'); let want=!reduce;
   const sync=()=>{ const on=hv.paused; pp.setAttribute('aria-pressed',on); pp.setAttribute('aria-label',on?'Play the motion':'Pause the motion'); };
-  pp.onclick=()=>{ want=hv.paused; if(want){ const p=hv.play(); if(p) p.catch(()=>{}); } else hv.pause(); }; hv.addEventListener('play',sync); hv.addEventListener('pause',sync); sync();
+  pp.onclick=()=>{ want=hv.paused; if(want){ const p=hv.play(); if(p) p.catch(()=>{}); } else hv.pause(); }; hv.addEventListener('ended',()=>{ hv.currentTime=3.2; if(want){ const p=hv.play(); if(p) p.catch(()=>{}); } });   /* the tape goes in once; after that only the playing part repeats */
+  hv.addEventListener('play',sync); hv.addEventListener('pause',sync); sync();
   if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&want){ const p=hv.play(); if(p) p.catch(()=>{}); } else if(!e.isIntersecting) hv.pause(); }),{threshold:.2}).observe(hv); else if(want){ const p=hv.play(); if(p) p.catch(()=>{}); } }
 /* music carries across pages: remember it on leaving, pick it up on arrival at the same place, and fade instead of cutting.
    Browsers refuse sound before the first tap on a new page, so if that happens the button pulses and the first tap anywhere resumes it. */
@@ -1902,7 +1903,7 @@ function show(){
   let h=location.hash.slice(1); if(h==='about') h='sources'; const parts=h.split('/'), sub=parts[1]||'', from=parts[2]||''; h=parts[0];
   if(CASES.some(c=>c.id===h)){ location.replace('#o/'+h); return; }   // old links
   // object pages and the darkroom's own page open inside this one, so the music never stops and nothing reloads
-  let subUrl=''; if(h==='o'&&CASES.some(c=>c.id===sub)) subUrl='o/'+sub+'/?embed&v=18'; else if(h==='darkroom') subUrl='darkroom/?embed&v=18'+(sub?'#'+sub:'');
+  let subUrl=''; if(h==='o'&&CASES.some(c=>c.id===sub)) subUrl='o/'+sub+'/?embed&v=19'; else if(h==='darkroom') subUrl='darkroom/?embed&v=19'+(sub?'#'+sub:'');
   if(subUrl){ subOpen(subUrl,h==='o'?'shelf':'darkroom'); return; } subClose();
   const i=-1, isCase=false, page=PAGES.includes(h)?h:null;
   shelf.hidden=isCase||!!page; $('hw').hidden=shelf.hidden; if(!shelf.hidden&&page!==lastPage) $('hw').scrollTop=0; lastPage=page; $('case').hidden=!isCase; PAGES.forEach(p=>$(p).hidden=p!==page); $('home').hidden=!(isCase||page);

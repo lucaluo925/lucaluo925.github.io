@@ -96,3 +96,10 @@ footer.site{background:rgba(245,245,247,.92);border-top:1px solid var(--hair);fo
 .rv.zoom img{transform:scale(1.06);transition:transform 1.4s cubic-bezier(.28,.11,.32,1)}
 .rv.zoom.in img{transform:none}
 @media (prefers-reduced-motion:reduce){ .rv,.rv.zoom img{opacity:1;transform:none;transition:none} }
+
+/* before/after picture: no handle, drag the picture */
+.ba .bar{display:none!important}
+.ba{touch-action:pan-y!important;cursor:grab!important}.ba.drag{cursor:grabbing!important}
+.ba img{pointer-events:none;-webkit-user-drag:none}
+.ba input{pointer-events:none!important;position:absolute!important;inset:auto!important;left:50%!important;bottom:0!important;width:1px!important;height:1px!important;opacity:0!important}
+.ba:focus-within{outline:2px solid #0071e3;outline-offset:4px}

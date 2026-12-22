@@ -86,3 +86,17 @@ export function reveal(groups){
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{threshold:.01});
   els.forEach(e=>io.observe(e));
 }
+
+/* Before/after picture. No handle: you drag the picture itself. A drag only starts after a clear sideways move, so a tap or an up-down scroll over it changes nothing. Arrow keys still work through the hidden range input. */
+export function compare(b){
+  const inp=b.querySelector('input'); let pct=50, st=null;
+  const set=v=>{ pct=Math.max(0,Math.min(100,v)); b.style.setProperty('--x',pct.toFixed(2)+'%'); if(inp) inp.value=Math.round(pct); b.classList.add('held'); };
+  if(inp) inp.addEventListener('input',()=>set(+inp.value));
+  const end=()=>{ st=null; b.classList.remove('drag'); };
+  b.addEventListener('pointerdown',e=>{ if(e.button) return; const cur=parseFloat(b.style.getPropertyValue('--x')); if(!isNaN(cur)) pct=cur; st={x:e.clientX,y:e.clientY,p:pct,on:false,id:e.pointerId}; });
+  b.addEventListener('pointermove',e=>{ if(!st||e.pointerId!==st.id) return; const dx=e.clientX-st.x, dy=e.clientY-st.y;
+    if(!st.on){ if(Math.abs(dy)>10&&Math.abs(dy)>=Math.abs(dx)){ st=null; return; } if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.5) return;
+      st.on=true; st.x=e.clientX; try{ b.setPointerCapture(e.pointerId); }catch(_){} b.classList.add('drag'); }
+    set(st.p+(e.clientX-st.x)/Math.max(1,b.clientWidth)*100); });
+  b.addEventListener('pointerup',end); b.addEventListener('pointercancel',end); b.addEventListener('dragstart',e=>e.preventDefault());
+}

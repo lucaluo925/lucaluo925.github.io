@@ -1,5 +1,5 @@
 // The darkroom's own page: what it does, the seven looks, how it works. The tool itself lives at ../#machine.
-import { bar, foot, music, OBJ, embed, embedInit, marble, reveal } from '../o/chrome.js?v=18';
+import { bar, foot, music, OBJ, embed, embedInit, marble, reveal, compare } from '../o/chrome.js?v=19';
 
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=x=>document.getElementById(x);
@@ -65,7 +65,7 @@ ${foot('../')}
 
 marble($('bg'),11);
 if(embed) embedInit('../',document.title); else music($('track'));
-document.querySelectorAll('.ba').forEach(b=>{ const i=b.querySelector('input'); i.addEventListener('input',()=>{ b.style.setProperty('--x',i.value+'%'); b.classList.add('held'); }); });
+document.querySelectorAll('.ba').forEach(compare);
 document.querySelectorAll('.peek').forEach(p=>p.addEventListener('click',()=>{ const on=p.getAttribute('aria-pressed')!=='true'; p.setAttribute('aria-pressed',on); p.closest('.look').classList.toggle('before',on); }));
 
 // the hero slider sweeps once by itself, unless the reader moves it first
