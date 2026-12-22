@@ -396,3 +396,5 @@ ocr delegate preview: 17 files reviewable, all reviewed. No High/Critical found.
 ocr delegate preview: 1 file (then-again/index.html), CSS only, reviewed. No issues found. Timeline and credits lose the white card on marble and sit on plain silver at the 1200px width; headings, buttons and labels in these pages and in the darkroom tool use IBM Plex Sans in normal case. No JS changed. Checked at 1300x800 and 390x844, no console errors.
 
 - Same day: home page cut back to one screen (stage plus a one-line footer). The object list and darkroom band added earlier were removed at the owner's request; their CSS rules remain unused in index.html (Low, dead CSS). ocr preview: 1 file, markup and CSS only, no issues.
+
+- Same day: home footer keeps only "About this project"; the other three links repeated the top bar. Markup only, no review findings.
