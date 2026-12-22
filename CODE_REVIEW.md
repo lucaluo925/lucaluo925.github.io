@@ -535,3 +535,21 @@ ocr delegate preview: 7 files reviewable (index.html and record/index.html modif
 
 测试：1300、1024、390 三个宽度下，三张大图的图片底边都在标题上方，九格图片都在文字上方；无 JS 报错；暂停键、“+” 展开、说明里的链接、`shell.py` 音乐连续性通过。
 没验证：真机 GPU；线上缓存；Safari。
+
+## 2026-12-22 then-again 物件页也换成实物照片
+
+范围：`then-again/o/story.js`（4 处图片路径）、`then-again/o/story.css`（末尾追加 2 条规则）、新增 `then-again/img/cut-{console,flying-car,tomorrow}-now.webp`；全部 `?v=` 从 11 升到 15（9 个物件页入口、`darkroom/index.html`、`darkroom/dr.js`、`index.html`、`story.js` 里的 import）。
+
+做了什么
+- 五个用图片做首屏的物件页（console、camera、tomorrow、television、flying-car）：首屏的“过去”一面从蓝色网点图换成 `cut-<id>.webp`，“现在”一面有照片的三个换成 `cut-<id>-now.webp`。
+- 页尾上一件 / 下一件的小图换成实物抠图。
+- 首屏图片的白色硬边投影改成柔和阴影。
+
+审查结论（ocr delegate preview，手工看）
+- High：无。
+- Medium：`.face` 是 grid 容器，图片写 `height:100%` 和 `max-height:100%` 都不生效，竖长的火箭和点唱机按原始高度溢出（1300 宽下底边到 1440px）。改为图片 `position:absolute;inset:0` + `object-fit:contain`。首页大图上一轮是同一个原因。
+- Low：camera 和 television 的“现在”一面仍是原来的线描示意图（没有可用照片；television 那张按“图里不要有人”的要求早先已换成示意图）。
+- Low：旧的 `<id>-then.webp`、`<id>-now.webp` 网点图文件还在仓库里，首页 `#aThen/#aNow` 的旧代码路径仍引用，没删。
+
+测试：五个页面 1300 和 390 宽无 JS 报错；火箭、点唱机首屏图片在卡片框内（1300 宽 193–607px，390 宽 522–763px），不压标题；`shell.py` 音乐连续性通过。
+没验证：真机 GPU；线上缓存；Safari。

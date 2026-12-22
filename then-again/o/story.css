@@ -281,3 +281,7 @@ h2{font-weight:600;font-size:clamp(32px,4vw,56px);line-height:1.07;letter-spacin
 #next a{transition:background .3s}
 #next img{transition:transform .5s cubic-bezier(.28,.11,.32,1)}#next a:hover img{transform:scale(1.06)}
 .wide .ph{overflow:hidden}
+
+/* real object photos in place of the halftone prints */
+.f-then img,.f-now img{filter:drop-shadow(0 26px 34px rgba(0,0,0,.2))!important;border-radius:0!important;object-fit:contain;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none}
+#next img{object-fit:contain;filter:none}

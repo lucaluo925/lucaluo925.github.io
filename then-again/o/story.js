@@ -1,7 +1,7 @@
 // One engine for all nine object pages. Each page sets <body data-id="...">.
 import * as THREE from '../lib/three/three.module.min.js';
 import { buildModel, envFor, rbox, hole, ramp, ease } from './models.js';
-import { bar, foot, music, embed, embedInit, reveal } from './chrome.js?v=11';
+import { bar, foot, music, embed, embedInit, reveal } from './chrome.js?v=15';
 
 const C='https://commons.wikimedia.org/wiki/File:';
 const ORDER=['console','camera','tomorrow','television','flying-car','record','instant','flip-phone','walkman'];
@@ -124,7 +124,7 @@ function burst(n,r1,long,short){ let d='';
 /* ---------- page ---------- */
 const prev=nb(-1), next=nb(1);
 const DR=DRAW[D.draw]||'';
-const nowFace=D.ph.now?`<img src="${img(id+'-now')}" alt="">`:DR;
+const nowFace=D.ph.now?`<img src="${img('cut-'+id+'-now')}" alt="">`:DR;
 document.title=`${D.t} · Then, Again`;
 const yr=y=>{ const m=/^(\d{4})(s?)$/.exec(y); return m?{v:+m[1]+(m[2]?5:0),about:!!m[2]}:null; };
 const ya=yr(D.y1), yb=yr(D.y2), gap=ya&&yb?{v:yb.v-ya.v,about:ya.about||yb.about}:null;
@@ -147,7 +147,7 @@ ${bar('../../',{cta:`../../#machine/${D.lk}/${id}`,here:'objects',crumb:esc(D.t)
       <ol class="steps" id="steps">${(D.steps||[D.y1,'Scroll to turn it over',D.y2]).map((s,i)=>`<li><b>${i+1}</b>${esc(s)}</li>`).join('')}</ol>
       ${D.act?`<button class="act" id="act" type="button" aria-pressed="false"><span class="dot"><svg viewBox="0 0 10 10"><path d="M1 0l9 5-9 5z"/></svg></span><span id="actLab">${esc(D.act)}</span></button>`:''}
     </div>
-    ${has3d?'':`<div class="obj" id="obj"><svg class="halo" viewBox="-100 -100 200 200">${burst(34,66,30,16)}</svg>${D.hero==='glow'?'<div class="glow" id="glow"></div>':''}<div class="card" id="card"><div class="face f-then"><img src="${img(id+'-then')}" alt="${esc(D.ph.then[0])}"></div><div class="face f-now">${nowFace}</div>${D.hero==='stamp'?`<div class="stamp" id="stamp">'98 11 12</div>`:''}</div></div>`}
+    ${has3d?'':`<div class="obj" id="obj"><svg class="halo" viewBox="-100 -100 200 200">${burst(34,66,30,16)}</svg>${D.hero==='glow'?'<div class="glow" id="glow"></div>':''}<div class="card" id="card"><div class="face f-then"><img src="${img('cut-'+id)}" alt="${esc(D.ph.then[0])}"></div><div class="face f-now">${nowFace}</div>${D.hero==='stamp'?`<div class="stamp" id="stamp">'98 11 12</div>`:''}</div></div>`}
     <div class="cue" id="cue"><i></i>Scroll</div>
   </div>
 </section>
@@ -178,8 +178,8 @@ ${bar('../../',{cta:`../../#machine/${D.lk}/${id}`,here:'objects',crumb:esc(D.t)
 </section>
 
 <nav id="next" aria-label="More objects">
-  <a href="../${prev.c}/"><img src="${img(prev.c+'-then')}" alt=""><span><small>Previous</small><b>${esc(prev.d.t)}</b></span></a>
-  <a href="../${next.c}/"><span><small>Next</small><b>${esc(next.d.t)}</b></span><img src="${img(next.c+'-then')}" alt=""></a>
+  <a href="../${prev.c}/"><img src="${img('cut-'+prev.c)}" alt=""><span><small>Previous</small><b>${esc(prev.d.t)}</b></span></a>
+  <a href="../${next.c}/"><span><small>Next</small><b>${esc(next.d.t)}</b></span><img src="${img('cut-'+next.c)}" alt=""></a>
 </nav>
 
 <details id="src"><summary>Sources and picture credits</summary>
