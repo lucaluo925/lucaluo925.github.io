@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Haoyuan_Luo.xlsx</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1E7145;--line:#E1DFDD;--head:#F3F2F1;--hl:#D8E6DD;--ink:#1F1F1F;--mut:#7A7A7A}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{height:100dvh}
+body{display:flex;flex-direction:column;background:#fff;color:var(--ink);font:400 15px/1 "Carlito",Calibri,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+.title{flex:none;height:34px;display:flex;align-items:center;justify-content:center;background:var(--head);border-bottom:1px solid var(--line);font-size:13.5px;color:#444}
+.fbar{flex:none;height:30px;display:flex;align-items:stretch;border-bottom:1px solid var(--line);background:#fff}
+.nb{width:76px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);font-size:14px}
+.fx{width:38px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);font:italic 400 15px/1 Georgia,serif;color:#888}
+.fv{flex:1;display:flex;align-items:center;padding:0 9px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{flex:1;position:relative;overflow:auto;background:#fff}
+table{border-collapse:separate;border-spacing:0;table-layout:fixed}
+th,td{height:23px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 5px;white-space:nowrap;overflow:visible;text-align:left;font-weight:400;cursor:cell}
+thead th,tbody th{background:var(--head);color:#555;text-align:center;font-size:12.5px;position:sticky;z-index:3;cursor:default;user-select:none}
+thead th{top:0}tbody th{left:0;width:40px}thead th.corner{left:0;z-index:4}
+th.on{background:var(--hl);color:var(--g);font-weight:700}
+td.ttl{font-size:22px;font-weight:700;height:32px}
+td.mut{color:var(--mut)}
+td.h,td.hr{font-weight:700;border-bottom:1.5px solid #333}
+td.hr,td.in,td.calc{text-align:right}
+td.in,td.inl{color:#0000FF}
+td.lnk a{color:#0563C1;text-decoration:underline}
+.sel{position:absolute;border:2px solid var(--g);pointer-events:none;z-index:2}
+.sel::after{content:"";position:absolute;right:-4px;bottom:-4px;width:6px;height:6px;background:var(--g);border:1px solid #fff}
+.pic{position:absolute;z-index:1;border:1px solid #BDBDBD;background:#eee;object-fit:cover;object-position:50% 16%;filter:none;display:none}
+.tabs{flex:none;height:32px;display:flex;align-items:stretch;background:var(--head);border-top:1px solid var(--line);padding-left:44px;overflow-x:auto}
+.tabs button{appearance:none;border:0;background:none;padding:0 16px;font:400 14px/1 "Carlito",Calibri,Arial,sans-serif;color:#444;cursor:pointer;border-right:1px solid var(--line);white-space:nowrap}
+.tabs button:hover{background:#E9E8E6}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--g);font-weight:700;box-shadow:inset 0 -3px 0 var(--g)}
+.status{flex:none;height:24px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:var(--head);border-top:1px solid var(--line);font-size:12.5px;color:#555}
+</style>
+</head>
+<body>
+<div class="title">Haoyuan_Luo.xlsx</div>
+<div class="fbar"><div class="nb" id="nb">A1</div><div class="fx">fx</div><div class="fv" id="fv"></div></div>
+<div class="wrap" id="wrap"><table id="grid"></table><div class="sel" id="sel"></div>
+  <img class="pic" id="pic" src="../assets/portrait.webp" width="900" height="882" alt="Haoyuan Luo"></div>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="status"><span>Ready</span><span id="stat"></span></div>
+<script>
+var SHEETS = [{"n": "Summary", "w": [116, 140, 84, 84, 104, 190, 96, 96, 96, 96], "cells": [{"c": 0, "r": 1, "v": "Haoyuan Luo", "k": "ttl", "s": 4}, {"c": 0, "r": 2, "v": "Economics, UC Davis. Seeking a 2027 internship in financial analysis.", "k": "mut", "s": 6}, {"c": 1, "r": 4, "v": "School", "k": "mut"}, {"c": 2, "r": 4, "v": "UC Davis", "k": "txt", "s": 3}, {"c": 1, "r": 5, "v": "Degree", "k": "mut"}, {"c": 2, "r": 5, "v": "BA, Economics", "k": "txt", "s": 3}, {"c": 1, "r": 6, "v": "Graduation", "k": "mut"}, {"c": 2, "r": 6, "v": "Jun 2028", "k": "txt", "s": 3}, {"c": 1, "r": 7, "v": "Based in", "k": "mut"}, {"c": 2, "r": 7, "v": "Davis, California", "k": "txt", "s": 3}, {"c": 1, "r": 8, "v": "Email", "k": "mut"}, {"c": 2, "r": 8, "v": "zixluo@ucdavis.edu", "k": "lnk", "h": "mailto:zixluo@ucdavis.edu", "s": 3}, {"c": 1, "r": 9, "v": "LinkedIn", "k": "mut"}, {"c": 2, "r": 9, "v": "linkedin.com/in/lucaluo", "k": "lnk", "h": "https://www.linkedin.com/in/lucaluo", "s": 3}, {"c": 1, "r": 10, "v": "GitHub", "k": "mut"}, {"c": 2, "r": 10, "v": "github.com/lucaluo925", "k": "lnk", "h": "https://github.com/lucaluo925", "s": 3}, {"c": 0, "r": 12, "v": "Competitions", "k": "h", "s": 2}, {"c": 2, "r": 12, "v": "Rank", "k": "hr"}, {"c": 3, "r": 12, "v": "Field", "k": "hr"}, {"c": 4, "r": 12, "v": "Rank ÷ field", "k": "hr"}, {"c": 5, "r": 12, "v": "Evidence", "k": "h"}, {"c": 0, "r": 13, "v": "Zindi × Nedbank, transaction volume", "k": "txt", "s": 2}, {"c": 2, "r": 13, "v": "9", "k": "in"}, {"c": 3, "r": 13, "v": "251", "k": "in"}, {"c": 4, "r": 13, "v": "3.6%", "k": "calc", "f": "=C13/D13"}, {"c": 5, "r": 13, "v": "Certificate, 3 May 2026", "k": "txt"}, {"c": 0, "r": 14, "v": "Zindi AI4EAC, loan default", "k": "txt", "s": 2}, {"c": 2, "r": 14, "v": "6", "k": "in"}, {"c": 3, "r": 14, "v": "39", "k": "in"}, {"c": 4, "r": 14, "v": "15.4%", "k": "calc", "f": "=C14/D14"}, {"c": 0, "r": 16, "v": "Verification system, dev phase", "k": "h", "s": 2}, {"c": 2, "r": 16, "v": "Score", "k": "hr"}, {"c": 3, "r": 16, "v": "Baseline", "k": "hr"}, {"c": 4, "r": 16, "v": "Gain, pts", "k": "hr"}, {"c": 5, "r": 16, "v": "Page", "k": "h"}, {"c": 0, "r": 17, "v": "FinReason Cup, XBRL filings", "k": "txt", "s": 2}, {"c": 2, "r": 17, "v": "98.38%", "k": "in"}, {"c": 3, "r": 17, "v": "33.09%", "k": "in"}, {"c": 4, "r": 17, "v": "65.29", "k": "calc", "f": "=(C17-D17)*100"}, {"c": 5, "r": 17, "v": "Open", "k": "lnk", "h": "../finreason.html"}, {"c": 0, "r": 19, "v": "Work", "k": "h", "s": 2}, {"c": 2, "r": 19, "v": "Count", "k": "hr"}, {"c": 0, "r": 20, "v": "Internships", "k": "txt", "s": 2}, {"c": 2, "r": 20, "v": "2", "k": "calc", "f": "=COUNTA(Experience!A4:A5)"}, {"c": 0, "r": 21, "v": "Stock-selection signals screened", "k": "txt", "s": 2}, {"c": 2, "r": 21, "v": "49", "k": "in"}, {"c": 0, "r": 22, "v": "Pre-registered factor formulas", "k": "txt", "s": 2}, {"c": 2, "r": 22, "v": "21", "k": "in"}, {"c": 0, "r": 23, "v": "Portfolio weeks tested", "k": "txt", "s": 2}, {"c": 2, "r": 23, "v": "73", "k": "in"}, {"c": 0, "r": 24, "v": "IPOs supported", "k": "txt", "s": 2}, {"c": 2, "r": 24, "v": "1", "k": "in"}, {"c": 0, "r": 25, "v": "Pages in the market-entry study", "k": "txt", "s": 2}, {"c": 2, "r": 25, "v": "16", "k": "in"}, {"c": 0, "r": 26, "v": "Sources cited in it", "k": "txt", "s": 2}, {"c": 2, "r": 26, "v": "55", "k": "in"}], "pic": 1}, {"n": "Experience", "w": [224, 164, 216, 86, 86, 76, 96, 96, 96, 96], "cells": [{"c": 0, "r": 1, "v": "Experience", "k": "ttl", "s": 3}, {"c": 0, "r": 3, "v": "Firm", "k": "h"}, {"c": 1, "r": 3, "v": "Team", "k": "h"}, {"c": 2, "r": 3, "v": "Role", "k": "h"}, {"c": 3, "r": 3, "v": "Start", "k": "h"}, {"c": 4, "r": 3, "v": "End", "k": "h"}, {"c": 5, "r": 3, "v": "Months", "k": "hr"}, {"c": 0, "r": 4, "v": "Huayuan Securities, Shanghai", "k": "txt"}, {"c": 1, "r": 4, "v": "Financial Engineering", "k": "txt"}, {"c": 2, "r": 4, "v": "Quantitative Research Intern", "k": "txt"}, {"c": 3, "r": 4, "v": "Aug 2026", "k": "inl"}, {"c": 4, "r": 4, "v": "Nov 2026", "k": "inl"}, {"c": 5, "r": 4, "v": "4", "k": "calc", "f": "=DATEDIF(D4,E4,\"m\")+1"}, {"c": 0, "r": 5, "v": "Huayuan Securities, Shanghai", "k": "txt"}, {"c": 1, "r": 5, "v": "Investment Banking", "k": "txt"}, {"c": 2, "r": 5, "v": "Investment Banking Intern", "k": "txt"}, {"c": 3, "r": 5, "v": "Jul 2026", "k": "inl"}, {"c": 4, "r": 5, "v": "Aug 2026", "k": "inl"}, {"c": 5, "r": 5, "v": "2", "k": "calc", "f": "=DATEDIF(D5,E5,\"m\")+1"}, {"c": 0, "r": 7, "v": "Quantitative research", "k": "h", "s": 6}, {"c": 0, "r": 8, "v": "Screened 49 candidate stock-selection signals.", "k": "txt", "s": 6}, {"c": 0, "r": 9, "v": "Tested the surviving signals under realistic trading constraints.", "k": "txt", "s": 6}, {"c": 0, "r": 10, "v": "Built the data-quality and reproducibility tooling the screening ran on.", "k": "txt", "s": 6}, {"c": 0, "r": 12, "v": "Investment banking", "k": "h", "s": 6}, {"c": 0, "r": 13, "v": "Supported one IPO in semiconductor memory.", "k": "txt", "s": 6}, {"c": 0, "r": 14, "v": "Collected and organised public industry and competitor data into comparison tables and research workpapers.", "k": "txt", "s": 6}]}, {"n": "Projects", "w": [270, 210, 92, 250, 92, 96, 96, 96, 96, 96], "cells": [{"c": 0, "r": 1, "v": "Projects", "k": "ttl", "s": 2}, {"c": 0, "r": 3, "v": "Project", "k": "h"}, {"c": 1, "r": 3, "v": "Kind", "k": "h"}, {"c": 2, "r": 3, "v": "Figure", "k": "hr"}, {"c": 3, "r": 3, "v": "Unit", "k": "h"}, {"c": 4, "r": 3, "v": "Page", "k": "h"}, {"c": 0, "r": 4, "v": "A-share factor research", "k": "txt"}, {"c": 1, "r": 4, "v": "Research", "k": "txt"}, {"c": 2, "r": 4, "v": "21", "k": "in"}, {"c": 3, "r": 4, "v": "pre-registered formulas", "k": "txt"}, {"c": 4, "r": 4, "v": "Open", "k": "lnk", "h": "../frozen-protocol.html"}, {"c": 2, "r": 5, "v": "73", "k": "in"}, {"c": 3, "r": 5, "v": "portfolio weeks", "k": "txt"}, {"c": 2, "r": 6, "v": "10", "k": "in"}, {"c": 3, "r": 6, "v": "CSI 300 stocks", "k": "txt"}, {"c": 0, "r": 7, "v": "XBRL filing verification", "k": "txt"}, {"c": 1, "r": 7, "v": "Competition, paper accepted", "k": "txt"}, {"c": 2, "r": 7, "v": "98.38%", "k": "in"}, {"c": 3, "r": 7, "v": "dev-phase accuracy", "k": "txt"}, {"c": 4, "r": 7, "v": "Open", "k": "lnk", "h": "../finreason.html"}, {"c": 0, "r": 8, "v": "US personal-audio market entry", "k": "txt"}, {"c": 1, "r": 8, "v": "Independent research", "k": "txt"}, {"c": 2, "r": 8, "v": "16", "k": "in"}, {"c": 3, "r": 8, "v": "pages", "k": "txt"}, {"c": 4, "r": 8, "v": "Open", "k": "lnk", "h": "../market-entry.html"}, {"c": 2, "r": 9, "v": "55", "k": "in"}, {"c": 3, "r": 9, "v": "numbered sources", "k": "txt"}, {"c": 2, "r": 10, "v": "7", "k": "in"}, {"c": 3, "r": 10, "v": "local institutions checked", "k": "txt"}, {"c": 0, "r": 11, "v": "FuelWorth, detour cost model", "k": "txt"}, {"c": 1, "r": 11, "v": "iOS app", "k": "txt"}, {"c": 3, "r": 11, "v": "break-even threshold, go or no-go", "k": "txt"}, {"c": 4, "r": 11, "v": "Open", "k": "lnk", "h": "../fuelworth.html"}]}, {"n": "Competitions", "w": [190, 240, 72, 72, 112, 270, 96, 96, 96, 96], "cells": [{"c": 0, "r": 1, "v": "Competitions", "k": "ttl", "s": 2}, {"c": 0, "r": 3, "v": "Competition", "k": "h"}, {"c": 1, "r": 3, "v": "Task", "k": "h"}, {"c": 2, "r": 3, "v": "Rank", "k": "hr"}, {"c": 3, "r": 3, "v": "Field", "k": "hr"}, {"c": 4, "r": 3, "v": "Rank ÷ field", "k": "hr"}, {"c": 5, "r": 3, "v": "Note", "k": "h"}, {"c": 0, "r": 4, "v": "Zindi × Nedbank", "k": "txt"}, {"c": 1, "r": 4, "v": "Transaction volume forecasting", "k": "txt"}, {"c": 2, "r": 4, "v": "9", "k": "in"}, {"c": 3, "r": 4, "v": "251", "k": "in"}, {"c": 4, "r": 4, "v": "3.6%", "k": "calc", "f": "=C4/D4"}, {"c": 5, "r": 4, "v": "Certificate dated 3 May 2026", "k": "txt"}, {"c": 0, "r": 5, "v": "Zindi AI4EAC", "k": "txt"}, {"c": 1, "r": 5, "v": "Loan default prediction", "k": "txt"}, {"c": 2, "r": 5, "v": "6", "k": "in"}, {"c": 3, "r": 5, "v": "39", "k": "in"}, {"c": 4, "r": 5, "v": "15.4%", "k": "calc", "f": "=C5/D5"}, {"c": 5, "r": 5, "v": "March 2026", "k": "txt"}, {"c": 0, "r": 6, "v": "FinReason Cup 2026", "k": "txt"}, {"c": 1, "r": 6, "v": "XBRL audit verification", "k": "txt"}, {"c": 2, "r": 6, "v": "1", "k": "in"}, {"c": 3, "r": 6, "v": "10", "k": "in"}, {"c": 4, "r": 6, "v": "10.0%", "k": "calc", "f": "=C6/D6"}, {"c": 5, "r": 6, "v": "Development phase. Paper accepted.", "k": "txt"}, {"c": 0, "r": 7, "v": "Hull Tactical", "k": "txt"}, {"c": 1, "r": 7, "v": "Market prediction", "k": "txt"}, {"c": 5, "r": 7, "v": "Silver medal", "k": "txt"}]}];
+(function(){
+  var ROWS = 36, COLS = 10, MINC = 10, grid = document.getElementById('grid'), wrap = document.getElementById('wrap'),
+      sel = document.getElementById('sel'), nb = document.getElementById('nb'), fv = document.getElementById('fv'),
+      stat = document.getElementById('stat'), tabs = document.getElementById('tabs'), pic = document.getElementById('pic'),
+      cur = 0, at = {r:1,c:0}, map = {};
+  function L(c){ return String.fromCharCode(65+c); }
+  function build(i){
+    cur = i; var S = SHEETS[i], by = {}, covered = {}, h = '';
+    var used = 40 + S.w.slice(0,6).reduce(function(x,y){return x+y;},0);
+    COLS = Math.max(MINC, 6 + Math.ceil((wrap.clientWidth - used)/96) + 1); ROWS = Math.max(36, Math.ceil(wrap.clientHeight/23) + 4);
+    var W = []; for (var q=0;q<COLS;q++) W.push(q < 6 ? S.w[q] : 96);
+    S.cells.forEach(function(x){ by[x.r+':'+x.c] = x; for (var k=1;k<(x.s||1);k++) covered[x.r+':'+(x.c+k)] = x; });
+    grid.style.width = (40 + W.reduce(function(x,y){return x+y;},0)) + 'px';
+    h += '<colgroup><col style="width:40px">'; for (var c=0;c<COLS;c++) h += '<col style="width:'+W[c]+'px">'; h += '</colgroup>';
+    h += '<thead><tr><th class="corner"></th>'; for (c=0;c<COLS;c++) h += '<th data-c="'+c+'">'+L(c)+'</th>'; h += '</tr></thead><tbody>';
+    for (var r=1;r<=ROWS;r++){ h += '<tr><th data-r="'+r+'">'+r+'</th>';
+      for (c=0;c<COLS;c++){ if (covered[r+':'+c]) continue; var x = by[r+':'+c];
+        if (!x) { h += '<td data-r="'+r+'" data-c="'+c+'"></td>'; continue; }
+        var inner = x.h ? '<a href="'+x.h+'">'+x.v+'</a>' : x.v;
+        h += '<td class="'+x.k+'" data-r="'+r+'" data-c="'+c+'"'+(x.s?' colspan="'+x.s+'"':'')+'>'+inner+'</td>'; }
+      h += '</tr>'; }
+    grid.innerHTML = h + '</tbody>'; map = {};
+    [].forEach.call(grid.querySelectorAll('td'), function(td){ var r=+td.dataset.r, c=+td.dataset.c, s=td.colSpan||1; for (var k=0;k<s;k++) map[r+':'+(c+k)] = td; });
+    [].forEach.call(tabs.children, function(b,j){ b.setAttribute('aria-selected', String(j===i)); });
+    if (S.pic){ var a = map['4:0'], z = map['10:0']; pic.style.display='block';
+      pic.style.left=(a.offsetLeft+7)+'px'; pic.style.top=(a.offsetTop+5)+'px';
+      pic.style.width=(a.offsetWidth-15)+'px'; pic.style.height=(z.offsetTop+z.offsetHeight-a.offsetTop-11)+'px'; }
+    else pic.style.display='none';
+    wrap.scrollTop = 0; wrap.scrollLeft = 0; pick(1,0);
+    try { history.replaceState(null,'','#'+S.n.toLowerCase()); } catch(e){}
+  }
+  function pick(r,c){
+    var td = map[r+':'+c]; if (!td) return; at = {r:r,c:c};
+    var S = SHEETS[cur], x = null; S.cells.forEach(function(y){ if (y.r===+td.dataset.r && y.c===+td.dataset.c) x = y; });
+    sel.style.left=(td.offsetLeft-1)+'px'; sel.style.top=(td.offsetTop-1)+'px';
+    sel.style.width=(td.offsetWidth+1)+'px'; sel.style.height=(td.offsetHeight+1)+'px';
+    nb.textContent = L(+td.dataset.c)+td.dataset.r; fv.textContent = x ? (x.f || x.v) : '';
+    [].forEach.call(grid.querySelectorAll('th.on'), function(t){ t.classList.remove('on'); });
+    var hc = grid.querySelector('thead th[data-c="'+td.dataset.c+'"]'), hr = grid.querySelector('tbody th[data-r="'+td.dataset.r+'"]');
+    hc && hc.classList.add('on'); hr && hr.classList.add('on');
+    var n = x && /^-?[\d.]+%?$/.test(x.v) ? x.v : null;
+    stat.textContent = n ? 'Average: '+n+'     Count: 1     Sum: '+n : '';
+    var L0 = td.offsetLeft, T0 = td.offsetTop;
+    if (L0 < wrap.scrollLeft+40) wrap.scrollLeft = L0-40; else if (L0+td.offsetWidth > wrap.scrollLeft+wrap.clientWidth) wrap.scrollLeft = Math.min(L0-40, L0+td.offsetWidth-wrap.clientWidth);
+    if (T0 < wrap.scrollTop+24) wrap.scrollTop = T0-24; else if (T0+24 > wrap.scrollTop+wrap.clientHeight) wrap.scrollTop = T0+24-wrap.clientHeight;
+  }
+  SHEETS.forEach(function(S,i){ var b = document.createElement('button'); b.type='button'; b.setAttribute('role','tab'); b.textContent = S.n;
+    b.addEventListener('click', function(){ build(i); }); tabs.appendChild(b); });
+  grid.addEventListener('click', function(e){ var td = e.target.closest('td'); if (td) pick(+td.dataset.r, +td.dataset.c); });
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey || (e.target.closest && e.target.closest('button,a,input,textarea,[contenteditable]'))) return;
+    var d = {ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1],Enter:[1,0]}[e.key]; if (!d) return;
+    var td = map[at.r+':'+at.c];
+    if (e.key==='Enter' && td && td.querySelector('a')) { td.querySelector('a').click(); return; }
+    e.preventDefault(); var r = at.r+d[0], c = at.c+d[1];
+    if (d[1] && td) { c = d[1]>0 ? (+td.dataset.c)+(td.colSpan||1) : (+td.dataset.c)-1; }
+    if (r<1||r>ROWS||c<0||c>=COLS) return; pick(r,c);
+  });
+  var start = 0, hsh = location.hash.slice(1); SHEETS.forEach(function(S,i){ if (S.n.toLowerCase()===hsh) start = i; });
+  build(start); if (!hsh) { var e = map['13:4']; if (e.offsetLeft + e.offsetWidth <= wrap.clientWidth) pick(13,4); else pick(20,2); }
+  var rz, lastW = wrap.clientWidth; window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(function(){
+    if (wrap.clientWidth === lastW) return; lastW = wrap.clientWidth;
+    var a = {r:at.r,c:at.c}, st = wrap.scrollTop, sl = wrap.scrollLeft; build(cur); pick(a.r,a.c); wrap.scrollTop = st; wrap.scrollLeft = sl; }, 120); });
+})();
+</script>
+</body>
+</html>

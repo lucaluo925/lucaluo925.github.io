@@ -472,3 +472,16 @@ ocr delegate preview: 17 files reviewable (10 version bumps), all reviewed. No H
 - Medium, found in test and fixed: with a bottom margin on the observer the last elements of a page could never count as "in view" and stayed invisible; margin removed. The hero's action button and step list are excluded from the reveal because they have their own show/hide logic.
 - Known limit: the reveal is a one-time entrance, not Apple's scroll-scrubbed sequences; those need per-page choreography.
 - Links bumped to `?v=11`. Tested: button colours read back from the page, all reveal elements visible after scrolling an object page and the darkroom page end to end, navigation and music test, no console errors.
+
+## 2026-12-22 · Offer letter becomes the root page; Chinese version; sheet moved to /record/
+
+ocr delegate preview: 4 files reviewable (index.html modified, record/index.html added, try/offer and try/sheet turned into redirect stubs), all reviewed. No High/Critical found.
+
+- index.html is now the offer letter (was the leftover record-player page). English by default, Chinese by the toggle under the sheet; the choice is kept in localStorage under the existing key `luca.lang`, read and written inside try/catch.
+- Two `<section lang>` copies of the letter body, one shown at a time. Fields carry a `data-k` key: filling or typing in one language updates its twin, so switching language keeps what has been filled. The position field cycles through four roles in both languages together.
+- Chinese copy has no colon, semicolon, dash or ellipsis (checked by script). `text-autospace:normal` spaces Latin text set inside Chinese; browsers without it show the text unspaced.
+- Enclosure 2 now points to record/#competitions instead of book.html. book.html is not linked from the root any more; it still carries the CriterionTrace figure that was flagged earlier and is unresolved.
+- record/index.html is try/sheet with `../../` paths rewritten to `../`; nothing else changed. Its one innerHTML call builds the grid from the page's own static data, no visitor input.
+- try/offer/ and try/sheet/ are meta-refresh stubs so earlier links keep working.
+- Low, left as is: typed input in the firm's fields is not length-limited (paste is). Without JavaScript the owner's fields stay as bracketed labels. The enclosure pages (finreason, market-entry, frozen-protocol) are still the October layout.
+- Checked: Chromium at 1345 px and 390 px, both languages, no console errors, no horizontal scroll, field sync across languages, language kept on reload, all four enclosure links resolve, record page opens on the Competitions tab. Not covered: Firefox, Safari, automated tests.
