@@ -1,7 +1,7 @@
 // One engine for all nine object pages. Each page sets <body data-id="...">.
 import * as THREE from '../lib/three/three.module.min.js';
 import { buildModel, envFor, rbox, hole, ramp, ease } from './models.js';
-import { bar, foot, music, embed, embedInit } from './chrome.js?v=6';
+import { bar, foot, music, embed, embedInit } from './chrome.js?v=7';
 
 const C='https://commons.wikimedia.org/wiki/File:';
 const ORDER=['console','camera','tomorrow','television','flying-car','record','instant','flip-phone','walkman'];
@@ -152,8 +152,6 @@ ${bar('../../',{cta:`../../#machine/${D.lk}/${id}`,here:'objects'})}
   </div>
 </section>
 
-<section class="claim" aria-label="In one line"><p>${esc(D.k)}</p></section>
-
 <section class="mod then" aria-labelledby="hThen">
   <div class="mh"><div class="lab"><i></i>In its time &middot; ${D.y1}</div><h2 id="hThen">${esc(D.th)}</h2><p>${esc(D.tp)}</p></div>
   <figure class="wide"><div class="ph"><img src="${img('raw-'+id+'-then')}" alt="${esc(D.ph.then[0])}" loading="lazy" decoding="async"></div><figcaption>${credit(D.ph.then)}</figcaption></figure>
@@ -170,12 +168,7 @@ ${bar('../../',{cta:`../../#machine/${D.lk}/${id}`,here:'objects'})}
   <div class="sh"><h2 id="hSpec">Then and now</h2></div>
   <table><thead><tr><th scope="col"><span class="vh">Detail</span></th><th scope="col"><span class="tg t">${D.y1}</span></th><th scope="col"><span class="tg n">${D.y2}</span></th></tr></thead>
   <tbody>${D.g.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table>
-  <dl class="nums">${nums.map(n=>`<div><dt>${n[1]}</dt><dd>${n[0]}</dd></div>`).join('')}</dl>
 </section>
-
-${D.ph.now?`<section id="cmp" aria-labelledby="hCmp"><h2 id="hCmp">Drag to compare</h2><p class="sub">${D.y1} on the left, ${D.y2} on the right.</p>
-  <div class="slider" id="slider"><img src="${img('raw-'+id+'-now')}" alt="${esc(D.ph.now[0])}" loading="lazy" decoding="async"><img class="a" src="${img('raw-'+id+'-then')}" alt="${esc(D.ph.then[0])}" loading="lazy" decoding="async">
-  <span class="tg t">${D.y1}</span><span class="tg n">${D.y2}</span><div class="bar"><b>&harr;</b></div><input type="range" min="0" max="100" value="50" aria-label="Compare then and now"></div></section>`:''}
 
 <section id="dk" aria-labelledby="hDk">
   <div><h2 id="hDk">Put your own photo through ${esc(L[0])}</h2><p>${esc(L[2])}</p><p class="free">Free, in your browser. Your photo never leaves your device.</p>
@@ -189,12 +182,12 @@ ${D.ph.now?`<section id="cmp" aria-labelledby="hCmp"><h2 id="hCmp">Drag to compa
   <a href="../${next.c}/"><span><small>Next</small><b>${esc(next.d.t)}</b></span><img src="${img(next.c+'-then')}" alt=""></a>
 </nav>
 
-<section id="src" aria-label="Notes">
+<details id="src"><summary>Sources and picture credits</summary>
   ${D.src.length?`<h3>Notes</h3><ol>${D.src.map((s,k)=>`<li id="n${k+1}"><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('')}</ol>`:''}
   <h3>Pictures</h3><ul>${['then','now'].filter(k=>D.ph[k]).map(k=>`<li>${k==='then'?D.y1:D.y2}: ${credit(D.ph[k])}</li>`).join('')}${(D.extra||[]).concat((D.tv||[]).map(t=>[t[0],t[1]+', '+t[2],t[3],t[4],t[5]])).map(e=>`<li>${esc(e[1])}. ${esc(e[2])}, <a href="${esc(e[4])}">${esc(e[3])}</a></li>`).join('')}<li>Darkroom example: Moonliner. HarshLight, <a href="${C}Moonliner_(7492778336).jpg">CC BY 2.0</a>, put through the ${esc(L[0])} look on this site.</li></ul>
   <p>Photos were cut out, recoloured or printed as halftone for this site. Where a photo carries a share-alike licence, the changed version is offered under the same licence. ${has3d?'The 3D object and the corner TV are drawn in code; they are not models of any real product and carry no brand.':'The corner TV is drawn in code.'} Music: Sergei Rachmaninoff, Piano Concerto No. 2, second movement, a public domain recording from Musopen via <a href="https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff_-_piano_concerto_no._2_in_c_minor,_op._18_-_ii._adagio_sostenuto.ogg">Wikimedia Commons</a>.</p>
   <p>Product and company names belong to their owners and are used only to describe the objects. This site is not affiliated with or endorsed by any company named.</p>
-</section>
+</details>
 </main>
 ${foot('../../')}
 <button id="tvdock" type="button" aria-label="Turn on the old TV in the corner"><canvas id="tvsmall" width="264" height="224"></canvas><span class="tag">Turn me on</span></button>
@@ -286,7 +279,7 @@ function heroFrame(){
 }
 
 /* ---------- compare slider ---------- */
-['slider','ba'].forEach(k=>{ const sl=$(k); if(sl){ const inp=sl.querySelector('input'); inp.addEventListener('input',()=>sl.style.setProperty('--x',inp.value+'%')); } });
+['ba'].forEach(k=>{ const sl=$(k); if(sl){ const inp=sl.querySelector('input'); inp.addEventListener('input',()=>sl.style.setProperty('--x',inp.value+'%')); } });
 
 /* ---------- loop ---------- */
 let docH=1; const mdoc=()=>{ docH=document.documentElement.scrollHeight-innerHeight; }; mdoc(); addEventListener('resize',mdoc); addEventListener('load',mdoc); setTimeout(mdoc,1500);
@@ -347,7 +340,7 @@ addEventListener('keydown',e=>{ if(!tvOn) return; if(e.key==='Escape') tvClose()
 addEventListener('resize',()=>{ if(tvB){ const r=$('tvbig').getBoundingClientRect(); tvB.r.setSize(r.width,r.height,false); tvB.c.aspect=r.width/r.height; tvB.c.updateProjectionMatrix(); } });
 requestAnimationFrame(tvLoop);
 // the corner TV steps aside at the notes and footer, so it never covers them
-if('IntersectionObserver' in window){ const seen=new Set(); const io=new IntersectionObserver(es=>{ es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)); $('tvdock').classList.toggle('away',seen.size>0); }); ['src','site'].forEach(k=>$(k)&&io.observe($(k))); }
+if('IntersectionObserver' in window){ const seen=new Set(); const io=new IntersectionObserver(es=>{ es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)); $('tvdock').classList.toggle('away',seen.size>0); }); ['site'].forEach(k=>$(k)&&io.observe($(k))); }
 // and it only sits in the hero, where nothing else needs that corner
 if('IntersectionObserver' in window){ new IntersectionObserver(es=>$('tvdock').classList.toggle('off',!es[0].isIntersecting)).observe(hero); }
 // a tall photo gets a tall frame instead of a hard crop

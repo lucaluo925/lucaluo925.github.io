@@ -4,7 +4,7 @@ export const OBJ=[['console','The box under the TV'],['camera','The date in the 
 const MUS='<svg viewBox="0 0 20 20"><path d="M8 15V5l8-2v10"/><circle cx="6" cy="15" r="2"/><circle cx="14" cy="13" r="2"/></svg>';
 
 export function bar(base,{cta,here,dark}={}){
-  const nav=[['objects','Objects',base+'#shelf'],['darkroom','Darkroom',base+'darkroom/'],['timeline','Timeline',base+'#timeline'],['credits','Credits',base+'#sources']];
+  const nav=[['objects','Objects',base+'#shelf'],['darkroom','Darkroom',base+'darkroom/'],['timeline','Timeline',base+'#timeline']];
   return `<header class="topbar${dark?' dark':''}" id="bar">
   <a class="brand" href="${base}#shelf" aria-label="Then, Again, all objects">Then,&nbsp;<b>Again</b></a>
   <nav class="bnav" aria-label="Site">${nav.map(n=>`<a href="${n[2]}"${n[0]===here?' aria-current="page"':''}>${n[1]}</a>`).join('')}</nav>
@@ -17,7 +17,7 @@ export function bar(base,{cta,here,dark}={}){
 }
 
 export function foot(base){
-  return `<footer class="site" id="site"><span>&copy; 2026 Haoyuan Luo</span><a href="${base}../then-again.html">About this project</a></footer>`;
+  return `<footer class="site" id="site"><span>&copy; 2026 Haoyuan Luo</span><a href="${base}#sources">About</a></footer>`;
 }
 
 // music that carries on from page to page; extra(on) lets a page add its own sound.

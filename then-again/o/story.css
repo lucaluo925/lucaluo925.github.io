@@ -229,3 +229,12 @@ h2{font-family:var(--body);font-weight:600;font-size:clamp(28px,3.1vw,46px);line
 #dk{background:transparent}
 #src{background:transparent}
 .wide figcaption{opacity:1;color:#3a4160}
+/* shorter pages */
+#hero{height:240vh}
+.mod{padding-top:7vh;padding-bottom:8vh}
+.spec{padding-top:8vh;padding-bottom:8vh}
+#dk{padding-top:10vh;padding-bottom:10vh}
+.ba{max-height:64vh}
+#src{padding:0 var(--gut) 4vh}
+#src summary{cursor:pointer;font:500 14px var(--body);color:var(--ink);padding:18px 0;list-style-position:inside}
+#src[open] summary{margin-bottom:8px}

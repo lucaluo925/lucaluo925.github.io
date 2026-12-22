@@ -420,3 +420,12 @@ ocr delegate preview: 2 files reviewable (try/offer/index.html, try/sheet/index.
 - Low, fixed: resize rebuilt the grid and reset scroll on every event; now only when the width changes, scroll kept. Pasted rich text in the letterhead is flattened to plain text. Blank buttons have labels.
 - Facts checked against the existing pages and the resume record: 98.38% vs 33.09% baseline (finreason.html), 9/251, 6/39, 49 signals, 21 formulas, 73 weeks, 16 pages, 55 sources, internship months. One wording fixed: the investment-banking line said "the summer before"; both internships were in 2026.
 - Not covered: no automated tests (checked by hand with Playwright at 1345 px and 390 px, Chromium only; Firefox is not installed in this container). Both pages are English only for now.
+## 2026-12-22 · then-again: shorter pages, credits under About
+
+ocr delegate preview: 17 files reviewable (10 are version bumps), all reviewed. No High/Critical found.
+
+- Object pages: removed the one-line claim section, the big-number row and the compare slider; hero scroll length 300vh → 240vh; sources and picture credits sit in a closed `<details>`. Page height at 1300×800 went from about 9000px to about 5400px. The `k` (claim) and `n` (number) fields stay in the data, unused (Low, dead data).
+- Darkroom page: only the opening and the seven looks remain; numbers, "four stages", privacy and closing sections removed; notes folded. About 5300px → 2400px.
+- Credits is no longer a nav item. The same page (`#sources`) is now "About", reached from the one-line footer; its five sections are closed `<details>` rows. Medium, fixed before commit: splitting the page by headings left the `#musCredit` wrapper div open across two rows; the id now sits on the Music row itself (script hides that row if the audio fails).
+- Links bumped to `?v=7`.
+- Checked at 1300×800: object page, darkroom page, About (closed and one row open); navigation test passes; no console errors.
