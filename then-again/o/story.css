@@ -361,3 +361,8 @@ h2{font-weight:600;font-size:clamp(32px,4vw,56px);line-height:1.07;letter-spacin
 .story h2{font:600 clamp(32px,4.2vw,56px)/1.0714 var(--display)!important;letter-spacing:-.005em!important;text-align:left}
 @media (min-width:735px){ .story{padding-top:160px!important} .sc{width:min(1164px,calc(100vw - 2*var(--gut)))!important;height:680px!important} }
 .story .sh{padding:0 var(--gut)!important;margin:0!important;max-width:none!important}.story .sh h2{margin-left:0!important;padding:0!important;max-width:none!important}
+
+/* gallery spacing and controls as measured on apple.com/airpods-pro: 80px between the heading and the slide, the dots bar riding the bottom of the window while the gallery is on screen, 39px-high action button */
+@media (min-width:735px){ .story h2{margin-bottom:80px!important} }
+.gnav{position:sticky;bottom:22px;z-index:6;margin-top:22px;padding-top:0!important;pointer-events:none}.gnav>*{pointer-events:auto}
+.hero-buy .btn{line-height:1.353!important}

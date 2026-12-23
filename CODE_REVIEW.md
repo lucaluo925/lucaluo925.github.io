@@ -964,3 +964,16 @@ ocr delegate preview: 7 files reviewable (assets/doc.css, enclosure-3.html, reco
 - 大图标题距卡片顶 Apple 541，线上 546，差 5px。
 - 页脚文字块 Apple 宽 980、起点 175，线上宽 1200、起点 65。
 - 第二个章节标题的 y 不同（Apple 的对比区更长）。
+
+## 2026-12-22 then-again：物件页对 apple.com/airpods-pro 线上回量（v=36）
+
+线上实测（1345 宽，console 页）：第二条导航 52 高、名称 21px/600；首屏名称 28px/32px、标题 64px/68px、右下文字 17px/600；图库标题 56px/60px 左对齐；幻灯 1164×680；圆点条 56 高；页脚 980 宽、rgba(0,0,0,.56)。以上与 Apple 产品页实测值一致。
+
+查出并修改三处：
+- `o/story.css`：图库标题到幻灯的间距原为 26px，Apple 为 80px，已改（≥735px）。
+- `o/story.css`：圆点条 `.gnav` 改为 `position:sticky;bottom:22px`，图库在屏幕内时贴着窗口底部，滚到图库末尾后停在幻灯下方 22px。容器 `pointer-events:none`，按钮自身可点。
+- `o/story.css`、`darkroom/dr.css`：首屏右下按钮行高改 1.353，按钮高度由 36 变 39。
+
+审查（ocr delegate preview，15 个文件，其中 12 个只是 ?v= 版本号）：未发现问题。
+测试：shell.py 通过；console 页 1345 与 390 两个宽度下圆点条位置实测（图库中段距窗口底 22px，末尾在幻灯下方 30px）；点第二个圆点 scrollLeft 到 1171；其余 8 个物件页无报错、无横向溢出。
+已排除的怀疑：`.sc` 比 `.srow` 低 36px 不是布局问题，是进场动画未触发前的 translateY(36)，进入视口后为 none。
