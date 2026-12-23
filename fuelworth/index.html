@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>FuelWorth</title>
+<script>try{if(localStorage.getItem('luca.lang')==='zh')document.documentElement.setAttribute('data-lang','zh')}catch(e){}</script>
+<style>
+/* The web version of an iOS app, so it keeps the system look the app has on a phone. */
+:root{
+  --bg:#f2f2f7; --card:#fff; --label:#000; --second:#6c6c70; --sep:#c6c6c8; --field:#eeeef0;
+  --green:#248a3d; --red:#d70015; --orange:#b25000; --tint:#007aff;
+  --greenFill:#34c759; --redFill:#ff3b30; --orangeFill:#ff9500;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#000; --card:#1c1c1e; --label:#fff; --second:#98989f; --sep:#38383a; --field:#2c2c2e;
+    --green:#30d158; --red:#ff453a; --orange:#ff9f0a; --tint:#0a84ff;
+    --greenFill:#30d158; --redFill:#ff453a; --orangeFill:#ff9f0a;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--label);
+  font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px 28px}
+header{display:flex;align-items:flex-start;gap:12px;margin:0 4px 14px}
+h1{margin:0;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
+.sub{margin:4px 0 0;color:var(--second);font-size:15px}
+#lang{margin-left:auto;color:var(--tint);font-size:15px;padding:8px 0 8px 12px;white-space:nowrap}
+.cols{display:flex;flex-direction:column}
+/* on a narrow screen the verdict sits above the inputs so it stays in view while typing */
+#out,#res{display:contents}
+#err,#head{order:1}
+#inputs{order:2}
+#res>.card,#smart,#fine{order:3}
+h2{margin:0 0 6px 16px;font-size:13px;font-weight:400;color:var(--second)}
+.group{background:var(--card);border-radius:12px;margin:0 0 18px;overflow:hidden}
+.row{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;position:relative}
+.row + .row::before{content:"";position:absolute;left:16px;right:0;top:0;border-top:.5px solid var(--sep)}
+.row label{flex:1;min-width:0}
+.row input{width:96px;height:34px;border:0;border-radius:8px;background:var(--field);text-align:right;padding:0 10px;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+.row input::-webkit-outer-spin-button,.row input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.row input[aria-invalid=true]{box-shadow:inset 0 0 0 1.5px var(--redFill)}
+.unit{width:38px;color:var(--second);font-size:15px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--field);border-radius:9px;padding:2px;margin:0 0 18px}
+.seg button{height:32px;border-radius:7px;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.14);font-weight:600}
+.reset{display:block;margin:0 auto;color:var(--tint);font-size:15px;padding:6px 12px}
+
+.head{background:var(--card);border-radius:16px;padding:12px 16px;margin:0 0 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 12px}
+.head svg{width:40px;height:40px;display:block;grid-row:1/3}
+.head .t{font-weight:600;grid-column:2;grid-row:1}
+.head .s{color:var(--second);font-size:13px;grid-column:2;grid-row:2}
+.head .amt{font:700 30px/1.15 ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;grid-column:3;grid-row:1;justify-self:end}
+.head .tag{grid-column:3;grid-row:2;justify-self:end;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600;background:var(--field)}
+.good{color:var(--green)}.bad{color:var(--red)}.even{color:var(--orange)}
+.card{background:var(--card);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.card h3{margin:0 0 8px;font-size:17px;font-weight:600}
+.card p{margin:0;color:var(--second);font-size:15px;line-height:1.45}
+.line{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:15px}
+.line span:last-child{font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+.line.net{border-top:.5px solid var(--sep);margin-top:6px;padding-top:10px;font-size:17px;font-weight:600}
+.note{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--orangeFill) 12%,transparent);color:var(--orange);border-radius:16px;padding:12px 14px;margin:0 0 16px;font-size:13px;line-height:1.4}
+.note svg{width:18px;height:18px;flex:none;margin-top:1px}
+.fine{margin:2px 16px 0;color:var(--second);font-size:13px}
+.note{margin-bottom:18px}
+[hidden]{display:none!important}
+@media (min-width:760px){
+  .wrap{padding-top:28px}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+  #out,#res{display:block}
+  .head{display:block;border-radius:24px;padding:20px 16px 18px;text-align:center;margin-bottom:16px}
+  .head svg{width:54px;height:54px;margin:0 auto 6px}
+  .head .t{color:var(--second)}
+  .head .s{font-size:15px}
+  .head .amt{font-size:46px;line-height:1.1;margin:2px 0}
+  .head .tag{display:inline-block;margin-top:8px;padding:3px 10px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>FuelWorth</h1>
+      <p class="sub" id="sub"></p>
+    </div>
+    <button id="lang" type="button"></button>
+  </header>
+  <div class="cols">
+    <section id="inputs">
+      <h2 id="hEx"></h2>
+      <div class="seg" id="seg" role="group" aria-labelledby="hEx"></div>
+      <h2 id="hPrice"></h2>
+      <div class="group">
+        <div class="row"><label for="near" id="lNear"></label><input id="near" type="number" inputmode="decimal" step="0.01" min="0"><span class="unit">$/gal</span></div>
+        <div class="row"><label for="far" id="lFar"></label><input id="far" type="number" inputmode="decimal" step="0.01" min="0"><span class="unit">$/gal</span></div>
+      </div>
+      <h2 id="hTrip"></h2>
+      <div class="group">
+        <div class="row"><label for="gal" id="lGal"></label><input id="gal" type="number" inputmode="decimal" step="0.1" min="0"><span class="unit">gal</span></div>
+        <div class="row"><label for="miles" id="lMiles"></label><input id="miles" type="number" inputmode="decimal" step="0.1" min="0"><span class="unit">mi</span></div>
+        <div class="row"><label for="mpg" id="lMpg"></label><input id="mpg" type="number" inputmode="decimal" step="0.1" min="0"><span class="unit">MPG</span></div>
+      </div>
+      <button class="reset" id="reset" type="button"></button>
+    </section>
+    <section id="out" aria-live="polite">
+      <div class="note" id="err" hidden></div>
+      <div id="res">
+        <div class="head" id="head"></div>
+        <div class="card"><h3 id="hSum"></h3><p id="sum"></p></div>
+        <div class="card"><h3 id="hCost"></h3><div id="cost"></div></div>
+        <div class="note" id="smart" hidden></div>
+      </div>
+      <p class="fine" id="fine"></p>
+    </section>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+
+  /* Wording is the app's own Localizable.strings, both languages. */
+  const T = {
+    zh: {
+      sub: '绕路去更便宜的油站，真的划算吗？', lang: 'EN',
+      ex: '示例场景', price: '油价对比', trip: '行程详情',
+      near: '附近油站价格', far: '远处油站价格', gal: '加油量', miles: '额外往返里程', mpg: '车辆油耗',
+      reset: '重置所有数值', summary: '分析总结', cost: '费用拆解',
+      fuelSavings: '油价差额节省', extraCost: '绕路油耗成本', net: '最终收益', breakEven: '打平的额外里程',
+      recommended: '建议前往', notRecommended: '不建议前往', breakEvenTitle: '刚好打平',
+      estSave: '预计净节省', estCost: '预计额外成本', noDiff: '没有净差异',
+      rec: { worth: '值得去', even: '刚好打平', not: '不值得去' },
+      saved: function (mi, amt, per) { return '考虑额外 ' + mi + ' 英里的驾驶成本后，这趟行程仍然能为你节省 ' + amt + '。远处油站每加仑大约便宜 ' + per + '。'; },
+      lost: function (cost) { return '额外驾驶成本（' + cost + '）已经超过油价差额。在附近油站加油是更划算的选择。'; },
+      evenText: '这趟行程基本打平。更低的油价被额外驾驶成本抵消了。',
+      notCheaper: '远处油站实际上并不比附近油站更便宜。',
+      underOne: '虽然这次能省钱，但差额不到 1 美元，绕路可能并不值得。',
+      bad: { near: '请输入正确的附近油价。', far: '请输入正确的远处油价。', gal: '请输入有效的加油量。', miles: '请输入有效的额外往返里程。', mpg: '请输入有效的车辆油耗。' },
+      fine: '仅为估算，未计入时间和车辆磨损。', miUnit: ' 英里',
+      scen: ['很划算', '一般', '不值得']
+    },
+    en: {
+      sub: 'Is the detour worth the savings?', lang: '中文',
+      ex: 'Example Scenarios', price: 'Gas Price Comparison', trip: 'Trip Details',
+      near: 'Nearby Station Price', far: 'Farther Station Price', gal: 'Fuel Amount', miles: 'Extra Round-Trip Miles', mpg: 'Vehicle MPG',
+      reset: 'Reset All Values', summary: 'Summary', cost: 'Cost Breakdown',
+      fuelSavings: 'Fuel Price Savings', extraCost: 'Extra Driving Cost', net: 'Net Result', breakEven: 'Break-even extra miles',
+      recommended: 'Recommended', notRecommended: 'Not Recommended', breakEvenTitle: 'Break Even',
+      estSave: 'Estimated Net Savings', estCost: 'Estimated Extra Cost', noDiff: 'No Net Difference',
+      rec: { worth: 'Worth it', even: 'Break even', not: 'Not worth it' },
+      saved: function (mi, amt, per) { return 'After accounting for the extra ' + mi + ' miles of driving, this trip still saves you ' + amt + '. The farther station is cheaper by about ' + per + ' per gallon.'; },
+      lost: function (cost) { return 'The extra driving cost (' + cost + ') is greater than the fuel price difference. Filling up at the nearby station is the better financial choice.'; },
+      evenText: 'This trip essentially breaks even. The lower gas price is offset by the extra driving cost.',
+      notCheaper: 'The farther station is not actually cheaper than the nearby one.',
+      underOne: 'This saves money, but the difference is under $1, so the detour may not be worthwhile.',
+      bad: { near: 'Please enter a valid nearby station price.', far: 'Please enter a valid farther station price.', gal: 'Please enter a valid fuel amount.', miles: 'Please enter valid extra round-trip miles.', mpg: 'Please enter a valid vehicle MPG.' },
+      fine: 'Estimates only. Time and vehicle wear are not costed.', miUnit: ' miles',
+      scen: ['Good Deal', 'Borderline', 'Not Worth It']
+    }
+  };
+
+  /* Sample inputs for the three scenarios the app names. The numbers are examples, not quotes. */
+  const SCEN = [
+    { near: 4.89, far: 4.29, gal: 12, miles: 4, mpg: 28 },
+    { near: 4.59, far: 4.44, gal: 10, miles: 3, mpg: 25 },
+    { near: 4.59, far: 4.39, gal: 8, miles: 14, mpg: 24 }
+  ];
+  const FIELDS = ['near', 'far', 'gal', 'miles', 'mpg'];
+  const $ = function (id) { return document.getElementById(id); };
+  const root = document.documentElement;
+  let lang = root.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
+  let scen = 0;
+
+  /* The model, ported line for line from FuelCalculationService.swift. */
+  function calculate(nearPrice, farPrice, gallonsToBuy, extraMiles, vehicleMPG) {
+    if (!(vehicleMPG > 0)) return { fuelSavings: 0, extraDrivingCost: 0, netSavings: 0, rec: null };
+    const fuelSavings = (nearPrice - farPrice) * gallonsToBuy;
+    const gallonsConsumed = extraMiles / vehicleMPG;
+    const extraDrivingCost = gallonsConsumed * farPrice;
+    const netSavings = fuelSavings - extraDrivingCost;
+    const rec = netSavings > 0.5 ? 'worth' : netSavings >= 0 ? 'even' : 'not';
+    return { fuelSavings: fuelSavings, extraDrivingCost: extraDrivingCost, netSavings: netSavings, rec: rec };
+  }
+
+  function usd(v) { return '$' + Math.abs(v).toFixed(2); }
+  function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+  function icon(kind) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const s = document.createElementNS(ns, 'svg');
+    s.setAttribute('viewBox', '0 0 24 24');
+    s.setAttribute('aria-hidden', 'true');
+    const add = function (tag, attrs) { const n = document.createElementNS(ns, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); s.appendChild(n); };
+    if (kind === 'good') {
+      add('circle', { cx: 12, cy: 12, r: 11, fill: 'var(--greenFill)' });
+      add('path', { d: 'M12 6.5v10M7.6 12.4 12 16.8l4.4-4.4', fill: 'none', stroke: '#fff', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    } else if (kind === 'bad' || kind === 'warn') {
+      add('path', { d: 'M12 2.6 22.6 21H1.4z', fill: kind === 'bad' ? 'var(--redFill)' : 'var(--orangeFill)', 'stroke-linejoin': 'round', stroke: kind === 'bad' ? 'var(--redFill)' : 'var(--orangeFill)', 'stroke-width': 1.6 });
+      add('path', { d: 'M12 9.2v5.4', stroke: '#fff', 'stroke-width': 2.2, 'stroke-linecap': 'round' });
+      add('circle', { cx: 12, cy: 17.7, r: 1.25, fill: '#fff' });
+    } else {
+      add('circle', { cx: 12, cy: 12, r: 11, fill: 'var(--orangeFill)' });
+      add('path', { d: 'M7.5 9.8h9M7.5 14.2h9', stroke: '#fff', 'stroke-width': 2.2, 'stroke-linecap': 'round' });
+    }
+    return s;
+  }
+
+  function read() {
+    const v = {};
+    FIELDS.forEach(function (k) { const raw = $(k).value.trim(); v[k] = raw === '' ? NaN : Number(raw); });
+    return v;
+  }
+  function firstBad(v) {
+    if (!(v.near > 0)) return 'near';
+    if (!(v.far > 0)) return 'far';
+    if (!(v.gal > 0)) return 'gal';
+    if (!(v.miles >= 0)) return 'miles';
+    if (!(v.mpg > 0)) return 'mpg';
+    return null;
+  }
+  function note(node, text) {
+    node.textContent = '';
+    node.appendChild(icon('warn'));
+    node.appendChild(el('span', null, text));
+    node.hidden = false;
+  }
+
+  function render() {
+    const t = T[lang];
+    const v = read();
+    const bad = firstBad(v);
+    FIELDS.forEach(function (k) { $(k).setAttribute('aria-invalid', String(k === bad)); });
+    if (bad) {
+      note($('err'), t.bad[bad]);
+      $('res').hidden = true;
+      return;
+    }
+    $('err').hidden = true;
+    $('res').hidden = false;
+    const r = calculate(v.near, v.far, v.gal, v.miles, v.mpg);
+    const sign = r.netSavings > 0 ? 'good' : r.netSavings < 0 ? 'bad' : 'even';
+
+    const head = $('head');
+    head.textContent = '';
+    head.appendChild(icon(sign));
+    head.appendChild(el('div', 't', sign === 'good' ? t.recommended : sign === 'bad' ? t.notRecommended : t.breakEvenTitle));
+    head.appendChild(el('div', 'amt ' + sign, r.netSavings === 0 ? t.breakEvenTitle : usd(r.netSavings)));
+    head.appendChild(el('div', 's', sign === 'good' ? t.estSave : sign === 'bad' ? t.estCost : t.noDiff));
+    head.appendChild(el('div', 'tag ' + (r.rec === 'worth' ? 'good' : r.rec === 'not' ? 'bad' : 'even'), t.rec[r.rec]));
+
+    $('sum').textContent = sign === 'good' ? t.saved(v.miles.toFixed(1), usd(r.netSavings), usd(v.near - v.far))
+      : sign === 'bad' ? t.lost(usd(r.extraDrivingCost)) : t.evenText;
+
+    const cost = $('cost');
+    cost.textContent = '';
+    const line = function (label, text, cls, extra) {
+      const d = el('div', 'line' + (extra ? ' ' + extra : ''));
+      d.appendChild(el('span', null, label));
+      d.appendChild(el('span', cls, text));
+      cost.appendChild(d);
+    };
+    line(t.fuelSavings, (r.fuelSavings >= 0 ? '+' : '-') + usd(r.fuelSavings), r.fuelSavings >= 0 ? 'good' : 'bad');
+    line(t.extraCost, '-' + usd(r.extraDrivingCost), 'bad');
+    line(t.net, (r.netSavings < 0 ? '-' : '') + usd(r.netSavings), sign, 'net');
+    /* where net savings reach zero: the same formula solved for the extra miles */
+    line(t.breakEven, r.fuelSavings > 0 ? (r.fuelSavings * v.mpg / v.far).toFixed(1) + t.miUnit : '--', '');
+
+    const smart = v.far >= v.near ? t.notCheaper : (r.netSavings > 0 && r.netSavings < 1 ? t.underOne : null);
+    if (smart) note($('smart'), smart); else $('smart').hidden = true;
+  }
+
+  function fill(i) {
+    scen = i;
+    FIELDS.forEach(function (k) { $(k).value = String(SCEN[i][k]); });
+    label();
+    render();
+  }
+  function label() {
+    const t = T[lang];
+    root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    root.setAttribute('data-lang', lang);
+    $('sub').textContent = t.sub; $('lang').textContent = t.lang;
+    $('hEx').textContent = t.ex; $('hPrice').textContent = t.price; $('hTrip').textContent = t.trip;
+    $('lNear').textContent = t.near; $('lFar').textContent = t.far; $('lGal').textContent = t.gal; $('lMiles').textContent = t.miles; $('lMpg').textContent = t.mpg;
+    $('reset').textContent = t.reset; $('hSum').textContent = t.summary; $('hCost').textContent = t.cost; $('fine').textContent = t.fine;
+    const seg = $('seg');
+    seg.textContent = '';
+    t.scen.forEach(function (name, i) {
+      const b = el('button', null, name);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(scen === i));
+      b.addEventListener('click', function () { fill(i); seg.children[i].focus(); });
+      seg.appendChild(b);
+    });
+  }
+
+  FIELDS.forEach(function (k) {
+    $(k).addEventListener('input', function () {
+      if (scen !== -1) { scen = -1; label(); }
+      render();
+    });
+  });
+  $('reset').addEventListener('click', function () { fill(0); });
+  $('lang').addEventListener('click', function () {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    try { localStorage.setItem('luca.lang', lang); } catch (e) { /* storage is optional */ }
+    label();
+    render();
+  });
+  fill(0);
+})();
+</script>
+</body>
+</html>

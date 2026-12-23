@@ -93,6 +93,7 @@ tbody tr.lock:hover td{background:#141414}
 #feed button:hover{background:#0a1040}
 #feed .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--eq)}
 #feed .memo .tx,#feed .memo .tg{color:var(--cy)}
+#feed .ipo .tg{color:var(--mg)}
 #feed .rules{display:grid;grid-template-columns:46px auto minmax(0,1fr);gap:0 8px;padding:1px 10px;line-height:19px}
 #feed .rules .tg{color:var(--mg)}
 #feed .rules .rl{grid-column:2/-1;color:var(--tx)}
@@ -320,6 +321,7 @@ body.sec #feed{flex:1 1 76px}
   const FEE = 0.0003;                // commission, both sides
   const TAX = 0.0005;                // stamp duty, sells only
   const BARS_MAX = 120;
+  const IPO_LOTS = 10;               // lots a winning subscription gets at the issue price
   const PULL = 30;                   // how hard traders lean toward fair value
   const NEWS_MIN = 0.03, NEWS_SPAN = 0.025;
   const FADE_SHARE = 0.85;           // part of a news jump that wears off
@@ -360,10 +362,18 @@ body.sec #feed{flex:1 1 76px}
         { zh: '政策变化分成 9 类', en: 'Policy changes are sorted into 9 types' },
         { zh: '用内容哈希区分实质修改和格式变动', en: 'A content hash separates material edits from cosmetic ones' }
       ] },
-    { code: '000005', zh: 'FuelWorth', en: 'FuelWorth', py: 'fuelworth', cat: 'tool', pending: true },
+    { code: '000005', zh: 'FuelWorth', en: 'FuelWorth', py: 'fuelworth', cat: 'tool', url: 'fuelworth/', play: 'fuelworth/',
+      dzh: '绕路去更便宜的油站，真的划算吗？iOS 应用的网页版。', den: 'Is the detour worth the savings? The web version of an iOS app.',
+      news: [
+        { zh: '填两家油站的油价、加油量、绕路里程和油耗，算出净节省', en: 'Two station prices, fuel amount, detour miles and MPG give the net saving' },
+        { zh: '净节省超过 0.5 美元才算值得去', en: 'A trip counts as worth it only above $0.50 net' },
+        { zh: '差额不到 1 美元时会提醒绕路可能不值得', en: 'Under $1 of savings it warns the detour may not be worthwhile' },
+        { zh: '只是估算，没有计入时间和车辆磨损', en: 'Estimates only, time and vehicle wear are not costed' }
+      ] },
     { code: '000006', zh: 'FairShare', en: 'FairShare', py: 'fairshare', cat: 'tool', pending: true },
     { code: '000007', zh: '3D选座', en: 'Seat Picker', py: '3dxz', cat: 'play', pending: true },
     { code: '000008', zh: '明略', en: 'Minglue', py: 'ml', cat: 'play', pending: true },
+    { code: '000009', zh: '取景课', en: 'Shotwise', py: 'qjk', cat: 'tool', pending: true },
     { code: '300001', board: 'cz', zh: '个人问题', en: '个人问题', py: 'grwt', url: 'desk/',
       dzh: '长片剧本，以写作合作者的身份参与。', den: 'A feature screenplay. Writing collaborator.',
       news: [{ zh: '长片剧本，以写作合作者的身份参与', en: 'A feature screenplay, joined as writing collaborator' }] },
@@ -488,7 +498,7 @@ body.sec #feed{flex:1 1 76px}
       up: '涨停', down: '跌停', outer: '外盘', inner: '内盘', wb: '委比', wc: '委差',
       ts: '分时', kl: '日K', tryit: '试玩', avg: '均价', trades: '逐笔成交', news: '公告', exch: '交易所', rules: '模拟盘交易规则',
       rule: ['1. 一个交易日三分钟，起始资金 10 万元', '2. 点一只票，填手数，买入或卖出，当天买的当天能卖', '3. 公告一出，这只票先涨一波再回落', '4. 点“试玩”或“打开”去看作品，就能提前看到这只票的下一条公告', '5. 15:00 收盘出交割单，看收益有没有跑赢综指'],
-      memo: '调研纪要', soon: '待公告', bought: '买入', sold: '卖出', lots: '手',
+      memo: '调研纪要', soon: '待公告', listed: '上市', tails: '中签尾号', won: '中签，获配', lost: '未中签', bought: '买入', sold: '卖出', lots: '手',
       avail: '可用', hold: '持仓', can: '可买', allin: '全仓', buy: '买入', sell: '卖出', go: '打开', back: '返回',
       idx: '综指', eqy: '资产', pnl: '今日盈亏', mode: '模拟盘', day: function (n) { return '第 ' + n + ' 日'; },
       lang: 'EN', list: '行情报价', minus: '减一手', plus: '加一手', qty: '手数',
@@ -504,7 +514,7 @@ body.sec #feed{flex:1 1 76px}
       up: 'Limit up', down: 'Limit dn', outer: 'Buy vol', inner: 'Sell vol', wb: 'Ratio', wc: 'Diff',
       ts: 'Intraday', kl: 'Daily', tryit: 'Try', avg: 'Avg', trades: 'Time and sales', news: 'News', exch: 'Exchange', rules: 'Paper trading rules',
       rule: ['1. One trading day runs three minutes. You start with 100,000.', '2. Pick a stock, set the lots, then buy or sell. You can sell what you bought today.', '3. When news comes out, that stock jumps and then gives most of it back.', '4. Press Try or Visit to see the work. You then get its next news early.', '5. At 15:00 a settlement slip shows your return against the index.'],
-      memo: 'Visit note', soon: 'upcoming', bought: 'Bought', sold: 'Sold', lots: 'lots',
+      memo: 'Visit note', soon: 'upcoming', listed: 'listed', tails: 'Winning last digits', won: 'won', lost: 'did not win', bought: 'Bought', sold: 'Sold', lots: 'lots',
       avail: 'Cash', hold: 'Held', can: 'Max', allin: 'All', buy: 'Buy', sell: 'Sell', go: 'Visit', back: 'Back',
       idx: 'Index', eqy: 'Equity', pnl: 'Day P&L', mode: 'Paper trading', day: function (n) { return 'Day ' + n; },
       lang: '中文', list: 'Quotes', minus: 'One lot less', plus: 'One lot more', qty: 'Lots',
@@ -519,6 +529,7 @@ body.sec #feed{flex:1 1 76px}
   const $ = function (s) { return document.querySelector(s); };
 
   let lang = root.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
+  const newly = [];             // subscriptions whose stock has listed since the last visit
   let sim = loadSim();
   let snap = JSON.stringify(sim);   // the account as of the last close; storage only ever holds this
   let M = null;                 // the trading day in progress
@@ -597,12 +608,30 @@ body.sec #feed{flex:1 1 76px}
       });
       BOOK.forEach(function (b) {
         const n = s.ipo && s.ipo[b.code];
-        if (b.pending && Number.isInteger(n) && n >= 10000000 && n <= 99999999) out.ipo[b.code] = n;
+        if (!Number.isInteger(n) || n < 10000000 || n > 99999999) return;
+        if (b.pending) out.ipo[b.code] = n;
+        else if (!shut(b)) newly.push({ code: b.code, lot: n });
       });
       return out;
     } catch (e) { return fresh(); }
   }
   function saveSim() { snap = JSON.stringify(sim); try { localStorage.setItem(LS_SIM, snap); } catch (e) { /* storage is optional */ } }
+  function settleListings() {
+    /* a stock that listed while the visitor held a subscription number: three last digits win, and a win is filled at the issue price */
+    newly.forEach(function (x) {
+      const d = Number(x.code.slice(-1));
+      x.tails = [d % 10, (d + 3) % 10, (d + 6) % 10].sort();
+      x.win = x.tails.indexOf(x.lot % 10) >= 0;
+      x.n = x.win ? Math.min(IPO_LOTS, Math.floor(sim.cash / BASE)) : 0;
+      if (x.n > 0) {
+        sim.cash -= BASE * x.n;
+        const pos = sim.pos[x.code] || { n: 0, cost: 0 };
+        pos.n += x.n; pos.cost += BASE * x.n;
+        sim.pos[x.code] = pos;
+      }
+    });
+    if (newly.length) saveSim();
+  }
   function held(code) { return sim.pos[code] ? sim.pos[code].n : 0; }
   function equity() {
     let v = sim.cash;
@@ -1396,6 +1425,9 @@ body.sec #feed{flex:1 1 76px}
       if (x.type === 'fill') {
         btn.appendChild(el('span', x.side === 'B' ? 'up' : 'dn', x.side === 'B' ? t.bought : t.sold));
         btn.appendChild(el('span', 'tx', nameOf(b) + '  ' + x.n + ' ' + t.lots + '  ' + money(x.p)));
+      } else if (x.type === 'ipo') {
+        btn.appendChild(el('span', 'tg', t.exch));
+        btn.appendChild(el('span', 'tx', nameOf(b) + ' ' + t.listed + '  ' + t.tails + ' ' + x.tails.join(' ') + '  ' + t.lot + ' ' + x.lot + ' ' + (x.win ? t.won + ' ' + x.n + ' ' + t.lots : t.lost)));
       } else if (x.type === 'memo') {
         btn.appendChild(el('span', 'tg', t.memo));
         btn.appendChild(el('span', 'tx', nameOf(b) + '  ' + t.soon + '  ' + b.news[x.i][lang]));
@@ -1778,7 +1810,9 @@ body.sec #feed{flex:1 1 76px}
     cat = 'cz';
     wantGate = !OPEN_CZ;
   }
+  settleListings();
   openDay();
+  newly.forEach(function (x) { M.feed.push({ type: 'ipo', k: 0, code: x.code, tails: x.tails, lot: x.lot, win: x.win, n: x.n }); M.feedV++; });
   build();
   if (wantGate) openGate();
   if (new URLSearchParams(location.search).has('debug')) window.__board = { M: function () { return M; }, step: step, openDay: openDay, order: order, research: research };
