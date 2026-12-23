@@ -1045,3 +1045,9 @@ ocr delegate preview: 7 files reviewable (assets/doc.css, enclosure-3.html, reco
 没验证：线上（推送后只查了地址能打开）；真手机；Safari 和 Firefox；读屏软件。
 
 还没做：学业指数（等用户给课程、学分、成绩）。`policyos.html`、`papers.html` 等旧版子页的“首页”链接现在会回到总站，这些页面本身没动。
+
+## 2026-12-22 papers.html：FinReason 的开发阶段准确率改成 98.38%
+
+用户确认后改的。`papers.html` 里中英文各一处 90.74% 改成 98.38%，和附件 1、记录表、总站研报一致。全站再搜 `90.74` 已经没有。这一页是旧版式，论文标题和其余文字没动。
+
+审查结论（ocr delegate preview，1 个文件，手工看）：只改了两个数字，无 High / Medium / Low。
