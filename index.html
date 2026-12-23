@@ -387,7 +387,17 @@ body.sec #feed{flex:1 1 76px}
         { zh: '补偿是零和的，有人多付就有人少付', en: 'Side payments are zero-sum' },
         { zh: '有两种模式，总预算动态分摊，或固定房价加补偿参考', en: 'Two modes, splitting a total budget or fixed rents with suggested compensation' }
       ] },
-    { code: '000007', zh: '3D选座', en: 'Seat Picker', py: '3dxz', cat: 'play', pending: true },
+    { code: '000007', zh: '3D选座', en: 'Seat Picker', py: '3dxz', cat: 'play', url: 'seat/', play: 'seat/', hook: 'seat',
+      rzh: '选定一个座位就涨，俱乐部席涨得多', ren: 'Settling on a seat lifts it. A club seat lifts it more',
+      dzh: '温布利球场的 3D 选座。拖动旋转，推近到座位，看那一带看台的实拍。非官方演示。', den: 'A 3D seat picker for Wembley Stadium. Spin it, zoom to a seat and see a real photo from that part of the stand. An unofficial demo.',
+      news: [
+        { d: '2026.12.22', zh: '搬到本站', en: 'Moves onto this site' },
+        { zh: '从航拍一路推近到单个座位', en: 'Zooms from an aerial photo down to a single seat' },
+        { zh: '三层看台，下层、俱乐部层和上层', en: 'Three tiers, lower, club and upper' },
+        { zh: '每个座位配这一带看台的实拍', en: 'Each seat shows a real photo from its part of the stand' },
+        { zh: '普通座位可以升级到俱乐部席', en: 'A standard seat can be upgraded to club level' },
+        { zh: '照片来自维基共享资源，逐张标了作者和许可', en: 'Photos come from Wikimedia Commons, each credited with its licence' }
+      ] },
     { code: '000008', zh: '明略', en: 'Minglue', py: 'ml', cat: 'play', pending: true },
     { code: '000009', zh: '取景课', en: 'Shotwise', py: 'qjk', cat: 'tool', pending: true },
     { code: '000010', zh: 'NearU', en: 'NearU', py: 'nearu', cat: 'tool', url: 'https://davis-explorer.vercel.app/', play: 'https://davis-explorer.vercel.app/',
@@ -934,6 +944,10 @@ body.sec #feed{flex:1 1 76px}
     tower: function (d) {
       if (d.ev !== 'step' || !Number.isInteger(d.n) || d.n < 1 || d.n > 6) return null;
       return d.n === 6 ? { u: 1, zh: '整座塔点亮 6/6', en: 'Tower fully lit, 6 of 6' } : { u: 0.01, zh: '点亮进度 ' + d.n + '/6', en: 'Lit ' + d.n + ' of 6' };
+    },
+    seat: function (d) {
+      if (d.ev !== 'picked' || !Number.isInteger(d.tier) || d.tier < 0 || d.tier > 2) return null;
+      return d.tier === 1 ? { u: 0.02, zh: '选定一个俱乐部席', en: 'Club seat picked' } : { u: 0.01, zh: '选定一个座位', en: 'Seat picked' };
     },
     fairshare: function (d) {
       if (d.ev !== 'solved' || !Number.isInteger(d.n) || d.n < 2 || d.n > 4) return null;
