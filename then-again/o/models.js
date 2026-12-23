@@ -91,10 +91,20 @@ function walkman(){
 function record(){
   const g=new THREE.Group(), silver=M.silver();
   const wood=new THREE.MeshStandardMaterial({color:0x2b2f38,roughness:.35,metalness:.6});
-  g.add(new THREE.Mesh(new THREE.BoxGeometry(6.2,.7,4.8),wood));
-  const top=new THREE.Mesh(new THREE.BoxGeometry(6.1,.04,4.7),silver); top.position.y=.37; g.add(top);
+  const plinth=new THREE.Mesh(rbox(6.2,4.8,.7,.28,.07),wood); plinth.rotation.x=-Math.PI/2; g.add(plinth);
+  const top=new THREE.Mesh(rbox(6.02,4.62,.05,.22,.02),silver); top.rotation.x=-Math.PI/2; top.position.y=.365; g.add(top);
+  const rubber=new THREE.MeshStandardMaterial({color:0x0c0d10,roughness:.85}), chromeR=new THREE.MeshStandardMaterial({color:0xd8dce3,roughness:.16,metalness:1});
+  [[-2.6,-1.9],[2.6,-1.9],[-2.6,1.9],[2.6,1.9]].forEach(([x,z])=>{ const f=new THREE.Mesh(new THREE.CylinderGeometry(.34,.3,.22,32),rubber); f.position.set(x,-.44,z); g.add(f); const r=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.05,32),chromeR); r.position.set(x,-.35,z); g.add(r); });
+  const rest=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.5,16),chromeR); rest.position.set(1.55,.62,.35); g.add(rest);
+  const cradle=new THREE.Mesh(rbox(.3,.12,.16,.05,.02),rubber); cradle.position.set(1.55,.88,.35); g.add(cradle);
+  const slot=new THREE.Mesh(rbox(.22,1.5,.02,.08,.008),rubber); slot.rotation.x=-Math.PI/2; slot.position.set(2.72,.395,.75); g.add(slot);
+  const fader=new THREE.Mesh(rbox(.34,.2,.14,.04,.02),chromeR); fader.rotation.x=-Math.PI/2; fader.position.set(2.72,.46,.6); g.add(fader);
+  const puck=new THREE.Mesh(new THREE.CylinderGeometry(.34,.36,.12,40),chromeR); puck.position.set(-2.55,.45,-1.85); g.add(puck);
+  const puckHole=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.13,16),rubber); puckHole.position.set(-2.55,.455,-1.85); g.add(puckHole);
+  [1.35,1.8].forEach(x=>{ const sp=new THREE.Mesh(rbox(.34,.2,.08,.05,.02),silver); sp.rotation.x=-Math.PI/2; sp.position.set(-2.4+x-1.35+.75,.41,1.82); g.add(sp); });
   const platter=new THREE.Group(); platter.position.set(-.7,.45,0); g.add(platter);
-  const pl=new THREE.Mesh(new THREE.CylinderGeometry(2.05,2.05,.18,72),silver); platter.add(pl);
+  const pl=new THREE.Mesh(new THREE.CylinderGeometry(2.05,2.08,.18,96),silver); platter.add(pl);
+  [1.2,1.5,1.8].forEach(r=>{ const rg=new THREE.Mesh(new THREE.TorusGeometry(r,.012,6,96),new THREE.MeshStandardMaterial({color:0x1d1f25,roughness:.7})); rg.rotation.x=Math.PI/2; rg.position.y=.118; platter.add(rg); });
   for(let i=0;i<60;i++){ const d=new THREE.Mesh(new THREE.BoxGeometry(.06,.06,.06),new THREE.MeshStandardMaterial({color:0x5b616d,metalness:.9,roughness:.3})); const a=i/60*Math.PI*2; d.position.set(Math.cos(a)*2.02,0,Math.sin(a)*2.02); platter.add(d); }
   const mat=new THREE.Mesh(new THREE.CylinderGeometry(1.95,1.95,.03,72),new THREE.MeshStandardMaterial({color:0x111216,roughness:.9})); mat.position.y=.1; platter.add(mat);
   const spindle=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.3,12),silver); spindle.position.y=.2; platter.add(spindle);
@@ -110,6 +120,10 @@ function record(){
   const tube=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,3.1,12),silver); tube.rotation.z=Math.PI/2; tube.position.x=-1.55; arm.add(tube);
   const head=new THREE.Mesh(new THREE.BoxGeometry(.42,.12,.22),M.dark()); head.position.set(-3.15,-.08,.06); arm.add(head);
   const cw=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.3,24),M.dark()); cw.rotation.z=Math.PI/2; cw.position.x=.35; arm.add(cw);
+  const cwRing=new THREE.Mesh(new THREE.TorusGeometry(.18,.02,8,32),silver); cwRing.rotation.y=Math.PI/2; cwRing.position.x=.2; arm.add(cwRing);
+  const gimbal=new THREE.Mesh(new THREE.TorusGeometry(.2,.035,10,32),silver); gimbal.rotation.y=Math.PI/2; arm.add(gimbal);
+  const lift=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.32,8),silver); lift.rotation.x=Math.PI/2; lift.position.set(-3.15,-.02,.3); arm.add(lift);
+  const shell=new THREE.Mesh(rbox(.5,.05,.26,.03,.012),silver); shell.position.set(-3.13,-.005,.06); arm.add(shell);
   const knob=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.18,32),silver); knob.position.set(-2.4,.45,1.8); g.add(knob);
   const btn=new THREE.Mesh(new THREE.BoxGeometry(.5,.1,.3),M.orange()); btn.position.set(2.2,.42,1.8); g.add(btn);
   let dV=0,aV=0,spin=0,P=0;
@@ -185,7 +199,18 @@ function flip(){
   const upper=new THREE.Mesh(rbox(2.0,3.4,.14,.18,.05),body); upper.position.y=1.7; hingeG.add(upper);
   const scr=tex(400,620,(x,w,h)=>{ x.fillStyle='#000'; x.fillRect(0,0,w,h); });
   const screen=new THREE.Mesh(new THREE.PlaneGeometry(1.7,2.6),new THREE.MeshBasicMaterial({map:scr})); screen.position.set(0,1.85,.075); hingeG.add(screen);
-  const ear=new THREE.Mesh(new THREE.BoxGeometry(.5,.06,.02),M.dark()); ear.position.set(0,3.2,.08); hingeG.add(ear);
+  const ear=new THREE.Mesh(rbox(.5,.07,.02,.03,.006),M.dark()); ear.position.set(0,3.2,.08); hingeG.add(ear);
+  const chromeF=new THREE.MeshStandardMaterial({color:0xd8dce3,roughness:.16,metalness:1}), glossF=new THREE.MeshPhysicalMaterial({color:0x07080b,roughness:.06,clearcoat:1});
+  const bez=new THREE.Mesh(rbox(1.84,2.74,.02,.1,.006,hole(1.68,2.58,.06)),glossF); bez.position.set(0,1.85,.074); hingeG.add(bez);
+  const win=new THREE.Mesh(rbox(1.0,.6,.02,.08,.006),glossF); win.position.set(0,2.6,-.074); hingeG.add(win);
+  const winRim=new THREE.Mesh(rbox(1.08,.68,.016,.1,.005,hole(1.0,.6,.08)),chromeF); winRim.position.set(0,2.6,-.074); hingeG.add(winRim);
+  const camR=new THREE.Mesh(new THREE.TorusGeometry(.13,.025,10,32),chromeF); camR.position.set(0,1.75,-.078); hingeG.add(camR);
+  const camL=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.02,24),glossF); camL.rotation.x=Math.PI/2; camL.position.set(0,1.75,-.076); hingeG.add(camL);
+  [-1.0,1.0].forEach(x=>{ const cap=new THREE.Mesh(new THREE.CylinderGeometry(.135,.135,.06,24),chromeF); cap.rotation.z=Math.PI/2; cap.position.x=x*1.01; g.add(cap); });
+  const chin=new THREE.Mesh(rbox(2.0,.5,.3,.16,.05),body); chin.position.set(0,-3.42,.05); g.add(chin);
+  const mic=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.02,12),M.dark()); mic.rotation.x=Math.PI/2; mic.position.set(.5,-3.42,.205); g.add(mic);
+  const port=new THREE.Mesh(rbox(.4,.02,.1,.01,.004),M.dark()); port.position.set(0,-3.672,.05); g.add(port);
+  [[-1.01,-.9,.5],[-1.01,-1.6,.3],[1.01,-1.2,.4]].forEach(([x,y,l])=>{ const b=new THREE.Mesh(rbox(.04,l,.08,.015,.006),chromeF); b.position.set(x,y,0); g.add(b); });
   const outer=new THREE.Mesh(new THREE.PlaneGeometry(.9,.5),new THREE.MeshBasicMaterial({color:0x0a0a0a})); outer.position.set(0,2.6,-.075); outer.rotation.y=Math.PI; hingeG.add(outer);
   let oV=0,lit=-1,P=0,shut=false;
   function drawScreen(on){ const x=scr.userData.ctx, w=400, h=620; const gr=x.createLinearGradient(0,0,0,h); gr.addColorStop(0,on?'#1a4fd6':'#000'); gr.addColorStop(1,on?'#071a4a':'#000'); x.fillStyle=gr; x.fillRect(0,0,w,h);

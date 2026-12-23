@@ -386,3 +386,11 @@ h2{font-weight:600;font-size:clamp(32px,4vw,56px);line-height:1.07;letter-spacin
 @media (min-width:735px){ .btw{padding-top:160px} }
 @media (max-width:1068px){ .btw ol{grid-template-columns:1fr 1fr} .btw li:nth-child(odd){padding-left:0;border-left:0} .btw li{padding-bottom:28px} }
 @media (max-width:734px){ .btw{padding-top:72px} .btw ol{grid-template-columns:1fr} .btw li,.btw li+li{padding:20px 0;border-left:0} }
+
+/* one figure, large and centred, between the pictures and the years */
+.stat{padding:72px var(--gut) 0;text-align:center}
+.stat p{margin:0}
+.stat b{display:block;font:600 clamp(72px,11vw,160px)/1 var(--display);letter-spacing:-.03em;color:#1d1d1f}
+.stat span{display:block;margin-top:14px;font:600 clamp(19px,2.1vw,28px)/1.14 var(--display);color:#6e6e73}
+.stat sup{font-size:.5em;margin-left:3px}.stat sup a{color:#06c;text-decoration:none}
+@media (min-width:735px){ .stat{padding-top:160px} }

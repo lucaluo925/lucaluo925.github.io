@@ -835,7 +835,7 @@ footer.hfoot{max-width:980px;margin-left:auto!important;margin-right:auto!import
 .heros .htile.vid:nth-of-type(2) .hvid{top:-6.6%!important;height:95%!important}
 @media (max-width:734px){ .heros .htile.vid .hvid{top:-9%!important;height:96%!important} .heros .htile.vid:nth-of-type(2) .hvid{top:-6%!important;height:82%!important} }
 </style>
-<link rel="stylesheet" href="o/chrome.css?v=40">
+<link rel="stylesheet" href="o/chrome.css?v=41">
 </head>
 <body>
 
@@ -2032,7 +2032,7 @@ function show(){
   let h=location.hash.slice(1); if(h==='about') h='sources'; const parts=h.split('/'), sub=parts[1]||'', from=parts[2]||''; h=parts[0];
   if(CASES.some(c=>c.id===h)){ location.replace('#o/'+h); return; }   // old links
   // object pages and the darkroom's own page open inside this one, so the music never stops and nothing reloads
-  let subUrl=''; if(h==='o'&&CASES.some(c=>c.id===sub)) subUrl='o/'+sub+'/?embed&v=40'; else if(h==='darkroom') subUrl='darkroom/?embed&v=40'+(sub?'#'+sub:'');
+  let subUrl=''; if(h==='o'&&CASES.some(c=>c.id===sub)) subUrl='o/'+sub+'/?embed&v=41'; else if(h==='darkroom') subUrl='darkroom/?embed&v=41'+(sub?'#'+sub:'');
   if(subUrl){ subOpen(subUrl,h==='o'?'shelf':'darkroom'); return; } subClose();
   const i=-1, isCase=false, page=PAGES.includes(h)?h:null;
   shelf.hidden=isCase||!!page; $('hw').hidden=shelf.hidden; if(!shelf.hidden&&page!==lastPage) $('hw').scrollTop=0; lastPage=page; $('case').hidden=!isCase; PAGES.forEach(p=>$(p).hidden=p!==page); $('home').hidden=!(isCase||page);

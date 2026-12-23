@@ -1175,3 +1175,16 @@ ocr delegate preview: 7 files reviewable (assets/doc.css, enclosure-3.html, reco
 
 测试：两只票在总站里选中后点“试玩”，框里分别读到 NearU 首页和 FairShare 页面的文字；`sim_check.py` 重跑无报错；11 个宽度 × 2 种语言无横向溢出。
 没验证：线上；真手机；Safari 和 Firefox。
+
+## 2026-12-22 then-again：唱片机、翻盖手机模型加细节；内容再加一段；来源核对（v=41）
+
+模型（`o/models.js`）：唱片机机身和面板改圆角，加四只脚、唱臂托架、调速推杆、45 转适配器、转盘垫纹、唱臂万向环和配重环、唱头壳；翻盖手机加屏幕边框、外屏窗和镀边、摄像头环、铰链盖、下巴、麦克风孔、充电口、侧键。无品牌字样。
+内容（`o/story.js`、`o/story.css`）：图库后加 `.stat` 一段，把每个物件已有的 `n`（一个大数字和一句说明，来源是该页 Note 1）放大居中；对比表每个物件加一行，用的都是页内已有脚注的事实。
+
+来源核对（WebFetch 逐页打开）：Wikipedia 的 NES、Disposable camera、Happy Days、LP record、Polaroid SX-70、Polaroid B.V.、Walkman，以及 Statista、SCMP 共 9 条能打开，内容与页面写法一致。查出三处并已改：
+- 随身听：Wikipedia 写卡带机共约 2.2 亿台，页面原写 “about 200 million”，已改成 220。
+- 游戏机：1985 年 10 月只是纽约试销，全美是 1986 年，原句 “In 1985 it went on sale in North America” 已改写。
+- Fortune 链接原用了搜索结果里的 dc.fortune.com 跳转地址，已换成 fortune.com 的正式地址；这一条换完后没有再打开确认。
+其余来源（D23、Yesterland、Museum of Flight、HistoryLink、Fujifilm、GSMArena、Irish Times、MTV、Time、Disposable America、Wisconsin 101）取自搜索结果摘要，没有逐页打开。
+
+审查（ocr delegate preview）：未发现问题。测试：shell.py 通过；9 页 × 3 个宽度无报错、无横向溢出，大数字不溢出，对比表都是 4 行；唱片机和翻盖手机页实时 3D 截图正常、控制台无报错。
