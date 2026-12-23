@@ -71,6 +71,7 @@ th .ar{display:inline-block;width:.9em;color:var(--dim)}
 .no{color:var(--dim);min-width:0;padding-right:2px}
 td.nm,th.nmh{min-width:96px}
 td.nm{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:720px) and (max-width:1599px){td.nm{max-width:104px}}
 tbody tr{cursor:pointer}
 tbody tr:hover td{background:#0a1040}
 tbody tr.sel td{background:var(--sel)}
@@ -321,6 +322,7 @@ body.sec #feed{flex:1 1 76px}
   const FEE = 0.0003;                // commission, both sides
   const TAX = 0.0005;                // stamp duty, sells only
   const BARS_MAX = 120;
+  const DWELL = 120;                 // ticks in the Try tab that count as one more stretch of use, 30 real seconds
   const IPO_LOTS = 10;               // lots a winning subscription gets at the issue price
   const PULL = 30;                   // how hard traders lean toward fair value
   const NEWS_MIN = 0.03, NEWS_SPAN = 0.025;
@@ -346,7 +348,8 @@ body.sec #feed{flex:1 1 76px}
         { zh: '累计完成约 5 万次，数字来自产品自身统计', en: 'About 50,000 completions, by the product\'s own count' },
         { zh: '从访问到完成每一步都有埋点', en: 'Every step from visit to completion is logged' }
       ] },
-    { code: '000003', zh: '港塔圣诞树', en: 'Port Tower Tree', py: 'gtsds', cat: 'play', url: 'tower/', play: 'tower/',
+    { code: '000003', zh: '港塔圣诞树', en: 'Port Tower Tree', py: 'gtsds', cat: 'play', url: 'tower/', play: 'tower/', hook: 'tower',
+      rzh: '塔每亮一步涨一截，六步全亮涨停', ren: 'Each lit step lifts it. All six send it limit up',
       dzh: '用手势点亮港塔上的圣诞树。要开摄像头。', den: 'Light the Christmas tree on a harbor tower with your hand. Needs a camera.',
       news: [
         { zh: '六个手势一步步点亮整座塔', en: 'Six hand gestures light the tower step by step' },
@@ -362,9 +365,11 @@ body.sec #feed{flex:1 1 76px}
         { zh: '政策变化分成 9 类', en: 'Policy changes are sorted into 9 types' },
         { zh: '用内容哈希区分实质修改和格式变动', en: 'A content hash separates material edits from cosmetic ones' }
       ] },
-    { code: '000005', zh: 'FuelWorth', en: 'FuelWorth', py: 'fuelworth', cat: 'tool', url: 'fuelworth/', play: 'fuelworth/',
+    { code: '000005', zh: 'FuelWorth', en: 'FuelWorth', py: 'fuelworth', cat: 'tool', url: 'fuelworth/', play: 'fuelworth/', hook: 'fuelworth',
+      rzh: '算出值得去就涨，不值得去就跌', ren: 'A worth-it verdict lifts it. A not-worth-it one drops it',
       dzh: '绕路去更便宜的油站，真的划算吗？iOS 应用的网页版。', den: 'Is the detour worth the savings? The web version of an iOS app.',
       news: [
+        { d: '2026.12.22', zh: '网页版上线', en: 'Web version goes live' },
         { zh: '填两家油站的油价、加油量、绕路里程和油耗，算出净节省', en: 'Two station prices, fuel amount, detour miles and MPG give the net saving' },
         { zh: '净节省超过 0.5 美元才算值得去', en: 'A trip counts as worth it only above $0.50 net' },
         { zh: '差额不到 1 美元时会提醒绕路可能不值得', en: 'Under $1 of savings it warns the detour may not be worthwhile' },
@@ -374,6 +379,11 @@ body.sec #feed{flex:1 1 76px}
     { code: '000007', zh: '3D选座', en: 'Seat Picker', py: '3dxz', cat: 'play', pending: true },
     { code: '000008', zh: '明略', en: 'Minglue', py: 'ml', cat: 'play', pending: true },
     { code: '000009', zh: '取景课', en: 'Shotwise', py: 'qjk', cat: 'tool', pending: true },
+    { code: '000010', zh: 'NearU', en: 'NearU', py: 'nearu', cat: 'tool', pending: true },
+    { code: '000011', zh: 'HoverLingua', en: 'HoverLingua', py: 'hoverlingua', cat: 'tool', pending: true },
+    { code: '000012', zh: '法律突破口', en: 'Legal Breakthrough', py: 'flttk', cat: 'tool', pending: true },
+    { code: '000013', zh: 'vibecut', en: 'vibecut', py: 'vibecut', cat: 'tool', pending: true },
+    { code: '000014', zh: 'ml-sharp 工具', en: 'ml-sharp studio', py: 'mlsharp', cat: 'tool', pending: true },
     { code: '300001', board: 'cz', zh: '个人问题', en: '个人问题', py: 'grwt', url: 'desk/',
       dzh: '长片剧本，以写作合作者的身份参与。', den: 'A feature screenplay. Writing collaborator.',
       news: [{ zh: '长片剧本，以写作合作者的身份参与', en: 'A feature screenplay, joined as writing collaborator' }] },
@@ -497,8 +507,8 @@ body.sec #feed{flex:1 1 76px}
       open: '今开', high: '最高', low: '最低', prev: '昨收', pending: '待上市', sub: '申购', lot: '配号',
       up: '涨停', down: '跌停', outer: '外盘', inner: '内盘', wb: '委比', wc: '委差',
       ts: '分时', kl: '日K', tryit: '试玩', avg: '均价', trades: '逐笔成交', news: '公告', exch: '交易所', rules: '模拟盘交易规则',
-      rule: ['1. 一个交易日三分钟，起始资金 10 万元', '2. 点一只票，填手数，买入或卖出，当天买的当天能卖', '3. 公告一出，这只票先涨一波再回落', '4. 点“试玩”或“打开”去看作品，就能提前看到这只票的下一条公告', '5. 15:00 收盘出交割单，看收益有没有跑赢综指'],
-      memo: '调研纪要', soon: '待公告', listed: '上市', tails: '中签尾号', won: '中签，获配', lost: '未中签', bought: '买入', sold: '卖出', lots: '手',
+      rule: ['1. 一个交易日三分钟，起始资金 10 万元', '2. 点一只票，填手数，买入或卖出，当天买的当天能卖', '3. 公告一出，这只票先涨一波再回落', '4. 在“试玩”里用作品，这只票跟着你做的事涨跌，规则写在图上方', '5. 点“试玩”或“打开”，还能提前看到这只票的下一条公告', '6. 15:00 收盘出交割单，看收益有没有跑赢综指'],
+      memo: '调研纪要', soon: '待公告', moved: '异动', dwell: '试玩中', opened: '被打开一次', dwellRule: '试玩里每停留半分钟涨一点', listed: '上市', tails: '中签尾号', won: '中签，获配', lost: '未中签', bought: '买入', sold: '卖出', lots: '手',
       avail: '可用', hold: '持仓', can: '可买', allin: '全仓', buy: '买入', sell: '卖出', go: '打开', back: '返回',
       idx: '综指', eqy: '资产', pnl: '今日盈亏', mode: '模拟盘', day: function (n) { return '第 ' + n + ' 日'; },
       lang: 'EN', list: '行情报价', minus: '减一手', plus: '加一手', qty: '手数',
@@ -513,8 +523,8 @@ body.sec #feed{flex:1 1 76px}
       open: 'Open', high: 'High', low: 'Low', prev: 'Prev', pending: 'Pending', sub: 'Subscribe', lot: 'No.',
       up: 'Limit up', down: 'Limit dn', outer: 'Buy vol', inner: 'Sell vol', wb: 'Ratio', wc: 'Diff',
       ts: 'Intraday', kl: 'Daily', tryit: 'Try', avg: 'Avg', trades: 'Time and sales', news: 'News', exch: 'Exchange', rules: 'Paper trading rules',
-      rule: ['1. One trading day runs three minutes. You start with 100,000.', '2. Pick a stock, set the lots, then buy or sell. You can sell what you bought today.', '3. When news comes out, that stock jumps and then gives most of it back.', '4. Press Try or Visit to see the work. You then get its next news early.', '5. At 15:00 a settlement slip shows your return against the index.'],
-      memo: 'Visit note', soon: 'upcoming', listed: 'listed', tails: 'Winning last digits', won: 'won', lost: 'did not win', bought: 'Bought', sold: 'Sold', lots: 'lots',
+      rule: ['1. One trading day runs three minutes. You start with 100,000.', '2. Pick a stock, set the lots, then buy or sell. You can sell what you bought today.', '3. When news comes out, that stock jumps and then gives most of it back.', '4. Use a work in Try and its stock moves with what you do. The rule is shown above the chart.', '5. Try or Visit also shows you that stock’s next news early.', '6. At 15:00 a settlement slip shows your return against the index.'],
+      memo: 'Visit note', soon: 'upcoming', moved: 'Move', dwell: 'In use', opened: 'Opened once', dwellRule: 'Each half minute in Try nudges it up', listed: 'listed', tails: 'Winning last digits', won: 'won', lost: 'did not win', bought: 'Bought', sold: 'Sold', lots: 'lots',
       avail: 'Cash', hold: 'Held', can: 'Max', allin: 'All', buy: 'Buy', sell: 'Sell', go: 'Visit', back: 'Back',
       idx: 'Index', eqy: 'Equity', pnl: 'Day P&L', mode: 'Paper trading', day: function (n) { return 'Day ' + n; },
       lang: '中文', list: 'Quotes', minus: 'One lot less', plus: 'One lot more', qty: 'Lots',
@@ -713,6 +723,10 @@ body.sec #feed{flex:1 1 76px}
       S.rush--;
       for (let j = 0; j < 3; j++) sweep(S, 'B', 4 + Math.floor(Math.random() * 14), 3);
     }
+    if (S.dump > 0) {
+      S.dump--;
+      for (let j = 0; j < 3; j++) sweep(S, 'S', 4 + Math.floor(Math.random() * 14), 3);
+    }
     let k = Math.min(7, poisson(0.85 * U * S.act));
     while (k-- > 0) {
       const r = Math.random();
@@ -761,7 +775,7 @@ body.sec #feed{flex:1 1 76px}
       const prev = sim.closes[b.code];
       const S = { code: b.code, prev: prev, up: limit(prev, 11), down: limit(prev, 9), last: prev,
         open: null, high: null, low: null, vol: 0, amt: 0, outer: 0, inner: 0, size: null, dir: null,
-        bids: new Map(), asks: new Map(), tape: [], mins: [], mom: 0, act: 1.8, fade: 0, rush: 0, mid: prev, shown: prev };
+        bids: new Map(), asks: new Map(), tape: [], mins: [], mom: 0, act: 1.8, fade: 0, rush: 0, dump: 0, nudges: 0, opened: false, maxed: false, mid: prev, shown: prev };
       S.F = clamp(sim.fair[b.code] * (1 + gauss() * 0.004), S.down, S.up);
       const c = Math.round((prev + S.F) / 2);
       for (let d = 1; d <= 6; d++) {
@@ -890,6 +904,53 @@ body.sec #feed{flex:1 1 76px}
     M.feed.unshift({ type: 'memo', k: M.tick, code: code, i: n.i });
     M.feedV++;
   }
+  /* ---------- what happens inside a work moves its stock ---------- */
+  const ACT = {
+    fuelworth: function (d) {
+      const zh = { worth: '值得去', even: '刚好打平', not: '不值得去' }, en = { worth: 'worth it', even: 'break even', not: 'not worth it' };
+      if (d.ev !== 'verdict' || !Object.prototype.hasOwnProperty.call(zh, d.rec)) return null;
+      return { u: d.rec === 'worth' ? 0.012 : d.rec === 'not' ? -0.012 : 0, zh: '试算结论 ' + zh[d.rec], en: 'Verdict, ' + en[d.rec] };
+    },
+    tower: function (d) {
+      if (d.ev !== 'step' || !Number.isInteger(d.n) || d.n < 1 || d.n > 6) return null;
+      return d.n === 6 ? { u: 1, zh: '整座塔点亮 6/6', en: 'Tower fully lit, 6 of 6' } : { u: 0.01, zh: '点亮进度 ' + d.n + '/6', en: 'Lit ' + d.n + ' of 6' };
+    }
+  };
+  function nudge(code, u, zh, en) {
+    if (!M || M.done) return;
+    const S = M.s[code];
+    if (!S) return;
+    if (u >= 1 && S.maxed) u = 0.01;                          // a stock is sent to its limit only once a day
+    const eff = u >= 1 ? 1 : u * Math.pow(0.75, S.nudges);   // the same move matters less each time it repeats in a day
+    S.nudges++;
+    if (eff >= 1) { S.maxed = true; S.fade += (S.up / S.F - 1) * FADE_SHARE; S.F = S.up; S.rush = RUSH * 2; }
+    else if (eff !== 0) {
+      S.F = clamp(S.F * (1 + eff), S.down, S.up);
+      S.fade += eff * FADE_SHARE;
+      if (eff > 0) S.rush = Math.max(S.rush, 3); else S.dump = Math.max(S.dump, 3);
+    }
+    S.act = Math.max(S.act, 2.6);
+    M.feed.unshift({ type: 'act', k: M.tick, code: code, dir: eff > 0 ? 'up' : eff < 0 ? 'dn' : 'eq', zh: zh, en: en });
+    M.feedV++;
+  }
+  function opened(code) {
+    if (!M || M.done || !M.s[code] || M.s[code].opened) return;
+    M.s[code].opened = true;
+    nudge(code, 0.005, T.zh.opened, T.en.opened);
+  }
+  window.addEventListener('message', function (e) {
+    if (e.origin !== location.origin || !stage || e.source !== stage.node.contentWindow) return;
+    const d = e.data, b = byCode(stage.code);
+    if (!d || typeof d !== 'object' || d.luca !== 'work' || !b.hook || d.work !== b.hook) return;
+    const a = ACT[b.hook](d);
+    const now = Date.now();
+    if (!a || now - (stage.last || 0) < 600) return;
+    stage.last = now;
+    nudge(stage.code, a.u, a.zh, a.en);
+    paint(true);
+  });
+  function newsText(b, i) { const n = b.news[i]; return (n.d ? n.d + ' ' : '') + n[lang]; }
+
   function subscribe(code) {
     if (sim.ipo[code]) return;
     sim.ipo[code] = 10000000 + Math.floor(Math.random() * 90000000);
@@ -1093,7 +1154,7 @@ body.sec #feed{flex:1 1 76px}
       hd.appendChild(el('span', 'dim', b.code));
       const go = el('a', 'go', t.go);
       go.href = b.url; go.target = '_blank'; go.rel = 'noopener';
-      go.addEventListener('click', function () { research(b.code); });
+      go.addEventListener('click', function () { research(b.code); opened(b.code); });
       hd.appendChild(go);
       $('#desc').textContent = lang === 'zh' ? b.dzh : b.den;
 
@@ -1354,7 +1415,7 @@ body.sec #feed{flex:1 1 76px}
     ab.appendChild(document.createTextNode('  ' + t.pnl + ' '));
     ab.appendChild(el('b', tone(pnl, 0), (pnl > 0 ? '+' : '') + yuan(pnl)));
     const lastNews = M.feed.filter(function (x) { return x.type === 'news'; })[0];
-    put($('#tick'), lastNews ? clockOf(lastNews.k) + ' ' + nameOf(byCode(lastNews.code)) + ' ' + byCode(lastNews.code).news[lastNews.i][lang] : '');
+    put($('#tick'), lastNews ? clockOf(lastNews.k) + ' ' + nameOf(byCode(lastNews.code)) + ' ' + newsText(byCode(lastNews.code), lastNews.i) : '');
 
     if (feedDrawn !== M.feedV) drawFeed();
 
@@ -1425,15 +1486,18 @@ body.sec #feed{flex:1 1 76px}
       if (x.type === 'fill') {
         btn.appendChild(el('span', x.side === 'B' ? 'up' : 'dn', x.side === 'B' ? t.bought : t.sold));
         btn.appendChild(el('span', 'tx', nameOf(b) + '  ' + x.n + ' ' + t.lots + '  ' + money(x.p)));
+      } else if (x.type === 'act') {
+        btn.appendChild(el('span', 'tg ' + x.dir, t.moved));
+        btn.appendChild(el('span', 'tx', nameOf(b) + '  ' + x[lang]));
       } else if (x.type === 'ipo') {
         btn.appendChild(el('span', 'tg', t.exch));
         btn.appendChild(el('span', 'tx', nameOf(b) + ' ' + t.listed + '  ' + t.tails + ' ' + x.tails.join(' ') + '  ' + t.lot + ' ' + x.lot + ' ' + (x.win ? t.won + ' ' + x.n + ' ' + t.lots : t.lost)));
       } else if (x.type === 'memo') {
         btn.appendChild(el('span', 'tg', t.memo));
-        btn.appendChild(el('span', 'tx', nameOf(b) + '  ' + t.soon + '  ' + b.news[x.i][lang]));
+        btn.appendChild(el('span', 'tx', nameOf(b) + '  ' + t.soon + '  ' + newsText(b, x.i)));
       } else {
         btn.appendChild(el('span', 'nm', nameOf(b)));
-        btn.appendChild(el('span', 'tx', b.news[x.i][lang]));
+        btn.appendChild(el('span', 'tx', newsText(b, x.i)));
       }
       btn.addEventListener('click', function () { choose(x.code); });
       li.appendChild(btn);
@@ -1577,8 +1641,8 @@ body.sec #feed{flex:1 1 76px}
         cb.appendChild(node);
         stage = { code: b.code, node: node, day: null };
       }
-      if (stage.day !== M) { stage.day = M; research(b.code); }
-      put(R.avg, '');
+      if (stage.day !== M) { stage.day = M; stage.ticks = 0; stage.dwell = 0; research(b.code); }
+      put(R.avg, lang === 'zh' ? (b.rzh || T.zh.dwellRule) : (b.ren || T.en.dwellRule));
       return;
     }
     const S = M.s[b.code];
@@ -1794,6 +1858,14 @@ body.sec #feed{flex:1 1 76px}
   setInterval(function () {
     if (!M || M.done || document.hidden) return;
     for (let i = 0; i < perCall && !M.done; i++) step();
+    if (stage && !M.done && !byCode(stage.code).hook) {
+      stage.ticks = (stage.ticks || 0) + perCall;
+      if (stage.ticks >= DWELL) {
+        stage.ticks = 0;
+        stage.dwell = (stage.dwell || 0) + 1;
+        if (stage.dwell <= 5) nudge(stage.code, 0.003, T.zh.dwell, T.en.dwell);
+      }
+    }
     paint(false);
   }, period);
 

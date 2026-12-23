@@ -363,6 +363,15 @@ const BOXES = GSPEC.map(([w, h, d]) => boxCloud(w, h, d));
 let T = 0, prevT = 0, mode = 'idle', stage = 0, clockNow = 0, rotExtra = 0, rotVel = 0, paused = false, ignoreUntil = 0;
 const STAGE_END = [1.5, 5.6, 6.25, 9.25, 10.8, 1e9];
 const holdAt = () => stage ? STAGE_END[stage - 1] : 0;
+/* 嵌在本站行情页里播放时，把点亮到第几步告诉外层页面 */
+let toldStep = 0;
+function tellStep() {
+  if (window.parent === window) return;
+  let n = T > 0.05 ? 1 : 0;
+  for (let i = 0; i < 5; i++) if (T >= STAGE_END[i]) n = i + 2;
+  if (n > toldStep) { try { window.parent.postMessage({ luca: 'work', work: 'tower', ev: 'step', n: n }, location.origin); } catch (e) {} }
+  toldStep = n;
+}
 const growF = t => easeIO(clamp((t - 2.1) / 4.35)) * 1.12;
 const tilt = () => 0.17 * AR, gtilt = () => 0.28 * AR;
 const WHITE = col('rgb(255,255,255)'), WARM = col('hsl(44,60%,92%)');
@@ -1475,7 +1484,7 @@ function loop(now) {
   if (!paused) {
     clockNow += dt;
     if (rotVel > 0.01) { rotExtra += rotVel * dt; rotVel *= Math.pow(0.12, dt); }
-    prevT = T;
+    tellStep(); prevT = T;
     if (mode === 'auto') { T += dt * 0.55; } else if (mode === 'hand') { if (G.pending && performance.now() - G.pendingAt < 2000 && openStage(G.pending)) G.pending = 0; T = Math.min(T + dt, holdAt()); }
     playCues(prevT, T); if (prevT < 5.95 && T >= 5.95) announce();
     if (performance.now() - G.snowSeen < 1200 && G.snowRate > 0.15) for (let k = 0; k < Math.min(4, G.snowRate * 1.5); k++) extraSnow.push({ x: G.snowX + (Math.random() - 0.5) * 16, y: G.snowY + Math.random() * 2, v: rows * (0.08 + Math.random() * 0.1) });

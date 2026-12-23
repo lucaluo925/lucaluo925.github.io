@@ -271,8 +271,23 @@ h2{margin:0 0 6px 16px;font-size:13px;font-weight:400;color:var(--second)}
     /* where net savings reach zero: the same formula solved for the extra miles */
     line(t.breakEven, r.fuelSavings > 0 ? (r.fuelSavings * v.mpg / v.far).toFixed(1) + t.miUnit : '--', '');
 
+    tell(r.rec);
     const smart = v.far >= v.near ? t.notCheaper : (r.netSavings > 0 && r.netSavings < 1 ? t.underOne : null);
     if (smart) note($('smart'), smart); else $('smart').hidden = true;
+  }
+
+  /* When this page is played inside the site's terminal, each new verdict is passed up to it. */
+  let told = null, tellTimer = 0;
+  function tell(rec) {
+    if (window.parent === window) return;
+    const key = FIELDS.map(function (k) { return $(k).value; }).join('|');
+    if (told === null) { told = key; return; }     // the values the page opens with are not a verdict anyone asked for
+    clearTimeout(tellTimer);
+    tellTimer = setTimeout(function () {
+      if (key === told) return;
+      told = key;
+      try { window.parent.postMessage({ luca: 'work', work: 'fuelworth', ev: 'verdict', rec: rec }, location.origin); } catch (e) { /* not embedded on this site */ }
+    }, 700);
   }
 
   function fill(i) {
