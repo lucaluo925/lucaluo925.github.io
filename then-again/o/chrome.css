@@ -150,3 +150,4 @@ html:root{--gut:max(clamp(18px,6.25vw,84px),calc(50% - 600px))}
 html:not(.embed) .lnav{top:44px}
 @media (min-width:735px){ .kcard{height:680px} }
 footer.site,footer.site span{color:rgba(0,0,0,.56)!important}
+footer.site{max-width:980px;margin-left:auto!important;margin-right:auto!important;width:calc(100% - 44px);box-sizing:border-box}
