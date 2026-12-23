@@ -1323,3 +1323,20 @@ NearU 仓库那边的改动记在它自己的 `docs/CODE_REVIEW.md`（`/api/item
 
 单页：WebGL 起得来，从航拍点到座位出票根、全屏看实拍、确认、提示语；来源面板 10 条，每条两个链接；10 张图都能加载；390 宽无横向溢出。总站里：000007 在列表里有价格，试玩框里选定一个座位后出现“异动 3D选座 选定一个座位”并上涨。旧的六个脚本重跑无新报错。
 没验证：真手机上的拖动手感；Safari 和 Firefox；线上。
+## 2026-12-22 then-again：五个物件的图库各加一张授权照片（v=46）
+
+新增图片（Wikimedia Commons，逐张看过，画面里都没有人）：
+- `img/x-console-famicom.webp`：Nintendo-Famicom-Console-Set-FL.jpg，Evan-Amos，Public domain
+- `img/x-record-lp.webp`：12in-Vinyl-LP-Record-Angle.jpg，Evan-Amos，Public domain
+- `img/x-instant-sx70.webp`：Polaroid SX-70.jpg，Cburnett，CC BY-SA 3.0
+- `img/x-flip-v3i.webp`：Motorola RAZR V3i 01.JPG，OptoScalpel，Public domain
+- `img/x-walkman-cassette.webp`：Compactcassette.jpg，Thegreenj，CC BY-SA 3.0
+作者和授权取自 Commons API 的 extmetadata。图片只缩到 1600px 并转 webp，没有别的改动。每张在幻灯上和页底 “Sources and picture credits” 里都有作者、授权和原文件链接。
+
+`o/story.js`：`extra` 每项多了三个可选字段（一句说明、脚注号、是否整张显示）；模板相应输出说明和脚注。说明里的事实（Famicom 1983、LP 每面约 23 分钟、SX-70 1972）都指向该页已有的 Wikipedia 来源。翻盖手机那张照片是 V3i，说明里写明是后来的版本，没有当成 2004 年那台。
+`o/story.css`：`.sc.pfit` 白底整张显示。
+另：视频那张幻灯的停留时间改成按片长写死（随身听 9.6 秒、拍立得 5.4 秒、其余 6.4 秒），解决上一条记的“随身听 7 秒翻走”。
+
+审查（ocr delegate preview）：未发现问题。
+测试：shell.py 通过；9 页 × 2 个宽度无报错、无横向溢出、无加载失败，幻灯和年份段的脚注号都在 Notes 条数以内；五张新幻灯截图看过；随身听视频那张的停留时间实测为 9600ms。
+没做成：还想加的 NES 卡带图（NES-Cartridge.jpg，Evan-Amos，Public domain）下载时被 Commons 限流（429），没拿到。相机、Tomorrowland、电视、飞行汽车四页这次没有加图：Commons 搜索接口同样被限流，没法查到确认无人且授权清楚的文件。

@@ -398,3 +398,6 @@ h2{font-weight:600;font-size:clamp(32px,4vw,56px);line-height:1.07;letter-spacin
 /* the motion slide: a rendered clip of the object, filling the picture area */
 .sc.mot .ph{background:#eceef2!important;position:relative}.sc.mot .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .sc.mot.fit .ph{background:linear-gradient(#fbfbfd 0,#f2f3f6 62%,#e9ebef 63%,#dfe2e8)!important}.sc.mot.fit .ph video{object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+
+/* product shots on a white ground are shown whole */
+.sc.pfit .ph{background:#fff!important}.sc.pfit .ph img{object-fit:contain!important;padding:18px 0;box-sizing:border-box}
