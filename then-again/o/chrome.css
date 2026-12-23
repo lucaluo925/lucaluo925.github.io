@@ -145,3 +145,6 @@ footer.site{color:rgba(0,0,0,.56)!important}
 
 /* text column 87.5% of the window as on Apple's pages, still capped at 1200 */
 html:root{--gut:max(clamp(18px,6.25vw,84px),calc(50% - 600px))}
+
+.topbar{height:44px!important}
+html:not(.embed) .lnav{top:44px}
