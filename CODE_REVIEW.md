@@ -889,3 +889,7 @@ ocr delegate preview: 7 files reviewable (assets/doc.css, enclosure-3.html, reco
 
 测试：15 个地址 × 3 个宽度（1345、1024、390）无 JS 报错、无横向溢出；首页三张大图逐张截图；`shell.py` 通过。
 没验证：线上；真手机；Safari。
+
+## 2026-12-22 then-again 补：子页面的缓存版本号漏升
+
+上一条提交改了 `o/story.css` 和 `o/chrome.css`，但九个物件页入口、`darkroom/index.html`、`story.js`、`dr.js` 里的 `?v=` 还停在 26（升版本的命令当时找的是 27，一个都没匹配到，输出了 “no input files” 我没处理）。结果是已经打开过 v=26 的浏览器不会重新下载这两份样式。现已统一升到 30。以后升版本号后要核对一次各文件里实际出现的版本。
