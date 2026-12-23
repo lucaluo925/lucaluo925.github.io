@@ -139,3 +139,6 @@ html:not(.embed) .lnav{top:48px}
 /* legal row at the foot of every page, as Apple sets it: small grey type, a hairline above, one link on the right */
 footer.site,.hfoot{display:flex!important;justify-content:space-between;align-items:center;gap:16px;margin:clamp(40px,8vh,90px) var(--gut) 0;padding:17px 0 21px!important;border-top:1px solid var(--hair);background:transparent!important;font:400 12px/1.33 var(--body)!important;color:var(--grey)!important}
 footer.site a,.hfoot a{color:#424245;text-decoration:none}footer.site a:hover,.hfoot a:hover{text-decoration:underline}
+.kh h2{font:600 clamp(34px,4.8vw,64px)/1.0625 var(--display);letter-spacing:-.009em;text-align:center}
+.kcard{padding:32px 32px 0}.kcard small{font:600 17px/1.235 var(--body);letter-spacing:-.022em}.kcard>b{font:600 28px/1.143 var(--display);letter-spacing:.007em}.kmore{left:32px;right:32px}
+footer.site{color:rgba(0,0,0,.56)!important}
