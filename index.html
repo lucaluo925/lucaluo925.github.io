@@ -376,12 +376,14 @@ body.sec #feed{flex:1 1 76px}
         { zh: '只是估算，没有计入时间和车辆磨损', en: 'Estimates only, time and vehicle wear are not costed' }
       ] },
     { code: '000006', zh: 'FairShare', en: 'FairShare', py: 'fairshare', cat: 'tool',
-      url: 'https://fairdivisionlab-fd6majrlizgnvoa3y5fnui.streamlit.app/', play: 'https://fairdivisionlab-fd6majrlizgnvoa3y5fnui.streamlit.app/?embed=true',
+      url: 'fairshare/', play: 'fairshare/', hook: 'fairshare',
+      rzh: '算出一次分房结果就涨', ren: 'Each solved allocation lifts it',
       dzh: '合租分房。房租固定，每个人对房间的估值不同，算出谁住哪间、谁补谁多少。', den: 'Room allocation for roommates. Rents are fixed and valuations differ. It works out who gets which room and who pays whom.',
       news: [
+        { d: '2026.12.22', zh: '网页版上线', en: 'Web version goes live' },
         { zh: '每个人给每间房报一个愿意出的价', en: 'Each person bids what every room is worth to them' },
-        { zh: '用匈牙利算法找总估值最高的分法', en: 'The Hungarian algorithm finds the assignment with the highest total value' },
-        { zh: '用 SLSQP 算一组接近无嫉妒的价格', en: 'SLSQP computes prices that approximate envy-freeness' },
+        { zh: '先找总估值最高的分法', en: 'First comes the assignment with the highest total value' },
+        { zh: '再定一组无嫉妒的价格，尽量靠近均摊', en: 'Then envy-free prices, kept as close to an even split as they can be' },
         { zh: '补偿是零和的，有人多付就有人少付', en: 'Side payments are zero-sum' },
         { zh: '有两种模式，总预算动态分摊，或固定房价加补偿参考', en: 'Two modes, splitting a total budget or fixed rents with suggested compensation' }
       ] },
@@ -812,7 +814,7 @@ body.sec #feed{flex:1 1 76px}
         do { m = 12 + Math.floor(Math.random() * 212); tries++; }
         while (tries < 40 && used.some(function (x) { return Math.abs(x - m) < 9; }));
         used.push(m);
-        news.push({ m: m, code: b.code, i: (sim.ni[b.code] + j) % b.news.length, u: NEWS_MIN + Math.random() * NEWS_SPAN, fired: false, leaked: false });
+        news.push({ m: m, code: b.code, i: (sim.ni[b.code] + j) % b.news.length, u: b.news[(sim.ni[b.code] + j) % b.news.length].u || NEWS_MIN + Math.random() * NEWS_SPAN, fired: false, leaked: false });
       }
       sim.ni[b.code] = (sim.ni[b.code] + count) % b.news.length;
     });
@@ -821,6 +823,7 @@ body.sec #feed{flex:1 1 76px}
     M.eq0 = equity();
     M.idx0 = indexOf(true);
     feedDrawn = -1;
+    nearuNews();
   }
   function indexOf(prev) {
     let sum = 0;
@@ -931,6 +934,10 @@ body.sec #feed{flex:1 1 76px}
     tower: function (d) {
       if (d.ev !== 'step' || !Number.isInteger(d.n) || d.n < 1 || d.n > 6) return null;
       return d.n === 6 ? { u: 1, zh: '整座塔点亮 6/6', en: 'Tower fully lit, 6 of 6' } : { u: 0.01, zh: '点亮进度 ' + d.n + '/6', en: 'Lit ' + d.n + ' of 6' };
+    },
+    fairshare: function (d) {
+      if (d.ev !== 'solved' || !Number.isInteger(d.n) || d.n < 2 || d.n > 4) return null;
+      return { u: 0.012, zh: '算出 ' + d.n + ' 人的分房结果', en: 'Rooms and rents solved for ' + d.n };
     }
   };
   function nudge(code, u, zh, en) {
@@ -967,6 +974,47 @@ body.sec #feed{flex:1 1 76px}
     paint(true);
   });
   function newsText(b, i) { const n = b.news[i]; return (n.d ? n.d + ' ' : '') + n[lang]; }
+
+  /* ---------- NearU reports its own number ---------- */
+  // The count is the one its front page shows: approved events starting within the next seven days.
+  // It arrives as a dated announcement, and the more events there are this week the further the stock moves.
+  let nearuLine = -1, nearuSaid = false;
+  function nearuNews() {
+    const b = byCode('000010');
+    if (nearuSaid || nearuLine < 0 || !M || M.done || !M.s[b.code]) return;    // if it arrives after the close it waits for the next open
+    const S = M.s[b.code], u = b.news[nearuLine].u;
+    nearuSaid = true;
+    S.F = clamp(S.F * (1 + u), S.down, S.up);
+    S.fade += u * FADE_SHARE;
+    S.act = 3.2;
+    S.rush = RUSH;
+    M.feed.unshift({ type: 'news', k: M.tick, code: b.code, i: nearuLine });
+    M.feedV++;
+  }
+  function nearuAsk() {
+    if (!window.fetch || !window.AbortController) return;
+    const stop = new AbortController();
+    const timer = setTimeout(function () { stop.abort(); }, 8000);
+    fetch('https://davis-explorer.vercel.app/api/items?category=events&time=this-week', { signal: stop.signal, credentials: 'omit', referrerPolicy: 'no-referrer' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rows) {
+        clearTimeout(timer);
+        if (!Array.isArray(rows) || nearuLine >= 0) return;
+        const now = Date.now(), end = now + 7 * 864e5;
+        const n = rows.filter(function (x) { const t = x && Date.parse(x.start_time); return t >= now && t <= end; }).length;
+        if (!n) return;
+        const shown = n >= 50 ? Math.floor(n / 10) * 10 + '+' : String(n);      // its own rounding
+        const day = new Date();
+        const two = function (x) { return (x < 10 ? '0' : '') + x; };
+        const b = byCode('000010');
+        nearuLine = b.news.length;
+        b.news.push({ d: day.getFullYear() + '.' + two(day.getMonth() + 1) + '.' + two(day.getDate()), u: Math.min(n, 50) * 0.001,
+          zh: '本周 ' + shown + ' 场活动', en: shown + (n === 1 ? ' event this week' : ' events this week') });
+        nearuNews();
+        paint(true);
+      })
+      .catch(function () { clearTimeout(timer); });                              // the board runs the same without it
+  }
 
   function subscribe(code) {
     if (sim.ipo[code]) return;
@@ -1904,7 +1952,8 @@ body.sec #feed{flex:1 1 76px}
   newly.forEach(function (x) { M.feed.push({ type: 'ipo', k: 0, code: x.code, tails: x.tails, lot: x.lot, win: x.win, n: x.n }); M.feedV++; });
   build();
   if (wantGate) openGate();
-  if (new URLSearchParams(location.search).has('debug')) window.__board = { M: function () { return M; }, step: step, openDay: openDay, order: order, research: research };
+  nearuAsk();
+  if (new URLSearchParams(location.search).has('debug')) window.__board = { M: function () { return M; }, step: step, openDay: openDay, order: order, research: research, nearu: function () { return nearuLine; } };
 })();
 </script>
 </body>

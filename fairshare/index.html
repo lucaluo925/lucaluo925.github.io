@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>FairShare</title>
+<script>try{if(localStorage.getItem('luca.lang')==='zh')document.documentElement.setAttribute('data-lang','zh')}catch(e){}</script>
+<style>
+/* Three colours only. Indigo is the sheet, white draws the walls and the words, orange marks the one figure to act on. */
+:root{
+  --base:#2E4980; --ink:#fff; --hot:#F3693A;
+  --dim:color-mix(in srgb,#fff 66%,var(--base));
+  --line:color-mix(in srgb,#fff 40%,var(--base));
+  --deep:color-mix(in srgb,var(--base) 52%,#000);
+}
+*{box-sizing:border-box}
+html{background:var(--base)}
+body{margin:0;color:var(--ink);font:16px/1.45 "DIN Alternate","Bahnschrift","Roboto Condensed","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:18px 18px 36px}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}
+.brand{font-size:21px;font-weight:700;letter-spacing:.02em;margin:0}
+.txt{background:none;border:0;padding:4px 0;color:var(--dim);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.txt:hover{color:#fff}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 14px;flex-wrap:wrap}
+.row > span{color:var(--dim)}
+.seg{display:inline-flex;border:1.5px solid #fff}
+.seg button{background:none;border:0;border-left:1.5px solid #fff;padding:7px 14px;cursor:pointer;min-width:44px}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--deep)}
+.num,.name{background:none;border:0;border-bottom:1.5px solid var(--line);border-radius:0;padding:5px 0;width:100%;min-width:0}
+.num:focus,.name:focus{border-bottom-color:#fff;outline:0}
+.num{text-align:right;-moz-appearance:textfield;appearance:textfield}
+.num::-webkit-outer-spin-button,.num::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.row .num{width:150px;font-size:20px}
+
+/* The flat, drawn as a plan. The gap lets the white behind show through as walls. */
+.plan{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:1.5px;background:#fff;border:1.5px solid #fff;margin:18px 0}
+.room{background:var(--base);padding:12px 10px 12px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0}
+.room small{display:block;color:var(--dim);font-size:13px}
+.room .name{font-size:15px}
+.who{font-size:17px;font-weight:700;overflow-wrap:anywhere}
+.rent{font-size:23px;font-weight:700;line-height:1.1}
+.hot{color:var(--hot)}
+.cap{color:var(--dim);font-size:14px;margin:0 0 -8px}
+h2{font-size:19px;margin:0 0 4px;font-weight:700}
+.step{color:var(--dim);margin:0 0 14px}
+.sum{display:flex;justify-content:space-between;gap:12px;margin:2px 0 16px;color:var(--dim)}
+.sum b{color:#fff;font-weight:400}
+.err{margin:0 0 12px;min-height:1.45em}
+.go{display:block;width:100%;background:var(--hot);color:var(--deep);border:0;padding:13px 16px;font-size:17px;font-weight:700;cursor:pointer}
+.go:hover{background:color-mix(in srgb,var(--hot) 88%,#fff)}
+.ghost{display:block;width:100%;background:none;border:1.5px solid #fff;padding:11px 16px;font-size:16px;cursor:pointer}
+.under{display:flex;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap}
+.field{margin:0 0 16px}
+.field span{display:block;color:var(--dim);font-size:14px}
+.field .name{font-size:19px}
+.inl{color:var(--dim);margin:14px 0 0;font-size:14px}
+.deal{border-top:1.5px solid var(--line);padding:12px 0}
+.deal:last-of-type{border-bottom:1.5px solid var(--line)}
+.deal p{display:flex;justify-content:space-between;gap:12px;margin:2px 0;color:var(--dim)}
+.deal p b{color:#fff;font-weight:400}
+.deal p:first-child{color:#fff;font-weight:700}
+.deal p .hot{font-weight:700}
+.note{color:var(--dim);font-size:14px;margin:12px 0 0}
+.wide{overflow-x:auto;margin:8px 0 22px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+caption{text-align:left;color:var(--dim);font-size:14px;padding:22px 0 8px}
+th,td{padding:7px 6px;text-align:right;border-top:1.5px solid var(--line);font-weight:400}
+th:first-child{text-align:left}
+thead th{color:var(--dim);border-top:0;font-size:13px;overflow-wrap:anywhere;vertical-align:bottom}
+td.own{background:#fff;color:var(--deep);font-weight:700}
+.foot{display:flex;gap:18px;margin-top:22px;font-size:14px}
+.foot a{color:var(--dim);text-underline-offset:3px}
+.foot a:hover{color:#fff}
+@media (max-width:459px){
+  .plan{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .plan .room:last-child:nth-child(odd){grid-column:span 2}
+  .room{min-height:96px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1 class="brand">FairShare</h1>
+    <button class="txt" id="lang" type="button"></button>
+  </div>
+  <main id="app"></main>
+  <div class="foot">
+    <a id="orig" href="https://fairdivisionlab-fd6majrlizgnvoa3y5fnui.streamlit.app/" target="_blank" rel="noopener"></a>
+    <a id="src" href="https://github.com/lucaluo925/fair-division-lab" target="_blank" rel="noopener"></a>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- the method, as in app_v2.py ---------- */
+  function dot(a, b) { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; }
+
+  // Every way to hand out the rooms; keep the one worth the most in total.
+  // With four people at most that is 24 ways, so no Hungarian algorithm is needed to get the same answer.
+  function assign(v) {
+    const n = v.length;
+    let best = null, bestSum = -Infinity;
+    (function walk(i, used, perm, sum) {
+      if (i === n) { if (sum > bestSum + 1e-9) { bestSum = sum; best = perm.slice(); } return; }
+      for (let j = 0; j < n; j++) {
+        if (used[j]) continue;
+        used[j] = true; perm[i] = j;
+        walk(i + 1, used, perm, sum + v[i][j]);
+        used[j] = false;
+      }
+    })(0, [], [], 0);
+    return best;
+  }
+
+  // The point nearest to c where every given row holds with equality.
+  function project(c, rows) {
+    const m = rows.length;
+    const A = rows.map(function (r) {
+      return rows.map(function (q) { return dot(r.a, q.a); }).concat(dot(r.a, c) - r.b);
+    });
+    for (let col = 0; col < m; col++) {
+      let piv = col;
+      for (let r = col + 1; r < m; r++) if (Math.abs(A[r][col]) > Math.abs(A[piv][col])) piv = r;
+      if (Math.abs(A[piv][col]) < 1e-10) return null;            // these rows say the same thing twice
+      const t = A[col]; A[col] = A[piv]; A[piv] = t;
+      for (let r = 0; r < m; r++) {
+        if (r === col) continue;
+        const f = A[r][col] / A[col][col];
+        for (let k = col; k <= m; k++) A[r][k] -= f * A[col][k];
+      }
+    }
+    return c.map(function (x, j) {
+      let s = x;
+      for (let i = 0; i < m; i++) s -= A[i][m] / A[i][i] * rows[i].a[j];
+      return s;
+    });
+  }
+
+  // Prices that add up to the rent, leave nobody preferring another room at its price,
+  // and sit as close to an even split as those two conditions allow.
+  // The Python version hands this to SLSQP. The problem is small enough to solve exactly:
+  // the answer lies on at most n-1 of the limits at once, so try each such set and keep the best one that breaks no limit.
+  function prices(v, room, total) {
+    const n = v.length, avg = total / n;
+    const c = [], G = [];
+    for (let j = 0; j < n; j++) c.push(avg);
+    for (let i = 0; i < n; i++) {
+      for (let j = 0; j < n; j++) {
+        if (j === room[i]) continue;
+        const a = c.map(function () { return 0; });
+        a[j] = 1; a[room[i]] = -1;
+        G.push({ a: a, b: v[i][j] - v[i][room[i]] });          // person i must not prefer room j
+      }
+    }
+    for (let j = 0; j < n; j++) {
+      const a = c.map(function () { return 0; });
+      a[j] = 1;
+      G.push({ a: a, b: 0 });                                    // no room costs less than nothing
+    }
+    const eq = { a: c.map(function () { return 1; }), b: total };
+    const tol = 1e-9 * Math.max(1, total);
+    let best = null, bestCost = Infinity;
+    (function pick(start, rows) {
+      const p = project(c, rows);
+      if (p && G.every(function (g) { return dot(g.a, p) >= g.b - tol; })) {
+        let cost = 0;
+        for (let j = 0; j < n; j++) cost += (p[j] - avg) * (p[j] - avg);
+        if (cost < bestCost) { bestCost = cost; best = p; }
+      }
+      if (rows.length === n) return;
+      for (let k = start; k < G.length; k++) pick(k + 1, rows.concat(G[k]));
+    })(0, [eq]);
+    return best;
+  }
+
+  function round2(x) { return Math.round(x * 100) / 100 + 0; }
+
+  function solve(v, total, fixed) {
+    const room = assign(v);
+    const p = prices(v, room, total);
+    if (!p) return null;
+    const price = p.map(round2);
+    return {
+      room: room,
+      price: price,
+      side: room.map(function (j) { return round2(price[j] - (fixed ? fixed[j] : 0)); })
+    };
+  }
+
+  /* ---------- words ---------- */
+  const T = {
+    zh: {
+      lang: 'EN', modeA: '总预算分摊', modeB: '固定房价', people: '合租人数', total: '公寓总租金', room: '房间名称', fixed: '固定房租',
+      calc: '总租金', start: '开始填估值', example: '看一个例子', who: function (i, n) { return '第 ' + i + ' 位，共 ' + n + ' 位'; },
+      name: '你的称呼', ask: '你觉得每个房间值多少钱？', sum: '当前总和', diff: '差额', submit: '确认提交',
+      errName: '请填写你的称呼。', errSum: '你的总和必须等于公寓总租金。', errTotal: '请先填好租金。', sent: '已提交', back: '改公寓信息',
+      rent: '算法公平月租', contract: '合同价格', fair: '算法公平价', pays: '建议补贴', gets: '建议获得补偿', none: '无需补偿',
+      note: '补偿金额只是协商参考，不强制，也不改变合同价格。', gapA: '估值减房租，每行最高的是自己那间', gapB: '估值减算法公平价，每行最高的是自己那间',
+      again: '再来一轮', fail: '这组估值算不出结果，换一组试试。', orig: 'Streamlit 原版', src: '源码',
+      rooms: ['主卧', '次卧', '小次卧', '房间4'], demo: ['林', '周', '陈']
+    },
+    en: {
+      lang: '中文', modeA: 'Split total rent', modeB: 'Fixed room prices', people: 'Roommates', total: 'Total apartment rent', room: 'Room name', fixed: 'Fixed lease price',
+      calc: 'Total rent', start: 'Start bidding', example: 'See an example', who: function (i, n) { return 'Person ' + i + ' of ' + n; },
+      name: 'Your name', ask: 'How much is each room worth to you?', sum: 'Current total', diff: 'Difference', submit: 'Submit',
+      errName: 'Please enter your name.', errSum: 'Your total must equal the apartment\u2019s total rent.', errTotal: 'Enter the rent first.', sent: 'Submitted', back: 'Edit apartment',
+      rent: 'Fair monthly rent', contract: 'Contract price', fair: 'Algorithmic fair price', pays: 'Suggested payment', gets: 'Suggested compensation', none: 'No adjustment needed',
+      note: 'Side payments are a reference for negotiation. They are not enforced and do not change the lease.', gapA: 'Value minus rent. Each row peaks at its own room.', gapB: 'Value minus the algorithmic fair price. Each row peaks at its own room.',
+      again: 'Start over', fail: 'No result for these valuations. Try another set.', orig: 'Streamlit original', src: 'Source',
+      rooms: ['Master Bedroom', 'Room B', 'Room C', 'Room D'], demo: ['Lin', 'Zhou', 'Chen']
+    }
+  };
+
+  /* ---------- state ---------- */
+  const root = document.documentElement;
+  let lang = root.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
+  const st = {
+    view: 'flat', mode: 'A', n: 3, total: 3000,
+    names: [null, null, null, null],                 // null means the room still carries its default name
+    fixed: [1000, 1000, 1000, 1000],
+    bids: [], draft: null, err: '', out: null, demo: false
+  };
+  const app = document.getElementById('app');
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function money(x) { return x.toFixed(2); }
+  function roomName(j) { return st.names[j] === null ? T[lang].rooms[j] : st.names[j]; }
+  function rent() {
+    if (st.mode === 'A') return st.total;
+    let s = 0;
+    for (let j = 0; j < st.n; j++) s += st.fixed[j];
+    return s;
+  }
+  function numberOf(input) { const x = parseFloat(input.value); return isFinite(x) && x >= 0 ? x : 0; }
+  function seg(options, current, onPick, label) {
+    const box = el('div', 'seg');
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', label);
+    options.forEach(function (o) {
+      const b = el('button', '', o.text);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(o.value === current));
+      b.addEventListener('click', function () { onPick(o.value); });
+      box.appendChild(b);
+    });
+    return box;
+  }
+  function plan() {
+    const p = el('div', 'plan');
+    p.style.setProperty('--n', st.n);
+    p.setAttribute('data-n', st.n);
+    return p;
+  }
+
+  /* ---------- 1. the flat ---------- */
+  function drawFlat() {
+    const t = T[lang];
+    const r1 = el('div', 'row');
+    r1.appendChild(seg([{ value: 'A', text: t.modeA }, { value: 'B', text: t.modeB }], st.mode, function (v) { st.mode = v; st.err = ''; draw(); }, t.modeA + ' / ' + t.modeB));
+    app.appendChild(r1);
+
+    const r2 = el('div', 'row');
+    r2.appendChild(el('span', '', t.people));
+    r2.appendChild(seg([2, 3, 4].map(function (k) { return { value: k, text: String(k) }; }), st.n, function (v) { st.n = v; st.err = ''; draw(); }, t.people));
+    app.appendChild(r2);
+
+    const r3 = el(st.mode === 'A' ? 'label' : 'div', 'row');
+    let calc = null;
+    if (st.mode === 'A') {
+      r3.appendChild(el('span', '', t.total));
+      const inp = el('input', 'num');
+      inp.type = 'number'; inp.min = '0'; inp.step = 'any'; inp.inputMode = 'decimal'; inp.value = st.total; inp.id = 'total';
+      inp.addEventListener('input', function () { st.total = numberOf(inp); });
+      r3.appendChild(inp);
+    } else {
+      r3.appendChild(el('span', '', t.calc));
+      calc = el('b', '', money(rent()));
+      calc.id = 'calc';
+      r3.appendChild(calc);
+    }
+    app.appendChild(r3);
+
+    const p = plan();
+    for (let j = 0; j < st.n; j++) {
+      const room = el('div', 'room');
+      const nm = el('input', 'name');
+      nm.type = 'text'; nm.value = roomName(j); nm.maxLength = 24; nm.setAttribute('aria-label', t.room + ' ' + (j + 1));
+      nm.addEventListener('input', function () { st.names[j] = nm.value; });
+      room.appendChild(nm);
+      if (st.mode === 'B') {
+        const lab = el('label');
+        lab.appendChild(el('small', '', t.fixed));
+        const fx = el('input', 'num');
+        fx.type = 'number'; fx.min = '0'; fx.step = 'any'; fx.inputMode = 'decimal'; fx.value = st.fixed[j];
+        fx.addEventListener('input', function () { st.fixed[j] = numberOf(fx); calc.textContent = money(rent()); });
+        lab.appendChild(fx);
+        room.appendChild(lab);
+      }
+      p.appendChild(room);
+    }
+    app.appendChild(p);
+
+    const err = el('p', 'err hot', st.err);
+    err.setAttribute('role', 'alert');
+    app.appendChild(err);
+    const go = el('button', 'go', t.start);
+    go.type = 'button';
+    go.addEventListener('click', function () {
+      if (!(rent() > 0)) { st.err = t.errTotal; draw(); return; }
+      for (let j = 0; j < st.n; j++) if (st.names[j] !== null && !st.names[j].trim()) st.names[j] = null;
+      st.err = ''; st.bids = []; st.draft = null; st.demo = false; st.view = 'bid';
+      draw();
+    });
+    app.appendChild(go);
+    const under = el('div', 'under');
+    const ex = el('button', 'txt', t.example);
+    ex.type = 'button';
+    ex.addEventListener('click', example);
+    under.appendChild(ex);
+    app.appendChild(under);
+  }
+
+  /* ---------- 2. one person at a time, earlier bids stay out of sight ---------- */
+  function drawBid() {
+    const t = T[lang], total = rent();
+    if (!st.draft) {
+      st.draft = { name: '', vals: [] };
+      let left = total;                              // an even split to start from, in whole cents, with the last room taking the remainder
+      for (let j = 0; j < st.n; j++) {
+        const x = j === st.n - 1 ? round2(left) : round2(total / st.n);
+        st.draft.vals.push(x);
+        left -= x;
+      }
+    }
+    const d = st.draft;
+    app.appendChild(el('p', 'step', t.who(st.bids.length + 1, st.n)));
+    app.appendChild(el('h2', '', t.ask));
+
+    const f = el('label', 'field');
+    f.appendChild(el('span', '', t.name));
+    const nm = el('input', 'name');
+    nm.type = 'text'; nm.value = d.name; nm.maxLength = 20; nm.id = 'who'; nm.autocomplete = 'off';
+    nm.addEventListener('input', function () { d.name = nm.value; });
+    f.appendChild(nm);
+    app.appendChild(f);
+
+    const sumNow = el('b'), sumGap = el('span');
+    function tally() {
+      let s = 0;
+      d.vals.forEach(function (x) { s += x; });
+      sumNow.textContent = money(s) + ' / ' + money(total);
+      const gap = total - s;
+      sumGap.textContent = Math.abs(gap) < 0.005 ? '' : t.diff + ' ' + money(gap);
+    }
+    const p = plan();
+    for (let j = 0; j < st.n; j++) {
+      const room = el('label', 'room');
+      room.appendChild(el('span', 'who', roomName(j)));
+      const inp = el('input', 'num');
+      inp.type = 'number'; inp.min = '0'; inp.step = 'any'; inp.inputMode = 'decimal'; inp.value = d.vals[j];
+      inp.setAttribute('aria-label', roomName(j));
+      inp.addEventListener('input', function () { d.vals[j] = numberOf(inp); tally(); });
+      room.appendChild(inp);
+      p.appendChild(room);
+    }
+    app.appendChild(p);
+
+    const sum = el('p', 'sum');
+    const left = el('span', '', t.sum + ' ');
+    left.appendChild(sumNow);
+    sum.appendChild(left);
+    sumGap.className = 'hot';
+    sum.appendChild(sumGap);
+    app.appendChild(sum);
+    tally();
+
+    const err = el('p', 'err hot', st.err);
+    err.setAttribute('role', 'alert');
+    app.appendChild(err);
+    const go = el('button', 'go', t.submit);
+    go.type = 'button';
+    go.addEventListener('click', function () {
+      let s = 0;
+      d.vals.forEach(function (x) { s += x; });
+      if (!d.name.trim()) { st.err = t.errName; draw(); return; }
+      if (Math.abs(s - total) >= 0.005) { st.err = t.errSum; draw(); return; }
+      st.err = '';
+      st.bids.push({ name: d.name.trim(), vals: d.vals.slice() });
+      st.draft = null;
+      if (st.bids.length === st.n) finish(); else draw();
+    });
+    app.appendChild(go);
+
+    const under = el('div', 'under');
+    const back = el('button', 'txt', t.back);
+    back.type = 'button';
+    back.addEventListener('click', function () { st.view = 'flat'; st.bids = []; st.draft = null; st.err = ''; draw(); });
+    under.appendChild(back);
+    app.appendChild(under);
+    if (st.bids.length) app.appendChild(el('p', 'inl', t.sent + '  ' + st.bids.map(function (b) { return b.name; }).join('  ')));
+  }
+
+  /* ---------- 3. who lives where, and for how much ---------- */
+  function finish() {
+    const v = st.bids.map(function (b) { return b.vals; });
+    st.out = solve(v, rent(), st.mode === 'B' ? st.fixed.slice(0, st.n) : null);
+    st.view = 'out';
+    draw();
+    if (st.out) tell();
+  }
+  function drawOut() {
+    const t = T[lang], out = st.out;
+    if (!out) {
+      const err = el('p', 'err hot', t.fail);
+      err.setAttribute('role', 'alert');
+      app.appendChild(err);
+    } else {
+      const tenant = [];
+      out.room.forEach(function (j, i) { tenant[j] = i; });
+      if (st.mode === 'A') app.appendChild(el('p', 'cap', t.rent));
+      const p = plan();
+      p.id = 'result';
+      // A dearer room is drawn wider.
+      p.style.gridTemplateColumns = out.price.map(function (x, j) {
+        return 'minmax(96px,' + Math.max(st.mode === 'A' ? x : st.fixed[j], 0.01) + 'fr)';
+      }).join(' ');
+      for (let j = 0; j < st.n; j++) {
+        const room = el('div', 'room');
+        const head = el('div');
+        head.appendChild(el('div', 'who', st.bids[tenant[j]].name));
+        head.appendChild(el('small', '', roomName(j)));
+        room.appendChild(head);
+        room.appendChild(st.mode === 'A' ? el('div', 'rent hot', money(out.price[j])) : el('div', 'rent', money(st.fixed[j])));
+        p.appendChild(room);
+      }
+      app.appendChild(p);
+
+      if (st.mode === 'B') {
+        st.bids.forEach(function (b, i) {
+          const j = out.room[i], sp = out.side[i];
+          const box = el('div', 'deal');
+          const line = function (k, val, hot) {
+            const row = el('p');
+            row.appendChild(el('span', '', k));
+            row.appendChild(el('b', hot ? 'hot' : '', val));
+            box.appendChild(row);
+          };
+          line(b.name, roomName(j));
+          line(t.contract, money(st.fixed[j]));
+          line(t.fair, money(out.price[j]));
+          if (sp > 0) line(t.pays, money(sp), true);
+          else if (sp < 0) line(t.gets, money(-sp), true);
+          else line(t.none, '');
+          app.appendChild(box);
+        });
+        app.appendChild(el('p', 'note', t.note));
+      }
+
+      const tb = el('table');
+      tb.appendChild(el('caption', '', st.mode === 'A' ? t.gapA : t.gapB));
+      const hr = el('tr');
+      hr.appendChild(el('th'));
+      for (let j = 0; j < st.n; j++) { const th = el('th', '', roomName(j)); th.scope = 'col'; hr.appendChild(th); }
+      const th = el('thead');
+      th.appendChild(hr);
+      tb.appendChild(th);
+      const body = el('tbody');
+      st.bids.forEach(function (b, i) {
+        const tr = el('tr');
+        const h = el('th', '', b.name);
+        h.scope = 'row';
+        tr.appendChild(h);
+        for (let j = 0; j < st.n; j++) tr.appendChild(el('td', j === out.room[i] ? 'own' : '', money(b.vals[j] - out.price[j])));
+        body.appendChild(tr);
+      });
+      tb.appendChild(body);
+      const wide = el('div', 'wide');                 // four long names do not fit a small phone, so the table scrolls on its own
+      wide.appendChild(tb);
+      app.appendChild(wide);
+    }
+    const again = el('button', 'ghost', t.again);
+    again.type = 'button';
+    again.addEventListener('click', function () { st.view = 'flat'; st.bids = []; st.out = null; st.err = ''; st.demo = false; draw(); });
+    app.appendChild(again);
+  }
+
+  // Sample figures, not anyone's flat.
+  function example() {
+    st.mode = 'A'; st.n = 3; st.total = 3000; st.names = [null, null, null, null]; st.demo = true;
+    const v = [[1400, 900, 700], [1200, 1100, 700], [1100, 1000, 900]];
+    st.bids = v.map(function (row, i) { return { name: T[lang].demo[i], demo: i, vals: row }; });
+    st.err = ''; st.draft = null;
+    finish();
+  }
+
+  // On the portfolio board this page plays inside a frame, and a solved round is worth telling it about.
+  function tell() {
+    if (window.parent === window) return;
+    try { window.parent.postMessage({ luca: 'work', work: 'fairshare', ev: 'solved', n: st.n }, location.origin); } catch (e) { /* not embedded on this site */ }
+  }
+
+  function draw() {
+    const t = T[lang];
+    root.setAttribute('data-lang', lang);
+    root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.getElementById('lang').textContent = t.lang;
+    document.getElementById('orig').textContent = t.orig;
+    document.getElementById('src').textContent = t.src;
+    if (st.demo) st.bids.forEach(function (b) { b.name = t.demo[b.demo]; });
+    app.textContent = '';
+    if (st.view === 'flat') drawFlat(); else if (st.view === 'bid') drawBid(); else drawOut();
+  }
+  document.getElementById('lang').addEventListener('click', function () {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    try { localStorage.setItem('luca.lang', lang); } catch (e) { /* storage is optional */ }
+    if (st.err) st.err = '';
+    draw();
+  });
+
+  window.FairShare = { solve: solve };
+  draw();
+})();
+</script>
+</body>
+</html>
