@@ -1142,3 +1142,9 @@ ocr delegate preview: 7 files reviewable (assets/doc.css, enclosure-3.html, reco
 - 原有的 `sim_check.py`、`total_check.py`、`fw_check.py` 重新跑过无报错。13 个宽度 × 2 种语言 × 创作板开关两种状态无横向溢出。
 
 没验证：线上；真手机；Safari 和 Firefox。
+
+## 2026-12-22 补：“异动”那一行的样式撞名
+
+上一条提交里，公告栏的“异动”行用的类名是 `act`，和买入卖出按钮外层的 `.act` 重名，结果这一行被套上了两栏网格和 32px 高的按钮样式，行距比别的公告大。看截图发现的。类名改成 `mv`，改后“异动”行和其他公告一样是 21px 高、13px 字。
+
+审查结论（ocr delegate preview，1 个文件，手工看）：Medium 一条，即上面这个，已修。测试：`act_check2.py` 重跑通过。

@@ -930,7 +930,7 @@ body.sec #feed{flex:1 1 76px}
       if (eff > 0) S.rush = Math.max(S.rush, 3); else S.dump = Math.max(S.dump, 3);
     }
     S.act = Math.max(S.act, 2.6);
-    M.feed.unshift({ type: 'act', k: M.tick, code: code, dir: eff > 0 ? 'up' : eff < 0 ? 'dn' : 'eq', zh: zh, en: en });
+    M.feed.unshift({ type: 'mv', k: M.tick, code: code, dir: eff > 0 ? 'up' : eff < 0 ? 'dn' : 'eq', zh: zh, en: en });
     M.feedV++;
   }
   function opened(code) {
@@ -1486,7 +1486,7 @@ body.sec #feed{flex:1 1 76px}
       if (x.type === 'fill') {
         btn.appendChild(el('span', x.side === 'B' ? 'up' : 'dn', x.side === 'B' ? t.bought : t.sold));
         btn.appendChild(el('span', 'tx', nameOf(b) + '  ' + x.n + ' ' + t.lots + '  ' + money(x.p)));
-      } else if (x.type === 'act') {
+      } else if (x.type === 'mv') {
         btn.appendChild(el('span', 'tg ' + x.dir, t.moved));
         btn.appendChild(el('span', 'tx', nameOf(b) + '  ' + x[lang]));
       } else if (x.type === 'ipo') {
