@@ -12,7 +12,7 @@ function rrPath(path,w,h,r,cx=0,cy=0){ const x=cx-w/2,y=cy-h/2;
 export function hole(w,h,r,cx=0,cy=0){ return rrPath(new THREE.Path(),w,h,r,cx,cy); }
 export function rbox(w,h,d,r=.08,bev=.04,holes){
   const s=rrPath(new THREE.Shape(),w-bev*2,h-bev*2,Math.max(.01,r-bev)); if(holes) (Array.isArray(holes)?holes:[holes]).forEach(h=>s.holes.push(h));
-  const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-bev*2),bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:3,curveSegments:8});
+  const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-bev*2),bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:5,curveSegments:14});
   g.translate(0,0,-(d-bev*2)/2); g.computeVertexNormals(); return g; }
 export function tex(w,h,draw){ const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); draw(x,w,h);
   const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; t.userData.ctx=x; t.userData.canvas=c; return t; }
@@ -42,7 +42,7 @@ function walkman(){
   const talk=new THREE.Mesh(rbox(.36,.18,.32,.06,.03),M.orange()); talk.position.set(-.55,2.56,.08); g.add(talk);
   [-1.35,-1.0].forEach(x=>{ const j=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.08,20),silver); j.position.set(x,2.54,.05); g.add(j);
     const h=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.09,16),dark); h.position.set(x,2.56,.05); g.add(h); });
-  [.6,-.1].forEach(y=>{ const w=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.12,40),new THREE.MeshStandardMaterial({color:0x7c838f,roughness:.45,metalness:.8})); w.rotation.z=Math.PI/2; w.position.set(1.8,y,0); g.add(w); });
+  [.6,-.1].forEach(y=>{ const w=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.12,36),new THREE.MeshStandardMaterial({color:0x7c838f,roughness:.4,metalness:.85,flatShading:true})); w.rotation.z=Math.PI/2; w.position.set(1.8,y,0); g.add(w); });
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(2.6,4.1),new THREE.MeshStandardMaterial({color:0x0b0d12,roughness:.9})); floor.position.set(-.32,-.06,-.2); g.add(floor);
   const hinge=new THREE.Group(); hinge.position.set(-1.66,-.06,.56); g.add(hinge);
   const lid=new THREE.Mesh(rbox(2.68,4.3,.12,.1,.03,hole(.95,2.35,.12,0,.05)),blue); lid.position.x=1.34; hinge.add(lid);
@@ -52,6 +52,14 @@ function walkman(){
     x.strokeStyle='#e9edf5'; x.lineWidth=6; x.beginPath(); x.moveTo(w*.79,h*.62); x.lineTo(w*.79,h*.46); x.moveTo(w*.74,h*.51); x.lineTo(w*.79,h*.46); x.lineTo(w*.84,h*.51); x.stroke();
     x.font='500 26px "IBM Plex Mono", monospace'; x.fillText('CASSETTE PLAYER  ·  1979',w/2,h-60); })}));
   decal.position.set(1.34,0,.065); hinge.add(decal);
+  const bezel=new THREE.Mesh(rbox(1.17,2.57,.07,.16,.025,hole(.93,2.33,.11)),silver); bezel.position.set(1.34,.05,.06); hinge.add(bezel);
+  [[-1.16,1.96],[1.16,1.96],[-1.16,-1.96],[1.16,-1.96]].forEach(([x,y])=>{ const sc=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.03,20),silver); sc.rotation.x=Math.PI/2; sc.position.set(1.34+x,y,.065); hinge.add(sc);
+    const sl=new THREE.Mesh(new THREE.BoxGeometry(.085,.014,.012),dark); sl.position.set(1.34+x,y,.082); sl.rotation.z=.6+x; hinge.add(sl); });
+  const seam=new THREE.Mesh(new THREE.BoxGeometry(.025,4.92,1.075),dark); seam.position.x=.985; g.add(seam);
+  for(let i=0;i<7;i++){ const gr=new THREE.Mesh(rbox(.5,.05,.03,.02,.008),dark); gr.position.set(1.4,-1.95+i*.13,.545); g.add(gr); }
+  const play=new THREE.Mesh(rbox(.5,.5,.05,.25,.015),silver); play.position.set(1.4,1.55,.55); g.add(play);
+  const tri=new THREE.Shape(); tri.moveTo(-.07,-.1); tri.lineTo(.11,0); tri.lineTo(-.07,.1); tri.closePath();
+  const pt2=new THREE.Mesh(new THREE.ShapeGeometry(tri),dark); pt2.position.set(1.4,1.55,.578); g.add(pt2);
   const tape=new THREE.Group(); g.add(tape);
   tape.add(new THREE.Mesh(rbox(2.42,3.9,.46,.08,.03),new THREE.MeshPhysicalMaterial({color:0x2a2d36,roughness:.2,transparent:true,opacity:.92,clearcoat:.6})));
   const label=new THREE.Mesh(new THREE.PlaneGeometry(2.2,3.6),new THREE.MeshStandardMaterial({roughness:.8,map:tex(440,720,(x,w,h)=>{
@@ -127,9 +135,16 @@ function instant(photoURL){
   stripes.forEach((c,i)=>{ const s=new THREE.Mesh(new THREE.BoxGeometry(.16,2.2,.02),new THREE.MeshStandardMaterial({color:c,roughness:.6})); s.position.set(-.16+i*.16,-.05,1.81); bodyG.add(s); });
   const lens=new THREE.Group(); lens.position.set(.0,.2,1.8); bodyG.add(lens);
   const ring=new THREE.Mesh(new THREE.CylinderGeometry(.95,1.0,.5,64),M.black()); ring.rotation.x=Math.PI/2; lens.add(ring);
-  const glass=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.52,48),new THREE.MeshPhysicalMaterial({color:0x223355,roughness:.05,metalness:.2,clearcoat:1})); glass.rotation.x=Math.PI/2; lens.add(glass);
-  const vf=new THREE.Mesh(new THREE.BoxGeometry(.7,.45,.1),new THREE.MeshPhysicalMaterial({color:0x101828,roughness:.05,clearcoat:1})); vf.position.set(1.4,1.85,.66); bodyG.add(vf);
-  const flash=new THREE.Mesh(new THREE.BoxGeometry(1.1,.45,.1),new THREE.MeshStandardMaterial({color:0xeeeeee,emissive:0x000000,roughness:.2})); flash.position.set(-1.2,1.85,.66); bodyG.add(flash);
+  const glass=new THREE.Mesh(new THREE.SphereGeometry(.56,48,24,0,Math.PI*2,0,Math.PI/2),new THREE.MeshPhysicalMaterial({color:0x0b1226,roughness:.03,metalness:.3,clearcoat:1,clearcoatRoughness:.02})); glass.rotation.x=Math.PI/2; glass.scale.set(1,.32,1); glass.position.z=.2; lens.add(glass);
+  const chrome=new THREE.MeshStandardMaterial({color:0xd5d9e0,roughness:.18,metalness:1});
+  [[.97,.26,.03],[.76,.27,.022]].forEach(([r,z,t])=>{ const tr=new THREE.Mesh(new THREE.TorusGeometry(r,t,12,72),chrome); tr.position.z=z; lens.add(tr); });
+  const step=new THREE.Mesh(new THREE.CylinderGeometry(.74,.6,.14,64,1,true),new THREE.MeshStandardMaterial({color:0x08090c,roughness:.55,side:THREE.DoubleSide})); step.rotation.x=Math.PI/2; step.position.z=.2; lens.add(step);
+  for(let i=0;i<48;i++){ const a=i/48*Math.PI*2, rb=new THREE.Mesh(new THREE.BoxGeometry(.035,.05,.3),M.black()); rb.position.set(Math.cos(a)*.985,Math.sin(a)*.985,.05); rb.rotation.z=a+Math.PI/2; lens.add(rb); }
+  const face=new THREE.Mesh(rbox(4.25,2.45,.05,.24,.02),new THREE.MeshPhysicalMaterial({color:0xe6e0d3,roughness:.62,clearcoat:.15})); face.position.set(0,0,1.79); bodyG.add(face);
+  [-2.33,2.33].forEach(x=>{ const lug=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.1,24),chrome); lug.rotation.z=Math.PI/2; lug.position.set(x,.9,.2); bodyG.add(lug); });
+  const lip=new THREE.Mesh(rbox(3.7,.26,.08,.1,.02,hole(3.4,.09,.03)),new THREE.MeshPhysicalMaterial({color:0x22242a,roughness:.5,clearcoat:.4})); lip.position.set(0,-1.2,1.8); bodyG.add(lip);
+  const vf=new THREE.Mesh(rbox(.7,.45,.1,.05,.02),new THREE.MeshPhysicalMaterial({color:0x101828,roughness:.05,clearcoat:1})); vf.position.set(1.4,1.85,.66); bodyG.add(vf);
+  const flash=new THREE.Mesh(rbox(1.1,.45,.1,.06,.02),new THREE.MeshPhysicalMaterial({color:0xeeeeee,emissive:0x000000,roughness:.12,clearcoat:1,map:tex(220,90,(x,w,h)=>{ x.fillStyle='#f4f4f1'; x.fillRect(0,0,w,h); x.strokeStyle='rgba(120,128,140,.55)'; x.lineWidth=1.5; for(let i=6;i<w;i+=7){ x.beginPath(); x.moveTo(i,0); x.lineTo(i,h); x.stroke(); } })})); flash.position.set(-1.2,1.85,.66); bodyG.add(flash);
   const btn=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.18,32),new THREE.MeshPhysicalMaterial({color:0xe5484d,clearcoat:.8})); btn.rotation.x=Math.PI/2; btn.position.set(-1.6,.2,1.85); bodyG.add(btn);
   const slot=new THREE.Mesh(new THREE.BoxGeometry(3.4,.08,.1),dark); slot.position.set(0,-1.2,1.82); bodyG.add(slot);
   // the print: white frame with the picture area

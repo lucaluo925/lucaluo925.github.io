@@ -1,7 +1,7 @@
 // One engine for all nine object pages. Each page sets <body data-id="...">.
 import * as THREE from '../lib/three/three.module.min.js';
 import { buildModel, envFor, rbox, hole, ramp, ease } from './models.js';
-import { bar, foot, music, embed, embedInit, reveal, compare, dragScroll } from './chrome.js?v=38';
+import { bar, foot, music, embed, embedInit, reveal, compare, dragScroll } from './chrome.js?v=39';
 
 const C='https://commons.wikimedia.org/wiki/File:';
 const ORDER=['console','camera','tomorrow','television','flying-car','record','instant','flip-phone','walkman'];
@@ -22,6 +22,8 @@ const S={
   th:'One cartridge at a time',tp:'Nintendo’s Entertainment System reached North American living rooms in 1985. It sat under the TV, and every game was a separate cartridge you bought and pushed into the front.',
   nh:'Thirty games, no slot',np:'In November 2016 the same grey box returned small enough to hold in one hand. The NES Classic Edition cost $59.99, came with 30 games built in and connected over HDMI. It sold out almost as soon as it reached shops.',
   g:[['Games','One cartridge at a time','30 built in'],['Size','Sits under the TV','Fits in one hand'],['Sold','From 1985','November 2016, $59.99']],
+  m:[['1985','Reaches North America','Japan had known the console as the Famicom since 1983. In 1985 it went on sale in North America.',[2]],['1995','Nintendo stops selling it','By then 61.91 million had been sold around the world.',[2]],['April 2017','The small one is withdrawn','Nintendo ended the NES Classic after five months and about 2.3 million sold.',[3]],['June 2018','Back once more','Nintendo put it in shops again in June 2018 and stopped that December.',[1]]],
+  src2:[['Wikipedia, Nintendo Entertainment System','https://en.wikipedia.org/wiki/Nintendo_Entertainment_System'],['Time, the NES Classic sold 2.3 million, 2017','https://time.com/4759594/nes-classic-millions-sales/']],
   src:[['Wikipedia, NES Classic Edition','https://en.wikipedia.org/wiki/NES_Classic_Edition']],
   ph:{then:['NES-Console-Set','Evan-Amos','Public domain',C+'NES-Console-Set.png'],now:['NES Classic Edition','DemonDays64','CC BY 4.0',C+'NES_Classic_Edition_front_right_corner_view.jpg']}},
  'camera':{t:'The date in the corner',y1:'1990s',y2:'2018',lk:'1998',hero:'stamp',
@@ -30,6 +32,8 @@ const S={
   th:'A date you could trust',tp:'Compact film cameras could print the date in orange in the corner of each picture. It was a record of the day. Grain and light leaks were mistakes people tried to avoid.',
   nh:'Mistakes on purpose',np:'By 2018 phone apps such as Huji Cam were adding grain, light leaks and an orange date on purpose. The app’s stamp reads 1998 unless you change it.',
   g:[['The date','A record of when','A decoration'],['Grain and light leaks','Faults to avoid','Added on purpose'],['The wait','Until the film came back','None']],
+  m:[['1986','Film with a lens on it','Fujifilm sold the first modern single-use camera in Japan in July 1986. Its Japanese name means “it takes pictures.”',[2,3]],['1987','Kodak answers','Kodak’s Fling cost $6.95 and used small 110 film. A 35mm version followed in 1988.',[4]],['2000','The date, built in','A Fujifilm single-use model from April 2000 printed the date on each photo by itself.',[2]],['2018','The date, as a filter','A phone app copies the whole look, orange stamp included.',[1]]],
+  src2:[['Fujifilm, QuickSnap history','https://quicksnap.fujifilm.com/en/history/'],['Wikipedia, Disposable camera','https://en.wikipedia.org/wiki/Disposable_camera'],['Disposable America, Kodak and Fuji square off','https://disposableamerica.org/course-projects/della-keyser/kodak-and-fuji-square-off/']],
   src:[['Time, What is the Huji camera app','https://time.com/5361833/what-is-huji-camera-photo-app']],
   ph:{then:['Kodak disposable camera, front view','Rept0n1x','CC BY-SA 3.0',C+'Kodak_disposable_camera,_front_view_-_IMG_0992.JPG']},
   draw:'phoneapp',drawNote:'Drawing made for this site: a phone photo with grain, a light leak and an orange 1998 date.'},
@@ -39,6 +43,8 @@ const S={
   th:'The year 1986, built in 1955',tp:'Tomorrowland opened with Disneyland in July 1955. Its rockets and machines showed visitors how they might live in 1986.',
   nh:'A future borrowed from old books',np:'The real future kept overtaking it, so the land was rebuilt again and again. The 1998 version stopped guessing and dressed itself in bronze and gold, after the novels of Jules Verne.',
   g:[['Date','Opened July 1955','Rebuilt 1998'],['It shows','The year 1986','A future from old novels'],['The look','Rockets and new machines','Bronze and gold']],
+  m:[['July 1955','A rocket at the gate','The Rocket to the Moon ride opened on July 22, 1955, under a tall rocket painted in airline colours.',[2]],['1966','The rocket comes down','The land closed to be rebuilt, and the rocket was removed.',[2,3]],['1967','New Tomorrowland','The first full rebuild opened in the summer of 1967.',[3,4]],['1998','Rebuilt as a past future','The second rebuild looked back on purpose. A smaller copy of the 1955 rocket returned.',[3]]],
+  src2:[['D23, Rocket to the Moon','https://d23.com/a-to-z/rocket-to-the-moon/'],['Yesterland, Moonliner','https://www.yesterland.com/moonlinerhomage.html'],['Disneyland press fact sheet, Tomorrowland','https://disneyexperiences.com/disneyland-press/fact/tomorrowland-at-disneyland-park-fact-sheet/']],
   src:[['TouringPlans, Tomorrowland at Disneyland','https://touringplans.com/disneyland/lands/tomorrowland']],
   ph:{then:['Moonliner, the 1955 rocket rebuilt','HarshLight','CC BY 2.0',C+'Moonliner_(7492778336).jpg'],now:['Astro Orbiter','SolarSurfer','Public domain',C+'Astro_Orbiter.JPG']}},
  'television':{t:'Already looking back',y1:'1950s',y2:'1974',lk:'1968',hero:'glow',
@@ -47,6 +53,8 @@ const S={
   th:'A coin and a song',tp:'In the 1950s a jukebox in a diner was an everyday thing. You dropped in a coin and picked a record.',
   nh:'The fifties, back on TV',np:'Happy Days began on ABC in January 1974 and ran until 1984. It was set in 1950s Milwaukee and gave viewers in the Watergate years a calmer decade to visit each week.',
   g:[['When','The 1950s','1974 to 1984'],['What it was','Daily life','A TV show about that life'],['Who it reached','Teenagers in a diner','Viewers at home, twenty years on']],
+  m:[['1973','A film goes first','American Graffiti, a film about teenagers in the early 1960s, filled cinemas. ABC picked up the Milwaukee series soon after.',[3]],['Jan. 1974','First episode','Happy Days started on ABC on January 15, 1974.',[2]],['1976–77','Number one','In its fourth season it was the most watched programme on American television.',[2]],['July 1984','Last episode','255 half-hour episodes over 11 seasons.',[2]]],
+  src2:[['Wikipedia, Happy Days','https://en.wikipedia.org/wiki/Happy_Days'],['Wisconsin 101, Happy Days','https://wi101.wisc.edu/happy-days']],
   src:[['Television Academy, Happy Days','https://interviews.televisionacademy.com/shows/happy-days']],
   ph:{then:['A Wurlitzer jukebox in a Fukuoka doughnut shop','Hirho','CC BY 4.0',C+'Mister_Donut_%C5%8Chori_shop_The_Wurlitzer_jukebox_%C5%8Chorik%C5%8Den_Ch%C5%AB%C5%8D-ku_Fukuoka_20260629_170529.jpg'],},
   draw:'tv70',drawNote:'Drawing made for this site: a 1970s wooden television with the diner jukebox on its screen.'},
@@ -56,6 +64,8 @@ const S={
   th:'A plan for every driveway',tp:'Mid-century magazines kept drawing flying cars for ordinary families. The pictures looked like a plan for a life without traffic.',
   nh:'Sold as a picture',np:'The traffic stayed. Today the flying car is sold as a poster or a tin toy, and people buy it because it looks like the future their grandparents were promised.',
   g:[['What it was','A plan','A picture'],['Where you find it','Magazines about the future','Posters and toy shelves'],['What it tells you','What will happen','What people once hoped']],
+  m:[['Dec. 1949','First public flight','Molt Taylor flew his Aerocar in Longview, Washington, in front of the local people who had paid for it.',[1]],['Dec. 1956','Approved to fly','The U.S. aviation authority certified the design after years of tests.',[2]],['500','Orders it needed','A manufacturer agreed to build it if Taylor found 500 buyers. He found about half.',[3]],['6','Ever built','One is in the Museum of Flight in Seattle.',[2]]],
+  src2:[['HistoryLink, the Aerocar’s first public flight','https://www.historylink.org/File/20930'],['The Museum of Flight, Taylor Aerocar III','https://www.museumofflight.org/Exhibits-and-Events/Aircraft/taylor-aerocar-iii'],['Wikipedia, Aerocar','https://en.wikipedia.org/wiki/Aerocar']],
   src:[],
   ph:{then:['Aerocar, a 1950s roadable aircraft','Cullen328','CC BY-SA 4.0',C+'Aerocar_2024.jpg'],now:['Tin toy flying jet car','Thomas Quine','CC BY 2.0',C+'Tin_toy_flying_jet_car_(24826488783).jpg']}},
  'record':{t:'The record that came back',y1:'1970s',y2:'2022',lk:'1972',hero:'3d',
@@ -65,6 +75,8 @@ const S={
   th:'Turn it over halfway',tp:'For decades a vinyl record was simply how you owned music. You played it at home and flipped it at the end of side one. After 1987 the compact disc sold more.',
   nh:'Back ahead of the CD',np:'In 2022 Americans bought 41 million vinyl albums and 33 million CDs, the first year records led since 1987. The best sellers were new albums by Taylor Swift and Harry Styles.',
   g:[['Its role','The normal way to own music','One choice among many'],['U.S. sales','Ahead of CDs until 1987','41 million albums in 2022'],['What is pressed on it','That year’s music','Still that year’s music']],
+  m:[['June 1948','The long-playing record','Columbia Records showed the LP at a press conference in New York on June 21, 1948.',[2]],['1988','The CD passes it','Compact discs outsold vinyl records in the U.S. for the first time.',[3]],['1.3 million','Vinyl records sold in 2007','The U.S. total for the year, by the record industry’s own count.',[4]],['2008','Record Store Day','Independent shops held the first one to bring people back through the door.',[5]]],
+  src2:[['Wikipedia, LP record','https://en.wikipedia.org/wiki/LP_record'],['MTV News, CDs bury vinyl','https://www.mtv.com/news/8nzpof/digital-flashback-cds-bury-vinyl'],['Statista, vinyl sales surpass CDs for the first time since 1987','https://statista.com/chart/amp/29781/cd-and-vinyl-album-sales-in-the-united-states'],['Fortune, vinyl record sales are at a 28-year high, 2016','https://dc.fortune.com/2016/04/16/vinyl-sales-record-store-day']],
   src:[['CBS News, vinyl record sales top CDs for the first time since 1987','https://www.cbsnews.com/news/vinyl-record-sales-top-cds-first-time-since-1987']],
   ph:{then:['Technics SL-1200MK2','32bitmaschine','CC BY-SA 2.5',C+'Technics_SL-1200MK2-2.jpg'],now:['Turntable playing coloured vinyl','M. Johnson','CC BY 2.0',C+'Audio-Technica_turntable_playing_coloured_vinyl.jpg']}},
  'instant':{t:'One button, one photo',y1:'1977',y2:'2017',lk:'1977',hero:'3d',
@@ -74,6 +86,8 @@ const S={
   th:'One button, one photo',tp:'The Polaroid OneStep came out in 1977. You pressed a single button, the print slid out of the front, and the picture appeared in your hand.',
   nh:'Saved from the last factory',np:'Polaroid stopped making instant film in 2008. A small group called the Impossible Project took over the last factory and kept the film going. In 2017 it became Polaroid Originals and launched the OneStep 2, shaped like the 1977 camera.',
   g:[['Came out','1977','2017'],['Maker','Polaroid','Polaroid Originals, once the Impossible Project'],['The photo','Slides out and develops in your hand','The same']],
+  m:[['1972','The film arrives first','Polaroid began selling the folding SX-70. The 1977 OneStep used the same film in a cheaper body.',[2]],['Late 1977','Best seller that Christmas','The OneStep was the best-selling camera of the 1977 Christmas season.',[2]],['Feb. 2008','Polaroid stops','The company said it would stop making film for its cameras.',[3]],['$3.1 million','Paid for the machines','In October 2008 the Impossible Project bought the film machines and leased part of the Dutch factory. Its first film went on sale in 2010.',[3,4]]],
+  src2:[['Wikipedia, Polaroid SX-70','https://en.wikipedia.org/wiki/Polaroid_SX-70'],['The Irish Times, the return of instant photography','https://www.irishtimes.com/culture/art-and-design/visual-art/shake-it-like-a-polaroid-picture-the-return-of-instant-photography-1.3729075'],['Wikipedia, Polaroid B.V.','https://en.wikipedia.org/wiki/Polaroid_B.V.']],
   src:[['Dezeen, Polaroid Originals','https://www.dezeen.com/2017/09/19/polaroid-originals-pays-homage-iconic-cameras-ever-created-photography-visual-identity/amp/']],
   ph:{then:['Polaroid Land Camera Supercolor 1000','Jacek Halicki','CC BY-SA 4.0',C+'2023_Aparat_Polaroid_Land_Camera_Supercolor_1000_(3).jpg'],now:['Polaroid Now Gen 3','TaurusEmerald','CC BY-SA 4.0',C+'Polaroid_Now_Gen_3_Black_Camera.jpg']}},
  'flip-phone':{t:'The phone that snapped shut',y1:'2004',y2:'2019',lk:'2004',hero:'3d',
@@ -83,6 +97,8 @@ const S={
   th:'Snap it shut',tp:'Motorola launched the Razr V3 in 2004. It was very thin, and you ended a call by snapping it closed. For a few years everyone wanted one.',
   nh:'One screen that bends',np:'In November 2019 Motorola showed a new Razr that folds the same way. Inside is a single 6.2-inch screen that bends, with a hidden mode that draws the 2004 keypad. It cost $1,499.',
   g:[['Launched','2004','November 2019'],['Inside','A keypad and a small screen','One 6.2-inch folding screen'],['Hidden extra','None','A mode that imitates the 2004 keypad']],
+  m:[['July 2004','Shown in Chicago','Motorola unveiled the Razr V3 on July 27, 2004. It reached U.S. shops that November.',[2]],['13.9 mm','Thick','The thinnest flip phone of its time. Popular phones that year were about 19 mm.',[3]],['50 million','Sold by July 2006','Within two years of launch.',[3]],['130 million','Sold by 2008','The total when Motorola stopped making it, four years after launch.',[2,3]]],
+  src2:[['Wikipedia, Motorola Razr V3','https://en.wikipedia.org/wiki/Motorola_Razr_V3'],['GSMArena, Flashback: Motorola RAZR V3','https://www.gsmarena.com/flashback_motorola_razr_v3-news-40230.php']],
   src:[['IT Pro, the 2019 Motorola Razr','https://www.itpro.com/mobile-phones/34820/motorola-gives-the-iconic-razr-a-stunning-2019-redesign']],
   ph:{then:['Motorola RAZR V3','Raimond Spekking','CC BY-SA 4.0',C+'Motorola_RAZR_V3-4900.jpg'],now:['Moto Razr 2020','Booredatwork.com','CC BY 3.0',C+'Moto_Razr_2020.png']}},
  'walkman':{t:'Music you carry',y1:'1979',y2:'2019',lk:'1977',hero:'3d',
@@ -94,6 +110,8 @@ const S={
   g:[['Came out','July 1979','2019'],['Plays','One cassette tape','Files and streams over Wi-Fi'],['The cassette','Inside, turning','On the screen, drawn']],
   extra:[['walkman/ad-1980','Newspaper ad, January 1980','The Chronicle, Duke University','Public domain',C+'Duke_Chronicle_1980-01-17_page_14.jpg'],['walkman/inside-3','Inside the 1979 player','Dave Jones','CC BY 2.0',C+'Original_1979_Sony_TPS-L2_Walkman_Teardown_(18639086286).jpg']],
   tv:[['walkman/demo-tape','Summer 1979','The demonstration tape shops played so customers could hear the player.','Mike','CC BY-SA 2.0',C+'Sony_Demonstration_Cassette_for_TPS-L2_Stowaway_(9664778168).jpg'],['walkman/tpsl2-museum','Today','The first player in a museum case, next to the tapes people carried with it.','Kanesue','CC BY 4.0',C+'Sony_Walkman_TPS-L2_(1979)_%E2%80%93_The_Birth_of_Personal_Music_(55665847272).jpg']],
+  m:[['3,000','Sold in the first month','July 1979 in Japan was slow. Then sales took off.',[5]],['1.5 million','Of the first model','Sold around the world once it caught on.',[5]],['1984','The CD version','Sony added the D-50, the first Walkman for compact discs.',[2]],['2010','The last cassette model','Sony stopped making cassette Walkmans after about 200 million.',[6]]],
+  src2:[['South China Morning Post, the Walkman at 40','https://scmp.com/lifestyle/entertainment/article/3022404/sony-walkman-40-fans-nostalgic-first-portable-music-player'],['Wikipedia, Walkman','https://en.wikipedia.org/wiki/Walkman']],
   src:[['Time, “The Walkman,” 1 July 2009','https://time.com/archive/6914756/the-walkman/'],['Network World, “Happy birthday, the Walkman turns 30,” 2009','https://www.networkworld.com/article/784038/wireless-happy-birthday-the-walkman-turns-30.html'],['Sony Hong Kong press release on the NW-A100TPS, 26 November 2019','https://www.sony.com.hk/press/pdf/20191126_2_e.pdf'],['Designboom, the 40th anniversary Walkman, 2019','https://www.designboom.com/technology/sony-walkman-40th-anniversary-retro-casette-09-06-2019/']],
   ph:{then:['Walkman TPS-L2','Anna Gerdén','CC BY-SA 3.0',C+'Walkman_TPS-L2.jpg']},
   draw:'a100',drawNote:'Drawing made for this site. No free photo of this model exists.'}
@@ -138,7 +156,7 @@ document.body.insertAdjacentHTML('afterbegin',`
 ${has3d?'<canvas id="stage" aria-hidden="true"></canvas>':''}
 ${bar('../../',{cta:`../../#machine/${D.lk}/${id}`,here:'objects',crumb:esc(D.t)})}
 <main>
-<nav class="lnav" aria-label="On this page"><b>${esc(D.t)}</b><a href="#hStory">Pictures</a><a href="#hSpec">Then and now</a><a href="#dk">Darkroom</a><a class="lbuy" href="../../#machine/${D.lk}/${id}">Try the look</a></nav>
+<nav class="lnav" aria-label="On this page"><b>${esc(D.t)}</b><a href="#hStory">Pictures</a>${D.m?'<a href="#years">In between</a>':''}<a href="#hSpec">Then and now</a><a href="#dk">Darkroom</a><a class="lbuy" href="../../#machine/${D.lk}/${id}">Try the look</a></nav>
 <section id="hero" class="${has3d?'':'nosteps'}" aria-label="${esc(D.t)}">
   <div class="pin">
     <div class="hero-t">
@@ -163,6 +181,11 @@ ${bar('../../',{cta:`../../#machine/${D.lk}/${id}`,here:'objects',crumb:esc(D.t)
   <div class="gnav" id="gnav"><div class="gdots" id="gdots" role="tablist" aria-label="Pictures"></div><button type="button" class="gpp" id="gpp" aria-pressed="false" aria-label="Pause the pictures"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M7 5v10M13 5v10"/><path class="pl" d="M7 5l8 5-8 5z"/></svg></button></div>
 </section>
 
+${D.m?`<section class="btw" id="years" aria-labelledby="hYears">
+  <div class="sh"><h2 id="hYears">The years in between.</h2></div>
+  <ol>${D.m.map(r=>`<li><b>${esc(r[0])}</b><h3>${esc(r[1])}</h3><p>${esc(r[2])}${r[3].map(n=>`<sup><a href="#n${n}" aria-label="Note ${n}">${n}</a></sup>`).join('')}</p></li>`).join('')}</ol>
+</section>`:''}
+
 <section class="spec" aria-labelledby="hSpec">
   <div class="sh"><h2 id="hSpec">Then and now</h2></div>
   <table><thead><tr><th scope="col"><span class="vh">Detail</span></th><th scope="col"><span class="tg t">${D.y1}</span></th><th scope="col"><span class="tg n">${D.y2}</span></th></tr></thead>
@@ -182,7 +205,7 @@ ${bar('../../',{cta:`../../#machine/${D.lk}/${id}`,here:'objects',crumb:esc(D.t)
 </nav>
 
 <details id="src"><summary>Sources and picture credits</summary>
-  ${D.src.length?`<h3>Notes</h3><ol>${D.src.map((s,k)=>`<li id="n${k+1}"><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('')}</ol>`:''}
+  ${D.src.concat(D.src2||[]).length?`<h3>Notes</h3><ol>${D.src.concat(D.src2||[]).map((s,k)=>`<li id="n${k+1}"><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('')}</ol>`:''}
   <h3>Pictures</h3><ul>${['then','now'].filter(k=>D.ph[k]).map(k=>`<li>${k==='then'?D.y1:D.y2}: ${credit(D.ph[k])}</li>`).join('')}${(D.extra||[]).concat((D.tv||[]).map(t=>[t[0],t[1]+', '+t[2],t[3],t[4],t[5]])).map(e=>`<li>${esc(e[1])}. ${esc(e[2])}, <a href="${esc(e[4])}">${esc(e[3])}</a></li>`).join('')}<li>Darkroom example: Moonliner. HarshLight, <a href="${C}Moonliner_(7492778336).jpg">CC BY 2.0</a>, put through the ${esc(L[0])} look on this site.</li></ul>
   <p>Some photos were cut out of their backgrounds for this site. Where a photo carries a share-alike licence, the changed version is offered under the same licence. ${has3d?'The 3D object is drawn in code; it is not a model of any real product and carries no brand.':''} Music: Sergei Rachmaninoff, Piano Concerto No. 2, second movement, a public domain recording from Musopen via <a href="https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff_-_piano_concerto_no._2_in_c_minor,_op._18_-_ii._adagio_sostenuto.ogg">Wikimedia Commons</a>.</p>
   <p>Product and company names belong to their owners and are used only to describe the objects. This site is not affiliated with or endorsed by any company named.</p>

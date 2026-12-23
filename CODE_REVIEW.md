@@ -1091,3 +1091,17 @@ ocr delegate preview: 7 files reviewable (assets/doc.css, enclosure-3.html, reco
 - `/tmp/gen/sim_check.py`、`/tmp/gen/try_check.py`、`/tmp/gen/total_check.py` 重新跑过，无报错、无横向溢出。
 
 没验证：线上；真手机；Safari 和 Firefox。
+## 2026-12-22 then-again：物件页加“The years in between”一段，3D 模型加细节（v=39）
+
+内容：`o/story.js` 每个物件新增 `m`（四条事实：大字标签、小标题、一句说明、脚注号）和 `src2`（新增来源）。模板在图库和对比表之间加 `<section class="btw" id="years">`，第二条导航加 “In between”。Notes 列表改为 `src` 接 `src2` 连续编号，原有脚注号不变。
+每条事实都挂脚注，来源是 Wikipedia、Fujifilm、D23、Museum of Flight、HistoryLink、Time、Irish Times、GSMArena、SCMP、Statista、Fortune、MTV News 等公开页面；只取事实，句子自己写，没有引文。
+样式：`o/story.css` 末尾 `.btw`，四栏，≤1068px 两栏，≤734px 一栏。
+
+模型：`o/models.js` 倒角分段 3→5、曲线分段 8→14；随身听加窗框、四颗螺丝、蓝银接缝、侧面七道散热槽、播放键；拍立得镜头改成凸面玻璃加两圈金属环和滚花、加面板、背带扣、出片口框、闪光灯纹理。没有加任何品牌字样。
+
+审查（ocr delegate preview）：
+- 中：新段最初用了 `.years` 这个类名，和首屏 “1985 → 2016” 那一行的 `.hero-t .years` 撞名，首屏年份被缩进。已改名 `.btw`，截图确认恢复。
+- 低：`December 1949` 这类长标签在四栏下放不下，已缩写成 `Dec. 1949`，并把栏宽改成 `minmax(0,1fr)`。
+- 未发现其他问题。脚注号用脚本核对过：9 页每个脚注号都落在该页 Notes 条数以内。
+测试：shell.py 通过；9 页 × 4 个宽度（1345、1100、900、390）无报错、无横向溢出、标签不溢出；随身听和拍立得物件页的实时 3D 截图正常。
+未做：新增来源的链接没有逐条点开核对是否可访问。
