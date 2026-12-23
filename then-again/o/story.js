@@ -1,7 +1,7 @@
 // One engine for all nine object pages. Each page sets <body data-id="...">.
 import * as THREE from '../lib/three/three.module.min.js';
 import { buildModel, envFor, rbox, hole, ramp, ease } from './models.js';
-import { bar, foot, music, embed, embedInit, reveal, compare, dragScroll } from './chrome.js?v=43';
+import { bar, foot, music, embed, embedInit, reveal, compare, dragScroll } from './chrome.js?v=44';
 
 const C='https://commons.wikimedia.org/wiki/File:';
 const ORDER=['console','camera','tomorrow','television','flying-car','record','instant','flip-phone','walkman'];
@@ -42,8 +42,8 @@ const S={
   k:'Disneyland built the year 1986 in 1955. When the real future caught up, it rebuilt the old one.',
   th:'The year 1986, built in 1955',tp:'Tomorrowland opened with Disneyland in July 1955. Its rockets and machines showed visitors how they might live in 1986.',
   nh:'A future borrowed from old books',np:'The real future kept overtaking it, so the land was rebuilt again and again. The 1998 version stopped guessing and dressed itself in bronze and gold, after the novels of Jules Verne.',
-  g:[['Date','Opened July 1955','Rebuilt 1998'],['It shows','The year 1986','A future from old novels'],['The look','Rockets and new machines','Bronze and gold'],['The rocket','Full size, removed in 1966','A smaller copy']],
-  m:[['July 1955','A rocket at the gate','The Rocket to the Moon ride opened on July 22, 1955, under a tall rocket painted in airline colours.',[2]],['1966','The rocket comes down','The land closed to be rebuilt, and the rocket was removed.',[2,3]],['1967','New Tomorrowland','The first full rebuild opened in the summer of 1967.',[3,4]],['1998','Rebuilt as a past future','The second rebuild looked back on purpose. A smaller copy of the 1955 rocket returned.',[3]]],
+  g:[['Date','Opened July 1955','Rebuilt 1998'],['It shows','The year 1986','A future from old novels'],['The look','Rockets and new machines','Bronze and gold'],['The rocket','Removed in 1966','Rebuilt as a copy']],
+  m:[['July 1955','A rocket at the gate','The Rocket to the Moon ride opened on July 22, 1955, under a tall rocket painted in airline colours.',[2]],['1966','The rocket comes down','The land closed to be rebuilt, and the rocket was removed.',[2,3]],['1967','New Tomorrowland','The first full rebuild opened in the summer of 1967.',[3,4]],['1998','Rebuilt as a past future','The second rebuild looked back on purpose. A copy of the 1955 rocket returned.',[3]]],
   src2:[['D23, Rocket to the Moon','https://d23.com/a-to-z/rocket-to-the-moon/'],['Yesterland, Moonliner','https://www.yesterland.com/moonlinerhomage.html'],['Disneyland press fact sheet, Tomorrowland','https://disneyexperiences.com/disneyland-press/fact/tomorrowland-at-disneyland-park-fact-sheet/']],
   src:[['TouringPlans, Tomorrowland at Disneyland','https://touringplans.com/disneyland/lands/tomorrowland']],
   ph:{then:['Moonliner, the 1955 rocket rebuilt','HarshLight','CC BY 2.0',C+'Moonliner_(7492778336).jpg'],now:['Astro Orbiter','SolarSurfer','Public domain',C+'Astro_Orbiter.JPG']}},
@@ -75,8 +75,8 @@ const S={
   th:'Turn it over halfway',tp:'For decades a vinyl record was simply how you owned music. You played it at home and flipped it at the end of side one. After 1987 the compact disc sold more.',
   nh:'Back ahead of the CD',np:'In 2022 Americans bought 41 million vinyl albums and 33 million CDs, the first year records led since 1987. The best sellers were new albums by Taylor Swift and Harry Styles.',
   g:[['Its role','The normal way to own music','One choice among many'],['U.S. sales','Ahead of CDs until 1987','41 million albums in 2022'],['What is pressed on it','That year’s music','Still that year’s music'],['The lead','Lost to the CD in 1988','Taken back in 2022']],
-  m:[['June 1948','The long-playing record','Columbia Records showed the LP at a press conference in New York on June 21, 1948.',[2]],['1988','The CD passes it','Compact discs outsold vinyl records in the U.S. for the first time.',[3]],['1.3 million','Vinyl records sold in 2007','The U.S. total for the year, by the record industry’s own count.',[4]],['2008','Record Store Day','Independent shops held the first one to bring people back through the door.',[5]]],
-  src2:[['Wikipedia, LP record','https://en.wikipedia.org/wiki/LP_record'],['MTV News, CDs bury vinyl','https://www.mtv.com/news/8nzpof/digital-flashback-cds-bury-vinyl'],['Statista, vinyl sales surpass CDs for the first time since 1987','https://statista.com/chart/amp/29781/cd-and-vinyl-album-sales-in-the-united-states'],['Fortune, vinyl record sales are at a 28-year high, 2016','https://fortune.com/2016/04/16/vinyl-sales-record-store-day/']],
+  m:[['June 1948','The long-playing record','Columbia Records showed the LP at a press conference in New York on June 21, 1948.',[2]],['1988','The CD passes it','By 1988 compact discs were outselling LPs.',[2]],['1.3 million','Vinyl records sold in 2007','The U.S. total for the year, by the record industry’s own count.',[3]],['2008','Record Store Day','Independent shops held the first one to bring people back through the door.',[4]]],
+  src2:[['Wikipedia, LP record','https://en.wikipedia.org/wiki/LP_record'],['Statista, vinyl sales surpass CDs for the first time since 1987','https://statista.com/chart/amp/29781/cd-and-vinyl-album-sales-in-the-united-states'],['Fortune, vinyl record sales are at a 28-year high, 2016','https://fortune.com/2016/04/16/vinyl-sales-record-store-day/']],
   src:[['CBS News, vinyl record sales top CDs for the first time since 1987','https://www.cbsnews.com/news/vinyl-record-sales-top-cds-first-time-since-1987']],
   ph:{then:['Technics SL-1200MK2','32bitmaschine','CC BY-SA 2.5',C+'Technics_SL-1200MK2-2.jpg'],now:['Turntable playing coloured vinyl','M. Johnson','CC BY 2.0',C+'Audio-Technica_turntable_playing_coloured_vinyl.jpg']}},
  'instant':{t:'One button, one photo',y1:'1977',y2:'2017',lk:'1977',hero:'3d',
@@ -97,7 +97,7 @@ const S={
   th:'Snap it shut',tp:'Motorola launched the Razr V3 in 2004. It was very thin, and you ended a call by snapping it closed. For a few years everyone wanted one.',
   nh:'One screen that bends',np:'In November 2019 Motorola showed a new Razr that folds the same way. Inside is a single 6.2-inch screen that bends, with a hidden mode that draws the 2004 keypad. It cost $1,499.',
   g:[['Launched','2004','November 2019'],['Inside','A keypad and a small screen','One 6.2-inch folding screen'],['Hidden extra','None','A mode that imitates the 2004 keypad'],['Sold','130 million in four years','At $1,499']],
-  m:[['July 2004','Shown in Chicago','Motorola unveiled the Razr V3 on July 27, 2004. It reached U.S. shops that November.',[2]],['13.9 mm','Thick','The thinnest flip phone of its time. Popular phones that year were about 19 mm.',[3]],['50 million','Sold by July 2006','Within two years of launch.',[3]],['130 million','Sold by 2008','The total when Motorola stopped making it, four years after launch.',[2,3]]],
+  m:[['July 2004','Shown in Chicago','Motorola unveiled the Razr V3 on July 27, 2004. It reached U.S. shops that November.',[2]],['13.9 mm','Thick','The thinnest flip phone of its time. Popular phones that year were about 19 mm.',[3]],['50 million','Sold by 2006','Within two years of launch.',[3]],['130 million','Sold by 2008','The total when Motorola stopped making it, four years after launch.',[2,3]]],
   src2:[['Wikipedia, Motorola Razr V3','https://en.wikipedia.org/wiki/Motorola_Razr_V3'],['GSMArena, Flashback: Motorola RAZR V3','https://www.gsmarena.com/flashback_motorola_razr_v3-news-40230.php']],
   src:[['IT Pro, the 2019 Motorola Razr','https://www.itpro.com/mobile-phones/34820/motorola-gives-the-iconic-razr-a-stunning-2019-redesign']],
   ph:{then:['Motorola RAZR V3','Raimond Spekking','CC BY-SA 4.0',C+'Motorola_RAZR_V3-4900.jpg'],now:['Moto Razr 2020','Booredatwork.com','CC BY 3.0',C+'Moto_Razr_2020.png']}},
@@ -142,6 +142,7 @@ function burst(n,r1,long,short){ let d='';
 /* ---------- page ---------- */
 const prev=nb(-1), next=nb(1);
 const DR=DRAW[D.draw]||'';
+const MOTION={walkman:'hero-walkman-5',instant:'hero-instant-5',record:'motion-record-1','flip-phone':'motion-flip-1'};
 const nowFace=D.ph.now?`<img src="${img('cut-'+id+'-now')}" alt="">`:DR;
 document.title=`${D.t} · Then, Again`;
 const yr=y=>{ const m=/^(\d{4})(s?)$/.exec(y); return m?{v:+m[1]+(m[2]?5:0),about:!!m[2]}:null; };
@@ -176,6 +177,7 @@ ${bar('../../',{cta:`../../#machine/${D.lk}/${id}`,here:'objects',crumb:esc(D.t)
   <div class="srow" id="srow">
     <figure class="sc"><div class="ph"><img src="${img('raw-'+id+'-then')}" alt="${esc(D.ph.then[0])}" loading="lazy" decoding="async"></div><figcaption><h3>${esc(D.th)}.</h3><p>${esc(D.tp)}</p><small>${credit(D.ph.then)}</small></figcaption></figure>
     <figure class="sc ${D.ph.now?'':'drawn'}"><div class="ph">${D.ph.now?`<img src="${img('raw-'+id+'-now')}" alt="${esc(D.ph.now[0])}" loading="lazy" decoding="async">`:DR}</div><figcaption><h3>${esc(D.nh)}.</h3><p>${esc(D.np)}${fn}</p><small>${D.ph.now?credit(D.ph.now):esc(D.drawNote)}</small></figcaption></figure>
+    ${MOTION[id]?`<figure class="sc mot${id==='flip-phone'?' fit':''}"><div class="ph"><video muted playsinline loop preload="none" poster="../../img/${MOTION[id]}.jpg"><source src="../../img/${MOTION[id]}.webm" type="video/webm"><source src="../../img/${MOTION[id]}.mp4" type="video/mp4"></video></div><figcaption><h3>In motion.</h3><small>Drawn and lit in code for this site. It is not a model of any real product and carries no brand.</small></figcaption></figure>`:''}
     ${(D.extra||[]).map(e=>`<figure class="sc"><div class="ph"><img src="${img(e[0])}" alt="${esc(e[1])}" loading="lazy" decoding="async"></div><figcaption><h3>${esc(e[1])}.</h3><small>${esc(e[2])}, <a href="${esc(e[4])}">${esc(e[3])}</a></small></figcaption></figure>`).join('')}
   </div>
   <div class="gnav" id="gnav"><div class="gdots" id="gdots" role="tablist" aria-label="Pictures"></div><button type="button" class="gpp" id="gpp" aria-pressed="false" aria-label="Pause the pictures"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M7 5v10M13 5v10"/><path class="pl" d="M7 5l8 5-8 5z"/></svg></button></div>
@@ -318,6 +320,7 @@ document.querySelectorAll('.sc .ph img').forEach(im=>{ const f=()=>{ if(im.natur
   sr.addEventListener('pointerdown',()=>{ hold=true; arm(); }); addEventListener('pointerup',()=>{ if(hold){ hold=false; arm(); } });
   if('IntersectionObserver' in window) new IntersectionObserver(es=>{ seen=es[0].isIntersecting; arm(); },{threshold:.4}).observe(sr); else seen=true;
   if(cards.length<2) $('gnav').hidden=true; mark();
+  const mv=sr.querySelector('.mot video'); if(mv&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const p=mv.play(); if(p) p.catch(()=>{}); } else mv.pause(); }),{root:sr,threshold:.6}).observe(mv);
   const gn=$('gnav'); if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>gn.classList.toggle('on',e.isIntersecting)),{rootMargin:'-35% 0px -25% 0px'}).observe(sr); else gn.classList.add('on'); }
 /* ---------- compare slider ---------- */
 { const sl=$('ba'); if(sl) compare(sl); }

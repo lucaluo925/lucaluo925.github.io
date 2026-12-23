@@ -1251,3 +1251,18 @@ NearU 仓库那边的改动记在它自己的 `docs/CODE_REVIEW.md`（`/api/item
 ## 2026-12-22 then-again：首页视频底边的接缝（v=43）
 
 线上截图里，拍立得那张卡片在视频结束的位置（按钮那一行上方）有一条横向色差：编码后的地面色和卡片底色 #dfe2e8 差一点。`index.html` 给两段视频加了向下渐隐的遮罩（82% 到 99%），接缝消失。本地 1345 宽截图确认。shell.py 通过。
+
+## 2026-12-22 then-again：其余来源逐页核对；四个 3D 物件的图库加“In motion”一张（v=44）
+
+来源核对（WebFetch 逐页打开 14 条）：D23、Yesterland、Disneyland fact sheet、Museum of Flight、HistoryLink、Wikipedia Aerocar、Fujifilm QuickSnap、Disposable America、GSMArena、Wikipedia Razr V3、Irish Times、Time、Wisconsin 101 共 13 条能打开且内容一致。查出并改了四处（`o/story.js`）：
+- MTV News 那条链接现在打开是 MTV 首页，没有原文。已删掉这条来源，“1988 年 CD 超过黑胶”改引 Wikipedia LP record，后面两条脚注号顺移（4→3、5→4）。
+- Yesterland 没有明说 1998 年回来的火箭比原来小，页面和对比表里的 “smaller copy” 改成 “a copy”。
+- GSMArena 只说上市两年后卖到 5000 万台，没说 7 月，“Sold by July 2006” 改成 “Sold by 2006”。
+- 对比表火箭一行改成 “Removed in 1966 / Rebuilt as a copy”。
+至此本轮新增的来源全部打开过一遍。
+
+内容：随身听、拍立得、唱片机、翻盖手机四页的图库各加一张 “In motion”，放离线渲染的视频（前两页复用首页那两段，后两页新渲染 `img/motion-record-1.*`、`img/motion-flip-1.*`，各 6 秒）。说明文字写明是为本站用代码画的、不是任何真实产品的模型。视频滑到图库正中才播放，滑走暂停，系统设了减少动效时不自动播。翻盖手机画面偏高，改成完整显示并在左右渐隐。
+
+审查（ocr delegate preview）：未发现问题。视频 `preload="none"`，不进图库不会下载。
+测试：shell.py 通过；9 页 × 2 个宽度无报错、无横向溢出、无图片或视频加载失败，脚注号都在 Notes 条数以内；四页点到 “In motion” 那个圆点后视频在播。
+已知：图库每 5 秒自动翻页，停在 “In motion” 时视频播不完就会翻走，要看完需要点暂停。
