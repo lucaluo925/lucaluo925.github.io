@@ -1,7 +1,7 @@
 // One engine for all nine object pages. Each page sets <body data-id="...">.
 import * as THREE from '../lib/three/three.module.min.js';
 import { buildModel, envFor, rbox, hole, ramp, ease } from './models.js';
-import { bar, foot, music, embed, embedInit, reveal, compare, dragScroll } from './chrome.js?v=44';
+import { bar, foot, music, embed, embedInit, reveal, compare, dragScroll } from './chrome.js?v=45';
 
 const C='https://commons.wikimedia.org/wiki/File:';
 const ORDER=['console','camera','tomorrow','television','flying-car','record','instant','flip-phone','walkman'];
@@ -312,7 +312,7 @@ document.querySelectorAll('.sc .ph img').forEach(im=>{ const f=()=>{ if(im.natur
   cards.forEach((c,i)=>{ const d=document.createElement('button'); d.type='button'; d.setAttribute('role','tab'); d.setAttribute('aria-label','Picture '+(i+1)+' of '+cards.length); d.innerHTML='<i></i>'; d.onclick=()=>go(i,true); dots.appendChild(d); });
   const left=i=>cards[i].offsetLeft-cards[0].offsetLeft;
   const mark=()=>{ [...dots.children].forEach((d,i)=>{ d.classList.toggle('on',i===cur); d.setAttribute('aria-selected',i===cur); d.classList.remove('run'); }); cards.forEach((c,i)=>c.classList.toggle('on',i===cur)); arm(); };
-  const arm=()=>{ clearTimeout(timer); const d=dots.children[cur]; if(!d) return; d.classList.remove('run'); if(paused||!seen||hold||cards.length<2) return; void d.offsetWidth; d.classList.add('run'); timer=setTimeout(()=>go((cur+1)%cards.length,false),DUR); };
+  const arm=()=>{ clearTimeout(timer); const d=dots.children[cur]; if(!d) return; d.classList.remove('run'); if(paused||!seen||hold||cards.length<2) return; const mv2=cards[cur].querySelector('video'), dur=mv2&&mv2.duration>0?Math.max(DUR,Math.round(mv2.duration*1000)+400):(mv2?7000:DUR); d.style.setProperty('--dur',dur+'ms'); void d.offsetWidth; d.classList.add('run'); timer=setTimeout(()=>go((cur+1)%cards.length,false),dur); };
   function go(i,user){ cur=i; sr.scrollTo({left:left(i),behavior:reduce?'auto':'smooth'}); mark(); if(user) pp.focus({preventScroll:true}); }
   let rs=0; sr.addEventListener('scroll',()=>{ clearTimeout(rs); rs=setTimeout(()=>{ let best=0,bd=1e9; cards.forEach((c,i)=>{ const d=Math.abs(left(i)-sr.scrollLeft); if(d<bd){ bd=d; best=i; } }); if(best!==cur){ cur=best; mark(); } },140); },{passive:true});
   const setP=v=>{ paused=v; pp.setAttribute('aria-pressed',v); pp.setAttribute('aria-label',v?'Play the pictures':'Pause the pictures'); arm(); };

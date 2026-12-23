@@ -335,7 +335,7 @@ h2{font-weight:600;font-size:clamp(32px,4vw,56px);line-height:1.07;letter-spacin
 .gdots button.on{width:48px;background:rgba(0,0,0,.42)}
 .gdots button i{position:absolute;inset:0;background:rgba(0,0,0,.8);border-radius:8px;transform-origin:0 50%;transform:scaleX(0);opacity:0}
 .gdots button.on i{opacity:1}.gdots button.on:not(.run) i{transform:scaleX(1)}
-.gdots button.run i{animation:gfill 5s linear forwards}
+.gdots button.run i{animation:gfill var(--dur,5s) linear forwards}
 @keyframes gfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .gpp{width:56px;height:56px;border-radius:50%;border:0;background:rgba(210,210,215,.64);cursor:pointer;display:grid;place-items:center;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
 .gpp svg{width:20px;height:20px;fill:none;stroke:rgba(0,0,0,.8);stroke-width:2.6;stroke-linecap:round}.gpp .pl{display:none;fill:rgba(0,0,0,.8);stroke:none}.gpp[aria-pressed="true"] .pl{display:block}.gpp[aria-pressed="true"] .pa{display:none}
