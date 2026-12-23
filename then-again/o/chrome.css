@@ -148,3 +148,5 @@ html:root{--gut:max(clamp(18px,6.25vw,84px),calc(50% - 600px))}
 
 .topbar{height:44px!important}
 html:not(.embed) .lnav{top:44px}
+@media (min-width:735px){ .kcard{height:680px} }
+footer.site,footer.site span{color:rgba(0,0,0,.56)!important}
