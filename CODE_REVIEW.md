@@ -1238,3 +1238,7 @@ NearU 仓库那边的改动记在它自己的 `docs/CODE_REVIEW.md`（`/api/item
 - 旧脚本 sim_check、try_check、act_check、act_check2、fw_check、total_check 重跑，除上面那条已知提示外无报错。
 
 没验证：真实域名下的跨域读取要等推送后在线上看；真手机；Safari 和 Firefox；DIN 字体只在 Mac 和 Windows 上有，其他系统回退到系统黑体。
+
+## 2026-12-22 FairShare 网页版，补偿金额的颜色
+
+线上看截图发现模式 B 里“建议补贴 / 建议获得补偿”的金额是白色，本意是橙色（整页唯一的强调色留给要动钱的那个数）。原因是 `.deal p b` 的白色盖过了 `.hot`。改成 `.deal p b.hot` 单独指定颜色。只改这一条 CSS，`fs_check.py` 重跑通过。
