@@ -1157,3 +1157,21 @@ ocr delegate preview: 7 files reviewable (assets/doc.css, enclosure-3.html, reco
 审查：只有 CSS 和文件名替换，未发现问题。
 测试：shell.py 通过；首页 1345、1024、390 三个宽度截图，物件和相纸都在标题上方，不压字；两段视频加载的是 -4 文件，随身听 9.2 秒循环播放，拍立得 5 秒播完停住。
 已知：阴影远端还能看出 6 层叠影；要更干净得把每帧采样数加到 16 以上，这台机器渲染一遍约 1.5 小时。唱片机和翻盖手机的模型这一轮没加细节。
+
+## 2026-12-22 NearU 和 FairShare 从新股转成已上市
+
+用户指出 NearU 这类项目本来就有网站，可以直接放。查到两个：
+- NearU：公开仓库 `lucaluo925/NearU`（Next.js，`vercel.json`），代码里写的线上地址是 `https://davis-explorer.vercel.app/`。打开正常，首页标题 “NearU — Your campus. Your city.”，能嵌进别的页面。
+- FairShare：公开仓库 `lucaluo925/fair-division-lab`，README 里的 Live Demo 是 `https://fairdivisionlab-fd6majrlizgnvoa3y5fnui.streamlit.app/`。我打开时它处于休眠（Streamlit 免费托管闲置后会睡），点了页面上的唤醒按钮，约 30 秒后正常运行。加 `?embed=true` 可以嵌入。
+
+改动（只动 `index.html` 的数据）
+- 000010 NearU、000006 FairShare 去掉待上市，加上“打开”和“试玩”的地址、一句简介和各 5 条公告。
+- NearU 的公告取自线上首页和仓库：六个分类、四个每日抓取的来源（`scripts/ingest/sources/`）、清理规则（`app/api/cron/cleanup`，开始时间早于两天前的删掉）、传海报由 AI 填表、筛选项。
+- FairShare 的公告取自它的 README：报价、匈牙利算法、SLSQP、零和补偿，以及线上页面上的两种租金模式。
+- 两只票的涨跌规则都是“试玩里每停留半分钟涨一点”，因为它们在别的域名上，看不到里面的操作。
+
+审查结论（ocr delegate preview，1 个文件，手工看）：只加了数据，无 High / Medium。
+- Low：FairShare 的演示闲置后会再睡，访客在试玩框里会先看到 Streamlit 的休眠页，要点一下唤醒再等半分钟。根治办法是照 FuelWorth 的做法把它做成本站的静态网页版，源码已经拿到，这次没做。
+
+测试：两只票在总站里选中后点“试玩”，框里分别读到 NearU 首页和 FairShare 页面的文字；`sim_check.py` 重跑无报错；11 个宽度 × 2 种语言无横向溢出。
+没验证：线上；真手机；Safari 和 Firefox。

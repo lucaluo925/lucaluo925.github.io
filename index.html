@@ -375,11 +375,28 @@ body.sec #feed{flex:1 1 76px}
         { zh: '差额不到 1 美元时会提醒绕路可能不值得', en: 'Under $1 of savings it warns the detour may not be worthwhile' },
         { zh: '只是估算，没有计入时间和车辆磨损', en: 'Estimates only, time and vehicle wear are not costed' }
       ] },
-    { code: '000006', zh: 'FairShare', en: 'FairShare', py: 'fairshare', cat: 'tool', pending: true },
+    { code: '000006', zh: 'FairShare', en: 'FairShare', py: 'fairshare', cat: 'tool',
+      url: 'https://fairdivisionlab-fd6majrlizgnvoa3y5fnui.streamlit.app/', play: 'https://fairdivisionlab-fd6majrlizgnvoa3y5fnui.streamlit.app/?embed=true',
+      dzh: '合租分房。房租固定，每个人对房间的估值不同，算出谁住哪间、谁补谁多少。', den: 'Room allocation for roommates. Rents are fixed and valuations differ. It works out who gets which room and who pays whom.',
+      news: [
+        { zh: '每个人给每间房报一个愿意出的价', en: 'Each person bids what every room is worth to them' },
+        { zh: '用匈牙利算法找总估值最高的分法', en: 'The Hungarian algorithm finds the assignment with the highest total value' },
+        { zh: '用 SLSQP 算一组接近无嫉妒的价格', en: 'SLSQP computes prices that approximate envy-freeness' },
+        { zh: '补偿是零和的，有人多付就有人少付', en: 'Side payments are zero-sum' },
+        { zh: '有两种模式，总预算动态分摊，或固定房价加补偿参考', en: 'Two modes, splitting a total budget or fixed rents with suggested compensation' }
+      ] },
     { code: '000007', zh: '3D选座', en: 'Seat Picker', py: '3dxz', cat: 'play', pending: true },
     { code: '000008', zh: '明略', en: 'Minglue', py: 'ml', cat: 'play', pending: true },
     { code: '000009', zh: '取景课', en: 'Shotwise', py: 'qjk', cat: 'tool', pending: true },
-    { code: '000010', zh: 'NearU', en: 'NearU', py: 'nearu', cat: 'tool', pending: true },
+    { code: '000010', zh: 'NearU', en: 'NearU', py: 'nearu', cat: 'tool', url: 'https://davis-explorer.vercel.app/', play: 'https://davis-explorer.vercel.app/',
+      dzh: 'UC Davis 和 Davis 周边的活动、吃的、自习点和户外去处。', den: 'Events, food, study spots and outdoor places around UC Davis and Davis.',
+      news: [
+        { zh: '六个分类，活动、吃的、户外、自习、购物、校园', en: 'Six categories, from events and food to study spots and campus' },
+        { zh: '每天自动抓一次学校、图书馆、植物园和本地的活动', en: 'Events from the university, its library, the arboretum and local sources are fetched once a day' },
+        { zh: '开始时间过去两天的活动每天自动清掉', en: 'Events that started more than two days ago are removed daily' },
+        { zh: '上传一张海报，AI 填好其余信息', en: 'Upload a flyer and AI fills in the rest' },
+        { zh: '能按今天、今晚、免费来筛', en: 'Filter by today, tonight or free' }
+      ] },
     { code: '000011', zh: 'HoverLingua', en: 'HoverLingua', py: 'hoverlingua', cat: 'tool', pending: true },
     { code: '000012', zh: '法律突破口', en: 'Legal Breakthrough', py: 'flttk', cat: 'tool', pending: true },
     { code: '000013', zh: 'vibecut', en: 'vibecut', py: 'vibecut', cat: 'tool', pending: true },
