@@ -987,3 +987,13 @@ ocr delegate preview: 7 files reviewable (assets/doc.css, enclosure-3.html, reco
 
 审查：只有一条 CSS 规则和 ?v= 版本号，未发现问题。测试：shell.py 通过；暗房页 1345 与 390 宽无报错、无横向溢出。
 注意：整页截图（full_page）下卡片区是空白的，这是进场动画没触发和固定背景画布造成的截图假象，滚动到位后正常，不用再查。
+
+## 2026-12-22 then-again：物件页章节标题与圆点条（v=38）
+
+对 apple.com/airpods-pro 实测：产品页所有章节标题都是 56px/60px 左对齐（x=83），章节上留白 160px。
+线上物件页实测：图库标题 56px 一致；“Then and now” 和暗房段标题是 64px，不一致，已改为 56px（`o/story.css`）。`.spec` 上 160 下 80，`#dk` 上 80 下 160（≥735px）。
+
+修掉上一提交带进来的一个问题：`.gnav` 改成 sticky 之后，图库刚从屏幕下方进入时，圆点条会被顶到章节顶部，压在标题上（线上实测圆点条 y=1864，标题 y=1878）。现在 `o/story.js` 用 IntersectionObserver 观察 `#srow`，幻灯进入视口中段时才给 `.gnav` 加 `on`，CSS 用 opacity 和 visibility 显隐。不支持 IntersectionObserver 时直接显示。
+
+审查（ocr delegate preview）：story.css、story.js 两处实质改动，其余是版本号。未发现问题。隐藏状态用 visibility:hidden，键盘焦点不会落到看不见的按钮上。
+测试：shell.py 通过；console 页 1345 和 390 宽四个滚动位置：图库刚露头时圆点条不显示，幻灯在屏幕内时显示，滚到对比表后不显示；9 个物件页 × 2 个宽度无报错、无横向溢出。

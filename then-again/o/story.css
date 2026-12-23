@@ -366,3 +366,9 @@ h2{font-weight:600;font-size:clamp(32px,4vw,56px);line-height:1.07;letter-spacin
 @media (min-width:735px){ .story h2{margin-bottom:80px!important} }
 .gnav{position:sticky;bottom:22px;z-index:6;margin-top:22px;padding-top:0!important;pointer-events:none}.gnav>*{pointer-events:auto}
 .hero-buy .btn{line-height:1.353!important}
+
+/* every section heading on the product page is 56px/60px left (measured on apple.com/airpods-pro); section spacing 160px */
+.spec h2,#dk h2{font:600 clamp(32px,4.2vw,56px)/1.0714 var(--display)!important;letter-spacing:-.005em!important;text-align:left}
+@media (min-width:735px){ .spec{padding-top:160px!important;padding-bottom:80px!important} #dk{padding-top:80px!important;padding-bottom:160px!important} }
+/* the dots bar shows only while the slides themselves are on screen, so it never lands on the heading */
+.gnav{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}.gnav.on{opacity:1;visibility:visible;transition:opacity .3s ease}

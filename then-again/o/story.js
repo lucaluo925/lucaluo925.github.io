@@ -1,7 +1,7 @@
 // One engine for all nine object pages. Each page sets <body data-id="...">.
 import * as THREE from '../lib/three/three.module.min.js';
 import { buildModel, envFor, rbox, hole, ramp, ease } from './models.js';
-import { bar, foot, music, embed, embedInit, reveal, compare, dragScroll } from './chrome.js?v=37';
+import { bar, foot, music, embed, embedInit, reveal, compare, dragScroll } from './chrome.js?v=38';
 
 const C='https://commons.wikimedia.org/wiki/File:';
 const ORDER=['console','camera','tomorrow','television','flying-car','record','instant','flip-phone','walkman'];
@@ -292,7 +292,8 @@ document.querySelectorAll('.sc .ph img').forEach(im=>{ const f=()=>{ if(im.natur
   pp.onclick=()=>setP(!paused); setP(paused);
   sr.addEventListener('pointerdown',()=>{ hold=true; arm(); }); addEventListener('pointerup',()=>{ if(hold){ hold=false; arm(); } });
   if('IntersectionObserver' in window) new IntersectionObserver(es=>{ seen=es[0].isIntersecting; arm(); },{threshold:.4}).observe(sr); else seen=true;
-  if(cards.length<2) $('gnav').hidden=true; mark(); }
+  if(cards.length<2) $('gnav').hidden=true; mark();
+  const gn=$('gnav'); if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>gn.classList.toggle('on',e.isIntersecting)),{rootMargin:'-35% 0px -25% 0px'}).observe(sr); else gn.classList.add('on'); }
 /* ---------- compare slider ---------- */
 { const sl=$('ba'); if(sl) compare(sl); }
 
