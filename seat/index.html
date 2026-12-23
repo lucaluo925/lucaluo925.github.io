@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>温布利选座</title>
+<title>Wembley seat picker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Saira+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -43,7 +43,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--c-navy); outlin
 .float .v { font-size: 17px; font-weight: 700; line-height: 1.25; }
 .float .side { padding: 8px 14px 9px; border-left: 1px solid #e6e8ee; text-align: right; }
 .float .side .v { color: var(--c-seat); font-size: 20px; font-weight: 600; }
-.float.fixed { left: 50%; top: auto; bottom: 9%; transform: translateX(-50%); }
+.float.fixed { left: 50%; top: auto; bottom: 9%; transform: translateX(-50%); max-width: calc(100% - 16px); white-space: normal; }
+.float.fixed .main { min-width: 0; }
+.float.fixed .side { flex: none; white-space: nowrap; }
 
 .ticket { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(600px, calc(100% - 32px)); display: grid; grid-template-columns: 44% 1fr 78px; overflow: hidden; }
 .ticket .view { position: relative; border: 0; padding: 0; background: #222; min-height: 190px; }
@@ -73,7 +75,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--c-navy); outlin
 .full .cap { position: absolute; left: 14px; right: 14px; bottom: 46px; margin: 0; font-size: 12px; color: #fff; text-shadow: 0 1px 4px #000; }
 .full .cap a { color: #fff; }
 
-.tag { position: absolute; left: 14px; bottom: 12px; border: 0; border-radius: 20px; padding: 5px 12px; font-size: 12px; background: rgba(21, 23, 29, 0.72); color: #fff; }
+.foot { position: absolute; left: 14px; bottom: 12px; display: flex; gap: 8px; }
+.tag { border: 0; border-radius: 20px; padding: 5px 12px; font-size: 12px; background: rgba(21, 23, 29, 0.72); color: #fff; }
 .hint { position: absolute; right: 14px; bottom: 12px; margin: 0; border-radius: 20px; padding: 5px 12px; font-size: 12px; background: rgba(21, 23, 29, 0.72); color: #fff; pointer-events: none; }
 .toast { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); padding: 10px 18px; font-weight: 500; text-align: center; max-width: calc(100% - 32px); }
 .credits { position: absolute; left: 14px; bottom: 48px; width: min(460px, calc(100% - 28px)); max-height: 60%; overflow: auto; padding: 14px 16px; }
@@ -92,48 +95,48 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--c-navy); outlin
 </head>
 <body>
 <div id="app">
-  <canvas id="scene" aria-label="温布利球场三维座位图"></canvas>
-  <img id="aerial" src="img/wa1.jpg" alt="温布利球场航拍">
+  <canvas id="scene" data-wl="map"></canvas>
+  <img id="aerial" src="img/wa1.jpg" alt="" data-wa="aerial">
 
   <div class="float card" id="float" hidden></div>
   <div class="guide card float" id="guide" hidden style="position:absolute"></div>
 
   <div class="ticket card" id="ticket" hidden role="dialog" aria-labelledby="tkBlock">
-    <button class="view" id="tkView" type="button" aria-label="全屏看这个视角"><img id="tkImg" alt=""><span id="tkTag">你的视角</span></button>
+    <button class="view" id="tkView" type="button" data-wl="seeFull"><img id="tkImg" alt=""><span id="tkTag"></span></button>
     <div class="info">
       <p class="k" id="tkWhere"></p>
       <h2 id="tkBlock"></h2>
       <dl>
-        <div><dt class="k">排</dt><dd class="num" id="tkRow"></dd></div>
-        <div><dt class="k">座</dt><dd class="num" id="tkSeat"></dd></div>
-        <div><dt class="k">入口</dt><dd class="num" id="tkGate"></dd></div>
+        <div><dt class="k" data-w="row"></dt><dd class="num" id="tkRow"></dd></div>
+        <div><dt class="k" data-w="seat"></dt><dd class="num" id="tkSeat"></dd></div>
+        <div><dt class="k" data-w="gate"></dt><dd class="num" id="tkGate"></dd></div>
       </dl>
       <div class="btns">
         <button class="pill" id="tkMain" type="button"></button>
         <button class="link" id="tkAlt" type="button"></button>
       </div>
     </div>
-    <div class="stub"><span class="k">人民币</span><div class="bar" aria-hidden="true"></div><span class="v num" id="tkPrice"></span></div>
+    <div class="stub"><span class="k" data-w="cny"></span><div class="bar" aria-hidden="true"></div><span class="v num" id="tkPrice"></span></div>
   </div>
 
   <div class="full" id="full" hidden>
     <img id="fullImg" alt="">
     <div class="top card float" style="position:absolute">
-      <div class="main"><div class="k" id="fuFrom"></div><div class="v">实拍视角</div><div class="k" id="fuTier"></div></div>
-      <div class="side"><div class="k">人民币</div><div class="v num" id="fuPrice"></div></div>
+      <div class="main"><div class="k" id="fuFrom"></div><div class="v" data-w="real"></div><div class="k" id="fuTier"></div></div>
+      <div class="side"><div class="k" data-w="cny"></div><div class="v num" id="fuPrice"></div></div>
     </div>
     <div class="acts">
-      <button class="pill" id="fuOk" type="button">确认这张票</button>
-      <button class="pill ghost" id="fuBack" type="button">换个座位</button>
-      <button class="pill ghost" id="fuNext" type="button">换一张照片</button>
+      <button class="pill" id="fuOk" type="button" data-w="ok"></button>
+      <button class="pill ghost" id="fuBack" type="button" data-w="back"></button>
+      <button class="pill ghost" id="fuNext" type="button" data-w="next"></button>
     </div>
     <p class="cap" id="fuCap"></p>
   </div>
 
   <div class="toast card" id="toast" hidden role="status"></div>
   <div class="credits card" id="credits" hidden></div>
-  <button class="tag" id="tag" type="button">非官方演示，照片来源</button>
-  <p class="hint" id="hint">单指拖动旋转，滚动或双指推近</p>
+  <div class="foot"><button class="tag" id="tag" type="button" data-w="tag"></button><button class="tag" id="lang" type="button" data-w="toggle"></button></div>
+  <p class="hint" id="hint" data-w="hint"></p>
 </div>
 
 <script src="three.min.js"></script>
@@ -143,10 +146,59 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--c-navy); outlin
 var $ = function (id) { return document.getElementById(id); };
 var app = $('app'), canvas = $('scene');
 function fail(msg) { var d = document.createElement('div'); d.className = 'fail'; d.textContent = msg; app.appendChild(d); }
-if (!window.THREE) { fail('三维引擎没有加载出来，刷新页面再试一次。'); return; }
+
+/* ---------- 两种语言，和站上其他页面共用同一个设置，默认英文 ---------- */
+var lang = 'en';
+try { if (localStorage.getItem('luca.lang') === 'zh') lang = 'zh'; } catch (e) { /* 读不到就用默认 */ }
+var WORDS = {
+  zh: {
+    title: '温布利选座', map: '温布利球场三维座位图', aerial: '温布利球场航拍', seeFull: '全屏看这个视角', toggle: 'EN',
+    row: '排', seat: '座', gate: '入口', cny: '人民币', cnyFrom: '人民币起', real: '实拍视角', ok: '确认这张票', back: '换个座位', next: '换一张照片',
+    tag: '非官方演示，照片来源', hint: '单指拖动旋转，滚动或双指推近',
+    noThree: '三维引擎没有加载出来，刷新页面再试一次。', noGL: '这个浏览器没有开启 WebGL，换一个浏览器或者打开硬件加速再试。',
+    stands: ['北看台', '东看台', '南看台', '西看台'], tiers: ['下层', '俱乐部层', '上层'], sep: '，',
+    blk: function (n) { return n + ' 区'; }, rs: function (r, n) { return r + ' 排 ' + n + ' 座'; }, left: function (n) { return '余 ' + n + ' 座'; },
+    club: '俱乐部层，Club Wembley', clubLeft: function (n) { return '余 ' + n + ' 席，选一个俱乐部席位'; },
+    yourView: '你的视角', clubView: '俱乐部层的视角', viewFull: '全屏看视角', upgrade: function (d) { return '升级到俱乐部席 +' + d; }, keep: '就要这个座位',
+    from: function (b, r, n) { return '来自 ' + b + ' 区，' + r + ' 排 ' + n + ' 座'; },
+    cap: function (who, lic) { return '这一带看台的实拍，不是这个座位的精确视角。照片：' + who + '，' + lic + '，已缩小。'; },
+    done: function (b, r, n) { return '已选定 ' + b + ' 区 ' + r + ' 排 ' + n + ' 座。这是非官方演示，不会扣款，也不出票。'; },
+    credits: '照片来源', creditsP: '本页与温布利球场及其运营方无关，不售票。座位图为按公开资料搭的近似模型，区块位置和票价均为示意。照片来自维基共享资源，均已缩小，按各自许可使用。',
+    city: '伦敦', venue: '温布利球场', top: function (n) { return '余 ' + n + ' 座，拖动旋转，滚动推近'; },
+    dragStand: '拖动换看台，点击推近', clickIn: '点击推近', sold: '已售', yours: '，你的座位'
+  },
+  en: {
+    title: 'Wembley seat picker', map: '3D seat map of Wembley Stadium', aerial: 'Aerial photo of Wembley Stadium', seeFull: 'See this view full screen', toggle: '中文',
+    row: 'Row', seat: 'Seat', gate: 'Gate', cny: 'CNY', cnyFrom: 'CNY, from', real: 'Real photo', ok: 'Confirm this ticket', back: 'Pick another seat', next: 'Another photo',
+    tag: 'Unofficial demo. Photo credits', hint: 'Drag to spin. Scroll or pinch to zoom',
+    noThree: 'The 3D engine did not load. Refresh the page and try again.', noGL: 'WebGL is off in this browser. Try another browser or turn on hardware acceleration.',
+    stands: ['North Stand', 'East Stand', 'South Stand', 'West Stand'], tiers: ['Lower tier', 'Club level', 'Upper tier'], sep: ', ',
+    blk: function (n) { return 'Block ' + n; }, rs: function (r, n) { return 'Row ' + r + ', Seat ' + n; }, left: function (n) { return n + (String(n) === '1' ? ' seat left' : ' seats left'); },
+    club: 'Club level, Club Wembley', clubLeft: function (n) { return n + ' left. Pick a club seat'; },
+    yourView: 'Your view', clubView: 'Club level view', viewFull: 'View full screen', upgrade: function (d) { return 'Upgrade to club +' + d; }, keep: 'Keep this seat',
+    from: function (b, r, n) { return 'From Block ' + b + ', Row ' + r + ', Seat ' + n; },
+    cap: function (who, lic) { return 'A real photo from this part of the stand, not the exact view from this seat. Photo: ' + who + ', ' + lic + ', resized.'; },
+    done: function (b, r, n) { return 'Block ' + b + ', Row ' + r + ', Seat ' + n + ' is yours. This is an unofficial demo. Nothing is charged and no ticket is issued.'; },
+    credits: 'Photo credits', creditsP: 'This page is not affiliated with Wembley Stadium or its operator and sells no tickets. The seat map is an approximate model built from public information. Block positions and prices are illustrative. Photos come from Wikimedia Commons, all resized, each used under its own licence.',
+    city: 'London', venue: 'Wembley Stadium', top: function (n) { return n + ' seats left. Drag to spin, scroll to zoom'; },
+    dragStand: 'Drag to change stand, click to zoom', clickIn: 'Click to zoom', sold: 'Sold', yours: ', your seat'
+  }
+};
+function w() { return WORDS[lang]; }
+function fixedWords() {
+  var each = function (sel, set) { Array.prototype.forEach.call(document.querySelectorAll(sel), set); };
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.title = w().title;
+  each('[data-w]', function (n) { n.textContent = w()[n.getAttribute('data-w')]; });
+  each('[data-wl]', function (n) { n.setAttribute('aria-label', w()[n.getAttribute('data-wl')]); });
+  each('[data-wa]', function (n) { n.alt = w()[n.getAttribute('data-wa')]; });
+}
+fixedWords();
+
+if (!window.THREE) { fail(w().noThree); return; }
 var renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true }); }
-catch (e) { fail('这个浏览器没有开启 WebGL，换一个浏览器或者打开硬件加速再试。'); return; }
+catch (e) { fail(w().noGL); return; }
 
 /* ---------- 实拍照片 ---------- */
 var PHOTOS = {
@@ -203,14 +255,14 @@ function inv(x, z) {
   return { p: wrap(p), d: d };
 }
 function posClass(p) { path(p, 0); return o.seg === 0 || o.seg === 4 ? 'side' : o.seg === 2 || o.seg === 6 ? 'end' : 'corner'; }
-var STAND_NAMES = ['北看台', '东看台', '南看台', '西看台'], STAND_LETTER = ['N', 'E', 'S', 'W'];
+var STAND_LETTER = ['N', 'E', 'S', 'W'];      // 看台和各层的名字在上面的词表里
 function standOf(p) { var q = wrap(p + SEG[7] / 2), b = SEG[0] + SEG[1]; if (q < b) return 0; b += SEG[2] + SEG[3]; if (q < b) return 1; b += SEG[4] + SEG[5]; return q < b ? 2 : 3; }
 
 /* ---------- 三层看台 ---------- */
 var TIERS = [
-  { name: '下层', d0: 5, rows: 34, rd: 0.8, y0: 1.2, rise: 0.36, blocks: 44, num: 101 },
-  { name: '俱乐部层', d0: 33.5, rows: 14, rd: 0.85, y0: 15.5, rise: 0.5, blocks: 52, num: 201 },
-  { name: '上层', d0: 47, rows: 30, rd: 0.8, y0: 27.5, rise: 0.58, blocks: 52, num: 501 }
+  { d0: 5, rows: 34, rd: 0.8, y0: 1.2, rise: 0.36, blocks: 44, num: 101 },
+  { d0: 33.5, rows: 14, rd: 0.85, y0: 15.5, rise: 0.5, blocks: 52, num: 201 },
+  { d0: 47, rows: 30, rd: 0.8, y0: 27.5, rise: 0.58, blocks: 52, num: 501 }
 ];
 var CLUB = 1, PITCH = 0.5, AISLE = 0.75;
 function tierAt(d) { for (var t = 0; t < 3; t++) { var T = TIERS[t]; if (d >= T.d0 - 0.6 && d <= T.d0 + T.rows * T.rd + 0.2) return t; } return -1; }
@@ -404,22 +456,22 @@ function busy() { return !ticket.hidden || !full.hidden; }
 function showGuide() {
   if (upgradeFrom < 0 || busy()) { guide.hidden = true; return; }
   var b = Math.floor(wrap(F.p) / (PT / TIERS[CLUB].blocks));
-  guide.innerHTML = cardHTML('俱乐部层，Club Wembley', blockNo(CLUB, b) + ' 区', '余 ' + blockLeft[CLUB][b] + ' 席，选一个俱乐部席位', yuan(blockMin[CLUB][b]), '人民币起');
+  guide.innerHTML = cardHTML(w().club, w().blk(blockNo(CLUB, b)), w().clubLeft(blockLeft[CLUB][b]), yuan(blockMin[CLUB][b]), w().cnyFrom);
   guide.hidden = false;
 }
 function openTicket(id) {
   selSeat = id; paint(id); setHover(-1, -1); floatEl.hidden = true;
   var t = S.tier[id], T = TIERS[t], ph = photoFor(id, 0), st = standOf(S.p[id]);
   FT.p = S.p[id]; FT.d = T.d0 + S.row[id] * T.rd; zoomT = 0.97;
-  $('tkImg').src = 'img/' + ph.f; $('tkTag').textContent = t === CLUB ? '俱乐部层的视角' : '你的视角';
-  $('tkWhere').textContent = STAND_NAMES[st] + '，' + T.name;
-  $('tkBlock').textContent = blockNo(t, S.block[id]) + ' 区';
+  $('tkImg').src = 'img/' + ph.f; $('tkTag').textContent = t === CLUB ? w().clubView : w().yourView;
+  $('tkWhere').textContent = w().stands[st] + w().sep + w().tiers[t];
+  $('tkBlock').textContent = w().blk(blockNo(t, S.block[id]));
   $('tkRow').textContent = S.row[id] + 1; $('tkSeat').textContent = S.idx[id] + 1;
   $('tkGate').textContent = STAND_LETTER[st] + (S.block[id] % 9 + 1);
   $('tkPrice').textContent = yuan(S.price[id]);
   var main = $('tkMain'), alt = $('tkAlt');
-  if (t === CLUB) { main.textContent = '全屏看视角'; main.dataset.act = 'view'; alt.textContent = '换个座位'; alt.dataset.act = 'close'; }
-  else { var diff = clubPriceNear(id) - S.price[id]; main.textContent = '升级到俱乐部席 +' + yuan(diff); main.dataset.act = 'upgrade'; alt.textContent = '就要这个座位'; alt.dataset.act = 'view'; }
+  if (t === CLUB) { main.textContent = w().viewFull; main.dataset.act = 'view'; alt.textContent = w().back; alt.dataset.act = 'close'; }
+  else { var diff = clubPriceNear(id) - S.price[id]; main.textContent = w().upgrade(yuan(diff)); main.dataset.act = 'upgrade'; alt.textContent = w().keep; alt.dataset.act = 'view'; }
   ticket.hidden = false; guide.hidden = true; main.focus();
 }
 function clubPriceNear(id) { var b = Math.floor(wrap(S.p[id]) / (PT / TIERS[CLUB].blocks)); return blockMin[CLUB][b] < 1e9 ? blockMin[CLUB][b] : 3750; }
@@ -427,11 +479,11 @@ function closeTicket(keepSel) { ticket.hidden = true; if (!keepSel && selSeat >=
 function openFull() {
   var id = selSeat, ph = photoFor(id, viewN), list = ZONE[S.tier[id]][posClass(S.p[id])];
   $('fullImg').src = 'img/' + ph.f;
-  $('fuFrom').textContent = '来自 ' + blockNo(S.tier[id], S.block[id]) + ' 区，' + (S.row[id] + 1) + ' 排 ' + (S.idx[id] + 1) + ' 座';
-  $('fuTier').textContent = STAND_NAMES[standOf(S.p[id])] + '，' + TIERS[S.tier[id]].name;
+  $('fuFrom').textContent = w().from(blockNo(S.tier[id], S.block[id]), S.row[id] + 1, S.idx[id] + 1);
+  $('fuTier').textContent = w().stands[standOf(S.p[id])] + w().sep + w().tiers[S.tier[id]];
   $('fuPrice').textContent = yuan(S.price[id]);
   $('fuNext').hidden = list.length < 2;
-  $('fuCap').innerHTML = '这一带看台的实拍，不是这个座位的精确视角。照片：<a href="' + ph.u + '" target="_blank" rel="noopener">' + ph.by + '</a>，' + licLink(ph.lic) + '，已缩小。';
+  $('fuCap').innerHTML = w().cap('<a href="' + ph.u + '" target="_blank" rel="noopener">' + ph.by + '</a>', licLink(ph.lic));
   ticket.hidden = true; full.hidden = false; $('fuOk').focus();
 }
 function act(a) {
@@ -450,14 +502,31 @@ $('fuBack').addEventListener('click', function () { full.hidden = true; closeTic
 $('fuOk').addEventListener('click', function () {
   var id = selSeat, t = S.tier[id]; S.state[id] = 2; blockLeft[t][S.block[id]]--; standLeft[standOf(S.p[id])]--; allLeft--;
   full.hidden = true; selSeat = -1; paint(id); upgradeFrom = -1; guide.hidden = true; zoomT = 0.6;
-  toast.textContent = '已选定 ' + blockNo(t, S.block[id]) + ' 区 ' + (S.row[id] + 1) + ' 排 ' + (S.idx[id] + 1) + ' 座。这是非官方演示，不会扣款，也不出票。';
+  toast.textContent = w().done(blockNo(t, S.block[id]), S.row[id] + 1, S.idx[id] + 1);
   toast.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function () { toast.hidden = true; }, 6000);
   if (window.parent !== window) { try { window.parent.postMessage({ luca: 'work', work: 'seat', ev: 'picked', tier: t }, location.origin); } catch (e) { /* not embedded on this site */ } }
 });
+function fillCredits() {
+  credits.innerHTML = '<h2>' + w().credits + '</h2><p>' + w().creditsP + '</p><ol>' + Object.keys(PHOTOS).map(function (k) { var p = PHOTOS[k]; return '<li><a href="' + p.u + '" target="_blank" rel="noopener">' + p.t + '</a>' + w().sep + p.by + w().sep + licLink(p.lic) + '</li>'; }).join('') + '</ol>';
+}
 $('tag').addEventListener('click', function () {
-  if (!credits.innerHTML) credits.innerHTML = '<h2>照片来源</h2><p>本页与温布利球场及其运营方无关，不售票。座位图为按公开资料搭的近似模型，区块位置和票价均为示意。照片来自维基共享资源，均已缩小，按各自许可使用。</p><ol>' + Object.keys(PHOTOS).map(function (k) { var p = PHOTOS[k]; return '<li><a href="' + p.u + '" target="_blank" rel="noopener">' + p.t + '</a>，' + p.by + '，' + licLink(p.lic) + '</li>'; }).join('') + '</ol>';
+  if (!credits.innerHTML) fillCredits();
   credits.hidden = !credits.hidden;
 });
+/* 换语言：固定标签重写，开着的票根、全屏视角和来源面板按新语言重出一遍 */
+function setLang(next) {
+  if (next !== 'zh' && next !== 'en') return;
+  lang = next; fixedWords();
+  lastFloat = ''; toast.hidden = true;
+  credits.innerHTML = ''; if (!credits.hidden) fillCredits();
+  if (!full.hidden) openFull(); else if (!ticket.hidden) openTicket(selSeat);
+  showGuide();
+}
+$('lang').addEventListener('click', function () {
+  setLang(lang === 'zh' ? 'en' : 'zh');
+  try { localStorage.setItem('luca.lang', lang); } catch (e) { /* 存不了也照常切换 */ }
+});
+window.addEventListener('storage', function (e) { if (e.key === 'luca.lang') setLang(e.newValue === 'zh' ? 'zh' : 'en'); });
 window.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') { if (!credits.hidden) credits.hidden = true; else if (!full.hidden) $('fuBack').click(); else if (!ticket.hidden) act('close'); else zoomT = Math.max(0, zoomT - 0.3); }
   else if (!busy() && (e.key === '+' || e.key === '=')) zoomT = Math.min(1, zoomT + 0.12);
@@ -514,7 +583,7 @@ function hoverCheck() {
   if (busy()) { floatEl.hidden = true; return; }
   if (lv === 'top') {
     setHover(-1, -1); if (floatEl.style.transform) floatEl.style.transform = '';
-    setFloat('float card fixed', cardHTML('伦敦', '温布利球场', '余 ' + yuan(allLeft) + ' 座，拖动旋转，滚动推近', yuan(allMin), '人民币起')); return;
+    setFloat('float card fixed', cardHTML(w().city, w().venue, w().top(yuan(allLeft)), yuan(allMin), w().cnyFrom)); return;
   }
   var byFocus = !mouse || nPtr > 0, h;
   if (byFocus) {
@@ -524,12 +593,12 @@ function hoverCheck() {
   } else h = pickAt(mouse.x, mouse.y);
   if (!h) { setHover(-1, -1); floatEl.hidden = true; return; }
   var T = TIERS[h.tier], st = standOf(h.p), html;
-  if (lv === 'stand') { setHover(-1, -1, st); html = cardHTML(byFocus ? '拖动换看台，点击推近' : '点击推近', STAND_NAMES[st], '余 ' + yuan(standLeft[st]) + ' 座', yuan(standMin[st]), '人民币起'); }
-  else if (lv === 'block') { setHover(-1, h.tier * 100 + h.block); html = cardHTML(STAND_NAMES[st] + '，' + T.name, blockNo(h.tier, h.block) + ' 区', '余 ' + blockLeft[h.tier][h.block] + ' 座', blockLeft[h.tier][h.block] ? yuan(blockMin[h.tier][h.block]) : '', '人民币起'); }
+  if (lv === 'stand') { setHover(-1, -1, st); html = cardHTML(byFocus ? w().dragStand : w().clickIn, w().stands[st], w().left(yuan(standLeft[st])), yuan(standMin[st]), w().cnyFrom); }
+  else if (lv === 'block') { setHover(-1, h.tier * 100 + h.block); html = cardHTML(w().stands[st] + w().sep + w().tiers[h.tier], w().blk(blockNo(h.tier, h.block)), w().left(blockLeft[h.tier][h.block]), blockLeft[h.tier][h.block] ? yuan(blockMin[h.tier][h.block]) : '', w().cnyFrom); }
   else {
     if (h.seat < 0) { setHover(-1, -1); floatEl.hidden = true; return; }
     var stt = S.state[h.seat]; setHover(stt === 0 ? h.seat : -1, -1);
-    html = stt === 1 ? cardHTML(blockNo(h.tier, h.block) + ' 区，' + (h.row + 1) + ' 排 ' + (S.idx[h.seat] + 1) + ' 座', '已售', '', '', '') : cardHTML(blockNo(h.tier, h.block) + ' 区' + (stt === 2 ? '，你的座位' : ''), (h.row + 1) + ' 排 ' + (S.idx[h.seat] + 1) + ' 座', '', yuan(S.price[h.seat]), '人民币', photoFor(h.seat, 0).f);
+    html = stt === 1 ? cardHTML(w().blk(blockNo(h.tier, h.block)) + w().sep + w().rs(h.row + 1, S.idx[h.seat] + 1), w().sold, '', '', '') : cardHTML(w().blk(blockNo(h.tier, h.block)) + (stt === 2 ? w().yours : ''), w().rs(h.row + 1, S.idx[h.seat] + 1), '', yuan(S.price[h.seat]), w().cny, photoFor(h.seat, 0).f);
     if (stt === 0) canvas.classList.add('pointing');
   }
   if (lv !== 'seat') canvas.classList.add('pointing');
