@@ -893,3 +893,30 @@ ocr delegate preview: 7 files reviewable (assets/doc.css, enclosure-3.html, reco
 ## 2026-12-22 then-again 补：子页面的缓存版本号漏升
 
 上一条提交改了 `o/story.css` 和 `o/chrome.css`，但九个物件页入口、`darkroom/index.html`、`story.js`、`dr.js` 里的 `?v=` 还停在 26（升版本的命令当时找的是 27，一个都没匹配到，输出了 “no input files” 我没处理）。结果是已经打开过 v=26 的浏览器不会重新下载这两份样式。现已统一升到 30。以后升版本号后要核对一次各文件里实际出现的版本。
+
+## 2026-12-22 then-again 物件页和暗房页按 apple.com/airpods-pro 的实测尺寸对齐
+
+范围：`o/story.css`、`darkroom/dr.css`、`o/chrome.css`；全部 `?v=` 升到 32（已核对各文件里只剩 32）。
+
+实测（用户 Chrome，窗口宽 1345）和对应改动
+| 项目 | Apple | 改后 |
+|---|---|---|
+| 首屏产品名 | 28px / 32px，600 | 年份行（暗房页是 “The darkroom”）最大 28px，600 |
+| 首屏大标题 | 64px / 68px，600，-0.576px | 最大 64px，行高 1.0625，-0.009em |
+| 首屏右下 | 价格 17px 600 加蓝色按钮 17px（内边距 8/15），后面没有底板 | 去掉磨砂胶囊底板，文字 17px 600，按钮 17px 8/15 |
+| 文字离底边 | 约 70px | clamp(30px, 9vh, 76px) |
+| 正文栏宽 | 窗口的 87.5% | 左右留白改成 6.25vw（上限 84px），仍以 1200px 封顶 |
+| 图集标题 | 56px / 60px，600，左对齐 | 最大 56px，左对齐，和幻灯片左边对齐 |
+| 图集上方留白 | 160px | 160px（735px 以上） |
+| 幻灯片 | 和正文栏同宽，高 680px | 同宽（上限 1164px），高 680px |
+| 圆点胶囊 / 暂停键 | 高 56px，圆角 28px / 56px 圆 | 之前已是 56px，没动 |
+
+审查结论（ocr delegate preview，手工看）
+- High：无。
+- Medium：`--gut` 的覆盖第一次没生效。`story.css` 和 `dr.css` 里是 `:root{--gut}`，我在 `chrome.css` 里写的是 `html{--gut}`，优先级更低。改成 `html:root`。
+- Medium：图集标题比幻灯片左边多缩进了一截，是旧的 `.sh{width:min(1200px,100%);margin:0 auto}` 和新加的左右留白叠在一起。已对 `.story .sh` 单独清掉。
+- Medium：暗房页首屏的对比图在 760 高的窗口里会压到左下的文字。图的高度改成 `min(640px, 100vh - 340px)`。
+- Low：`darkroom/?solo`（测试用的独立打开方式）在 1345 宽下图和文字仍重叠 29px；正常访问都走外壳，不受影响，没再调。
+
+测试：15 个地址 × 3 个宽度（1345×760、1024×700、390×844）无 JS 报错、无横向溢出；物件页首屏图片不压文字、标题不压右下按钮；`shell.py` 通过。
+没验证：真手机；Safari。

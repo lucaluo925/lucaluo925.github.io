@@ -351,3 +351,13 @@ h2{font-weight:600;font-size:clamp(32px,4vw,56px);line-height:1.07;letter-spacin
 /* section headings and spacing at Apple's measured sizes: 64/68 headings, 150px between sections on wide screens */
 .story h2,.spec h2,#dk h2{font:600 clamp(34px,4.8vw,64px)/1.0625 var(--display)!important;letter-spacing:-.009em!important}
 @media (min-width:735px){ .story{padding-top:150px} .spec{padding-top:150px!important} #dk{padding-top:150px!important;padding-bottom:150px!important} }
+
+/* ---- first screen and gallery at sizes measured on apple.com/airpods-pro (1345 wide): name 28/32, headline 64/68, action 17px with 8/15 padding and no capsule behind it, gallery heading 56/60, slides 680 high and as wide as the text column, 160px above the gallery ---- */
+.hero-t .years{font:600 clamp(19px,2.1vw,28px)/1.143 var(--display)!important;letter-spacing:.007em;margin:0 0 8px!important}
+.hero-t h1{font:600 clamp(34px,4.8vw,64px)/1.0625 var(--display)!important;letter-spacing:-.009em!important}
+.hero-t{bottom:clamp(30px,9vh,76px)!important}
+.hero-buy{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0!important;gap:16px;font:600 17px/1.235 var(--body);letter-spacing:-.022em;bottom:clamp(30px,9vh,76px)!important}
+.hero-buy .btn{font:400 17px/1.176 var(--body)!important;letter-spacing:-.022em;padding:8px 15px!important;height:auto!important;min-height:0!important}
+.story h2{font:600 clamp(32px,4.2vw,56px)/1.0714 var(--display)!important;letter-spacing:-.005em!important;text-align:left}
+@media (min-width:735px){ .story{padding-top:160px!important} .sc{width:min(1164px,calc(100vw - 2*var(--gut)))!important;height:680px!important} }
+.story .sh{padding:0 var(--gut)!important;margin:0!important;max-width:none!important}.story .sh h2{margin-left:0!important;padding:0!important;max-width:none!important}
