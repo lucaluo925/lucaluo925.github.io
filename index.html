@@ -169,6 +169,18 @@ tbody tr.lock:hover td{background:#141414}
 /* papers and results, shown where the chart sits */
 .doc{display:flex;flex-direction:column;flex:5 1 300px;min-height:0}
 .doc[hidden]{display:none}
+.kx{display:flex;flex-direction:column;flex:5 1 300px;min-height:0}
+.kx[hidden]{display:none}
+.kx .chart{flex:1 1 0;min-height:120px}
+.kxb{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 10px;border-top:1px solid var(--frame);min-height:49px}
+.kxb button{height:32px;min-width:96px;padding:0 14px;color:#fff;font-size:14px;background:#2a2a2a}
+.kxb button:hover{background:#3a3a3a}
+.kxb button.buy{background:#c81e1e}.kxb button.buy:hover{background:#e02626}
+.kxb button.sell{background:#0f8a26}.kxb button.sell:hover{background:#12a52d}
+.kxb .res{color:var(--eq)}
+.kxb .res b{font-weight:400;color:var(--cy)}
+.kxb .src{flex-basis:100%;margin:0;color:var(--dim);font-size:12px}
+.kxb .src a{color:inherit}
 body.sec #chartCap,body.sec #chart{display:none}
 body.sec #feed{flex:1 1 76px}
 .dl{flex:none;max-height:46%;overflow:hidden auto;border-bottom:1px solid var(--frame)}
@@ -212,6 +224,7 @@ body.sec #feed{flex:1 1 76px}
   #listBox{max-height:none}
   #idxCap,#idxChart{display:none}
   .c2>.cap:first-child{border-top:1px solid var(--frame)}
+  body.kxon :is(#feedCap,#feed){display:none}
 }
 @media (max-width:719px){
   body{font-size:15px}
@@ -242,6 +255,9 @@ body.sec #feed{flex:1 1 76px}
   .boards{height:32px}
   #doc{order:1;display:block}
   #doc[hidden]{display:none}
+  #kx{order:1;display:block}
+  #kx[hidden]{display:none}
+  #kx .chart{height:300px}
   .dl{max-height:none;overflow:visible}
   .dp{overflow:visible;padding-bottom:20px}
   body.sec :is(#boards,#listBox,#idxCap,#idxChart,#feedCap,#feed){display:none}
@@ -281,6 +297,11 @@ body.sec #feed{flex:1 1 76px}
       <div class="doc" id="doc" hidden>
         <div class="dl"><table id="dt"><thead></thead><tbody></tbody></table></div>
         <div class="dp" id="dp"></div>
+      </div>
+      <div class="kx" id="kx" hidden>
+        <div class="cap" id="kxCap"></div>
+        <div class="chart" id="kxChart"></div>
+        <div class="kxb" id="kxB"></div>
       </div>
       <div class="cap" id="feedCap"></div>
       <ol id="feed"></ol>
@@ -529,7 +550,9 @@ body.sec #feed{flex:1 1 76px}
   ];
 
   const T = {
-    zh: { who: '罗灏元', nav: '栏目', figs: '数据', mk: '行情', yb: '研报', lhb: '龙虎榜', job: '求职', all: '全部', main: '主板', ipo: '新股', cz: '创作板', mine: '持仓',
+    zh: { who: '罗灏元', nav: '栏目', figs: '数据', mk: '行情', yb: '研报', lhb: '龙虎榜', kx: 'K线训练', job: '求职', all: '全部', main: '主板', ipo: '新股', cz: '创作板', mine: '持仓',
+      kxWeek: function (k, n) { return '第 ' + k + ' / ' + n + ' 周'; }, kxFlat: '空仓', kxLong: '持有中', kxBuy: '买入', kxWait: '观望', kxHold: '持有', kxSell: '卖出', kxAgain: '再来一局',
+      kxYou: '你', kxBh: '一直持有', kxTo: ' 至 ', kxLoad: '行情载入中', kxFail: '行情没有载入，刷新再试', kxSrc: '数据来自美联储 H.10 每日汇率，周K由日数据合成，价格换算成起点 100', kxChart: 'K线训练图',
       locked: '未开通', gate: '创作板交易权限', gateMsg: '您尚未开通创作板交易权限', gateCode: '开通码', gateOk: '开通', gateNo: '取消', gateErr: '开通码不正确',
       title: '标题', venue: '发布处', status: '状态', comp: '比赛', task: '任务', rank: '名次', field: '参赛数', ratio: '名次占比', date: '日期',
       code: '代码', name: '名称', pct: '涨幅%', last: '现价', chg: '涨跌', bid: '买价', ask: '卖价', vol: '总手', size: '现手',
@@ -545,7 +568,9 @@ body.sec #feed{flex:1 1 76px}
       slip: '交割单', eq0: '期初资产', eq1: '期末资产', dpnl: '当日盈亏', ret: '收益率', iret: '综指', ex: '超额',
       time: '时间', side: '买卖', price: '成交价', fee: '费用', cost: '成本', pl: '盈亏',
       next: '下一个交易日' },
-    en: { who: 'Haoyuan Luo', nav: 'Sections', figs: 'Figures', mk: 'Quotes', yb: 'Papers', lhb: 'Ranks', job: 'Offer', all: 'All', main: 'Main', ipo: 'IPO', cz: 'Creative', mine: 'Held',
+    en: { who: 'Haoyuan Luo', nav: 'Sections', figs: 'Figures', mk: 'Quotes', yb: 'Papers', lhb: 'Ranks', kx: 'Drill', job: 'Offer', all: 'All', main: 'Main', ipo: 'IPO', cz: 'Creative', mine: 'Held',
+      kxWeek: function (k, n) { return 'Week ' + k + ' of ' + n; }, kxFlat: 'Flat', kxLong: 'Holding', kxBuy: 'Buy', kxWait: 'Wait', kxHold: 'Hold', kxSell: 'Sell', kxAgain: 'Another round',
+      kxYou: 'You', kxBh: 'Buy and hold', kxTo: ' to ', kxLoad: 'Loading rates', kxFail: 'Rates did not load. Refresh to retry', kxSrc: 'Data: Federal Reserve H.10 daily rates. Weekly bars are built from the daily values and rebased to 100', kxChart: 'Drill chart',
       locked: 'Locked', gate: 'Creative board access', gateMsg: 'Creative board trading is not enabled for this account', gateCode: 'Access code', gateOk: 'Enable', gateNo: 'Cancel', gateErr: 'Wrong code',
       title: 'Title', venue: 'Venue', status: 'Status', comp: 'Competition', task: 'Task', rank: 'Rank', field: 'Field', ratio: 'Rank ÷ field', date: 'Date',
       code: 'Code', name: 'Name', pct: 'Chg%', last: 'Last', chg: 'Chg', bid: 'Bid', ask: 'Ask', vol: 'Vol', size: 'Size',
@@ -574,7 +599,7 @@ body.sec #feed{flex:1 1 76px}
   let M = null;                 // the trading day in progress
   let sel = null;
   let cat = 'all';
-  let sec = 'mk';               // mk quotes, yb papers, lhb results
+  let sec = 'mk';               // mk quotes, yb papers, lhb results, kx the candle drill
   const docSel = { yb: 0, lhb: 0 };
   let gateFrom = null;
   let sortKey = null;
@@ -1090,7 +1115,7 @@ body.sec #feed{flex:1 1 76px}
     root.lang = lang === 'zh' ? 'zh-CN' : 'en';
     root.setAttribute('data-lang', lang);
     const hh = location.hash.replace('#', '');
-    sec = hh === 'yb' || hh === 'lhb' ? hh : 'mk';
+    sec = hh === 'yb' || hh === 'lhb' || hh === 'kx' ? hh : 'mk';
     document.title = t.who;
     put($('#who'), t.who); put($('#lang'), t.lang);
     $('#me').alt = t.who;
@@ -1101,7 +1126,7 @@ body.sec #feed{flex:1 1 76px}
       const cats = $(id);
       cats.textContent = '';
       cats.setAttribute('aria-label', t.nav);
-      ['mk', 'yb', 'lhb'].forEach(function (k) {
+      ['mk', 'yb', 'lhb', 'kx'].forEach(function (k) {
         const b = el('button', null, t[k]);
         b.type = 'button';
         if (sec === k) b.setAttribute('aria-current', 'page');
@@ -1131,8 +1156,10 @@ body.sec #feed{flex:1 1 76px}
       boards.appendChild(b);
     });
     document.body.classList.toggle('sec', sec !== 'mk');
-    $('#doc').hidden = sec === 'mk';
-    if (sec !== 'mk') buildDoc();
+    $('#doc').hidden = sec !== 'yb' && sec !== 'lhb';
+    $('#kx').hidden = sec !== 'kx';
+    document.body.classList.toggle('kxon', sec === 'kx');
+    if (sec === 'kx') { kxLoad(); buildKx(); } else if (sec !== 'mk') buildDoc();
 
     const v = rowsInView();
     const h = hashCode();
@@ -1326,6 +1353,111 @@ body.sec #feed{flex:1 1 76px}
     feedDrawn = -1;
     paint(true);
     restoreFocus(keep);
+  }
+
+  /* ---------- candle drill ---------- */
+  // A stretch of real weekly bars from one currency pair, its name hidden and its level rebased to 100.
+  // A year of history is on screen; then thirty more weeks arrive one at a time, each after a decision.
+  const KX_SHOW = 52, KX_PLAY = 30;
+  const kx = { state: 'idle', data: null, r: null };
+  function kxLoad() {
+    if (kx.state !== 'idle') return;
+    kx.state = 'loading';
+    fetch('assets/fx-weekly.json')
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('no data')); })
+      .then(function (d) {
+        if (!d || !Array.isArray(d.pairs) || !d.pairs.length || !(d.weeks >= KX_SHOW + KX_PLAY)) throw new Error('bad data');
+        kx.data = d; kx.state = 'ready'; kxNew();
+        if (sec === 'kx') buildKx();
+      })
+      .catch(function () { kx.state = 'failed'; if (sec === 'kx') buildKx(); });
+  }
+  function kxBar(p, i) { const k = i * 4, b = p.b; return b[k] === null || b[k] === undefined ? null : { o: b[k], h: b[k + 1], l: b[k + 2], c: b[k + 3] }; }
+  function kxNew() {
+    const d = kx.data, span = KX_SHOW + KX_PLAY;
+    let pick = null;
+    for (let tries = 0; tries < 300; tries++) {
+      const p = d.pairs[Math.floor(Math.random() * d.pairs.length)];
+      const s = Math.floor(Math.random() * (d.weeks - span + 1));
+      let lo = Infinity, hi = 0, whole = true;
+      for (let i = s; i < s + span; i++) {
+        const b = kxBar(p, i);
+        if (!b) { whole = false; break; }
+        if (b.l < lo) lo = b.l;
+        if (b.h > hi) hi = b.h;
+      }
+      if (!whole) continue;
+      pick = { p: p, s: s };
+      if (hi / lo >= 1.06) break;                 // a pegged or sleepy stretch teaches nothing, so look for a livelier one
+    }
+    kx.r = pick ? { p: pick.p, s: pick.s, k: 0, pos: 0, eq: 1, marks: {}, held: {}, done: false } : null;
+    if (!pick) kx.state = 'failed';
+  }
+  function kxStep(act) {                          // 'B' buys at the latest close, 'S' sells there, anything else leaves the position alone
+    const r = kx.r;
+    if (!r || r.done) return;
+    const i = r.s + KX_SHOW - 1 + r.k;
+    if (act === 'B' && !r.pos) { r.pos = 1; r.marks[i] = 'B'; }
+    else if (act === 'S' && r.pos) { r.pos = 0; r.marks[i] = 'S'; }
+    if (r.pos) { r.eq *= kxBar(r.p, i + 1).c / kxBar(r.p, i).c; r.held[i + 1] = true; }
+    r.k++;
+    if (r.k >= KX_PLAY) r.done = true;
+    buildKx();
+  }
+  function kxDay(i, add) {
+    const d = new Date(kx.data.w0 + 'T00:00:00Z');
+    d.setUTCDate(d.getUTCDate() + i * 7 + add);
+    const two = function (x) { return (x < 10 ? '0' : '') + x; };
+    return d.getUTCFullYear() + '.' + two(d.getUTCMonth() + 1) + '.' + two(d.getUTCDate());
+  }
+  function buildKx() {
+    const t = T[lang], cap = $('#kxCap'), box = $('#kxB'), chart = $('#kxChart'), r = kx.r;
+    const hadFocus = box.contains(document.activeElement);
+    cap.textContent = ''; box.textContent = '';
+    cap.appendChild(document.createTextNode(t.kx));
+    const src = el('p', 'src', t.kxSrc + ' ');
+    const a = el('a', null, 'federalreserve.gov');
+    a.href = 'https://www.federalreserve.gov/releases/h10/hist/'; a.target = '_blank'; a.rel = 'noopener';
+    src.appendChild(a);
+    if (kx.state !== 'ready' || !r) {
+      chart.textContent = '';
+      box.appendChild(el('span', 'res', kx.state === 'failed' ? t.kxFail : t.kxLoad));
+      box.appendChild(src);
+      return;
+    }
+    const last = r.s + KX_SHOW - 1 + r.k, base = kxBar(r.p, r.s).c, bars = [];
+    const scale = function (x) { return Math.round(x / base * 10000); };
+    for (let i = r.s; i <= last; i++) {
+      const b = kxBar(r.p, i);
+      bars.push({ o: scale(b.o), h: scale(b.h), l: scale(b.l), c: scale(b.c), v: 0, m: r.marks[i] || '', held: !!r.held[i] });
+    }
+    daily(chart, bars, t.kxChart, { from: KX_SHOW });
+    const mine = (r.eq - 1) * 100;
+    cap.appendChild(el('span', null, t.kxWeek(Math.min(r.k + 1, KX_PLAY), KX_PLAY)));
+    cap.appendChild(el('span', r.pos ? 'up' : null, r.pos ? t.kxLong : t.kxFlat));
+    cap.appendChild(el('span', tone(mine, 0), pctText(mine)));
+    const btn = function (text, cls, act) {
+      const b = el('button', cls, text);
+      b.type = 'button';
+      b.addEventListener('click', act);
+      box.appendChild(b);
+      return b;
+    };
+    let first;
+    if (r.done) {
+      const bh = (kxBar(r.p, last).c / kxBar(r.p, r.s + KX_SHOW - 1).c - 1) * 100;
+      const res = el('span', 'res');
+      res.appendChild(el('b', null, lang === 'zh' ? r.p.zh : r.p.en));
+      res.appendChild(document.createTextNode('  ' + kxDay(r.s, 0) + t.kxTo + kxDay(last, 4) + '  ' + t.kxYou + ' ' + pctText(mine) + '  ' + t.kxBh + ' ' + pctText(bh)));
+      box.appendChild(res);
+      first = btn(t.kxAgain, null, function () { kxNew(); buildKx(); });
+    } else {                                      // the acting button sits left, the waiting one right and keeps the focus, so Enter only moves time
+      if (r.pos) btn(t.kxSell, 'sell', function () { kxStep('S'); });
+      else btn(t.kxBuy, 'buy', function () { kxStep('B'); });
+      first = btn(r.pos ? t.kxHold : t.kxWait, null, function () { kxStep(''); });
+    }
+    box.appendChild(src);
+    if (hadFocus) first.focus({ preventScroll: true });
   }
 
   /* ---------- papers and results ---------- */
@@ -1680,7 +1812,7 @@ body.sec #feed{flex:1 1 76px}
     box.textContent = '';
     box.appendChild(g.s);
   }
-  function daily(box, bars, label) {
+  function daily(box, bars, label, drill) {
     const g = frame(box, label);
     const n = bars.length;
     let hi = 0, lo = Infinity, maxV = 1;
@@ -1702,6 +1834,10 @@ body.sec #feed{flex:1 1 76px}
       c.appendChild(svg('line', { x1: x + 0.5, x2: x + 0.5, y1: Y(b.h), y2: Y(b.l), stroke: col }));
       const top = Math.min(Y(b.o), Y(b.c)), hgt = Math.max(1, Math.abs(Y(b.o) - Y(b.c)));
       c.appendChild(svg('rect', { x: x - Math.floor(cw / 2) + 0.5, y: Math.round(top) + 0.5, width: cw, height: Math.round(hgt), fill: up ? '#000' : col, stroke: col }));
+      if (drill) {
+        if (b.held) c.appendChild(svg('rect', { x: x - Math.floor(slot / 2), y: g.pt + g.ph + 5, width: Math.ceil(slot), height: 3, fill: '#f2ec3a' }));
+        return;
+      }
       const h = Math.max(1, Math.round(b.v / maxV * (g.vh - 4)));
       c.appendChild(svg('rect', { x: x - Math.floor(cw / 2) + 0.5, y: g.pt + g.ph + g.vh - h + 0.5, width: cw, height: h, fill: up ? '#000' : col, stroke: col }));
     });
@@ -1715,7 +1851,15 @@ body.sec #feed{flex:1 1 76px}
       }
       if (d) g.s.appendChild(svg('path', { d: d, stroke: ma[1], fill: 'none', 'stroke-width': 1 }));
     });
-    g.s.appendChild(svg('text', { x: g.pl - 4, y: g.pt + g.ph + 11, 'text-anchor': 'end', fill: '#c8c800' }, String(maxV)));
+    if (drill) {
+      bars.forEach(function (b, i) {
+        if (b.m) g.s.appendChild(svg('text', { x: X(i), y: g.pt + g.ph + g.vh - 4, 'text-anchor': 'middle', fill: b.m === 'B' ? '#ff3b3b' : '#1fdd3b' }, b.m));
+      });
+      if (drill.from < n) {
+        const x0 = X(drill.from) - Math.round(slot / 2) + 0.5;
+        g.s.appendChild(svg('line', { x1: x0, x2: x0, y1: g.pt, y2: g.pt + g.ph, stroke: '#c8c8c8', 'stroke-dasharray': '2 3', 'shape-rendering': 'crispEdges' }));
+      }
+    } else g.s.appendChild(svg('text', { x: g.pl - 4, y: g.pt + g.ph + 11, 'text-anchor': 'end', fill: '#c8c800' }, String(maxV)));
     box.textContent = '';
     box.appendChild(g.s);
   }
@@ -1877,6 +2021,7 @@ body.sec #feed{flex:1 1 76px}
     [['hq', t.mk, function () { goSec('mk'); }],
       ['yb', t.yb, function () { goSec('yb'); }],
       ['lhb', t.lhb, function () { goSec('lhb'); }],
+      ['kx', t.kx, function () { goSec('kx'); }],
       ['czb', t.cz, function () { cat = 'cz'; goSec('mk'); if (!OPEN_CZ) openGate(); }],
       ['qz', t.job, function () { window.open('offer/', '_blank', 'noopener'); }]
     ].forEach(function (c) { if (c[0].indexOf(k) === 0) out.push({ a: c[0].toUpperCase(), b: c[1], run: c[2] }); });
@@ -1933,6 +2078,7 @@ body.sec #feed{flex:1 1 76px}
       wizBuf += e.key; renderWiz(); e.preventDefault(); return;
     }
     if (tag === 'BUTTON' || tag === 'A' || tag === 'TH') return;
+    if (sec === 'kx') return;
     if (sec !== 'mk') {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         const inList = !!(e.target && e.target.closest && e.target.closest('#dt'));
@@ -1950,7 +2096,7 @@ body.sec #feed{flex:1 1 76px}
   window.addEventListener('hashchange', build);
   if (wide.addEventListener) wide.addEventListener('change', build);
   let resizeTimer = 0;
-  window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(function () { paint(true); }, 120); });
+  window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(function () { paint(true); if (sec === 'kx') buildKx(); }, 120); });
 
   const period = Math.max(16, 250 / SPEED);
   const perCall = Math.max(1, Math.round(SPEED * period / 250));
@@ -1987,7 +2133,7 @@ body.sec #feed{flex:1 1 76px}
   build();
   if (wantGate) openGate();
   LIVE.forEach(liveAsk);
-  if (new URLSearchParams(location.search).has('debug')) window.__board = { M: function () { return M; }, step: step, openDay: openDay, order: order, research: research, live: function () { return LIVE.map(function (L) { return L.line >= 0 ? L.line : -1; }); } };
+  if (new URLSearchParams(location.search).has('debug')) window.__board = { M: function () { return M; }, step: step, openDay: openDay, order: order, research: research, live: function () { return LIVE.map(function (L) { return L.line >= 0 ? L.line : -1; }); }, kx: function () { return kx; }, kxNew: function () { kxNew(); buildKx(); } };
 })();
 </script>
 </body>
