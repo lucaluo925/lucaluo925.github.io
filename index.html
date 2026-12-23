@@ -823,7 +823,7 @@ body.sec #feed{flex:1 1 76px}
     M.eq0 = equity();
     M.idx0 = indexOf(true);
     feedDrawn = -1;
-    nearuNews();
+    LIVE.forEach(liveNews);
   }
   function indexOf(prev) {
     let sum = 0;
@@ -975,42 +975,62 @@ body.sec #feed{flex:1 1 76px}
   });
   function newsText(b, i) { const n = b.news[i]; return (n.d ? n.d + ' ' : '') + n[lang]; }
 
-  /* ---------- NearU reports its own number ---------- */
-  // The count is the one its front page shows: approved events starting within the next seven days.
-  // It arrives as a dated announcement, and the more events there are this week the further the stock moves.
-  let nearuLine = -1, nearuSaid = false;
-  function nearuNews() {
-    const b = byCode('000010');
-    if (nearuSaid || nearuLine < 0 || !M || M.done || !M.s[b.code]) return;    // if it arrives after the close it waits for the next open
-    const S = M.s[b.code], u = b.news[nearuLine].u;
-    nearuSaid = true;
+  /* ---------- live sites report their own numbers ---------- */
+  // Each entry asks its site once per visit. The answer becomes a dated announcement,
+  // and how far the stock moves depends on the number that came back.
+  const LIVE = [
+    { code: '000010', url: 'https://davis-explorer.vercel.app/api/items?category=events&time=this-week',
+      // The count its front page shows: approved events starting within the next seven days.
+      read: function (rows) {
+        if (!Array.isArray(rows)) return null;
+        const now = Date.now(), end = now + 7 * 864e5;
+        const n = rows.filter(function (x) { const t = x && Date.parse(x.start_time); return t >= now && t <= end; }).length;
+        if (!n) return null;
+        const shown = n >= 50 ? Math.floor(n / 10) * 10 + '+' : String(n);      // its own rounding
+        return { u: Math.min(n, 50) * 0.001, zh: '本周 ' + shown + ' 场活动', en: shown + (n === 1 ? ' event this week' : ' events this week') };
+      } },
+    { code: '000004', url: 'https://policyos-one.vercel.app/api/pipeline',
+      // Sources whose latest check succeeded within the past day, and how many of those saw their page change.
+      // A changed page is not yet a changed policy, so the line says only what was detected.
+      read: function (d) {
+        if (!d || !Array.isArray(d.pipelines)) return null;
+        const since = Date.now() - 26 * 36e5;
+        const ok = d.pipelines.filter(function (p) { const r = p && p.lastRun; return r && r.status === 'success' && Date.parse(r.startedAt) >= since; });
+        const n = ok.length, c = ok.filter(function (p) { return p.lastRun.changeDetected === true; }).length;
+        if (!n) return null;
+        return { u: Math.min(n * 0.001 + c * 0.005, 0.05),
+          zh: '过去一天查了 ' + n + ' 个官方来源' + (c ? '，' + c + ' 个检出变动' : ''),
+          en: n + (n === 1 ? ' official source' : ' official sources') + ' checked in the past day' + (c ? ', ' + c + ' flagged a change' : '') };
+      } }
+  ];
+  function liveNews(L) {
+    const b = byCode(L.code);
+    if (L.said || !(L.line >= 0) || !M || M.done || !M.s[b.code]) return;      // if it arrives after the close it waits for the next open
+    const S = M.s[b.code], u = b.news[L.line].u;
+    L.said = true;
     S.F = clamp(S.F * (1 + u), S.down, S.up);
     S.fade += u * FADE_SHARE;
     S.act = 3.2;
     S.rush = RUSH;
-    M.feed.unshift({ type: 'news', k: M.tick, code: b.code, i: nearuLine });
+    M.feed.unshift({ type: 'news', k: M.tick, code: b.code, i: L.line });
     M.feedV++;
   }
-  function nearuAsk() {
+  function liveAsk(L) {
     if (!window.fetch || !window.AbortController) return;
     const stop = new AbortController();
     const timer = setTimeout(function () { stop.abort(); }, 8000);
-    fetch('https://davis-explorer.vercel.app/api/items?category=events&time=this-week', { signal: stop.signal, credentials: 'omit', referrerPolicy: 'no-referrer' })
+    fetch(L.url, { signal: stop.signal, credentials: 'omit', referrerPolicy: 'no-referrer' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (rows) {
+      .then(function (data) {
         clearTimeout(timer);
-        if (!Array.isArray(rows) || nearuLine >= 0) return;
-        const now = Date.now(), end = now + 7 * 864e5;
-        const n = rows.filter(function (x) { const t = x && Date.parse(x.start_time); return t >= now && t <= end; }).length;
-        if (!n) return;
-        const shown = n >= 50 ? Math.floor(n / 10) * 10 + '+' : String(n);      // its own rounding
+        const fact = L.line >= 0 ? null : L.read(data);
+        if (!fact) return;
         const day = new Date();
         const two = function (x) { return (x < 10 ? '0' : '') + x; };
-        const b = byCode('000010');
-        nearuLine = b.news.length;
-        b.news.push({ d: day.getFullYear() + '.' + two(day.getMonth() + 1) + '.' + two(day.getDate()), u: Math.min(n, 50) * 0.001,
-          zh: '本周 ' + shown + ' 场活动', en: shown + (n === 1 ? ' event this week' : ' events this week') });
-        nearuNews();
+        const b = byCode(L.code);
+        L.line = b.news.length;
+        b.news.push({ d: day.getFullYear() + '.' + two(day.getMonth() + 1) + '.' + two(day.getDate()), u: fact.u, zh: fact.zh, en: fact.en });
+        liveNews(L);
         paint(true);
       })
       .catch(function () { clearTimeout(timer); });                              // the board runs the same without it
@@ -1952,8 +1972,8 @@ body.sec #feed{flex:1 1 76px}
   newly.forEach(function (x) { M.feed.push({ type: 'ipo', k: 0, code: x.code, tails: x.tails, lot: x.lot, win: x.win, n: x.n }); M.feedV++; });
   build();
   if (wantGate) openGate();
-  nearuAsk();
-  if (new URLSearchParams(location.search).has('debug')) window.__board = { M: function () { return M; }, step: step, openDay: openDay, order: order, research: research, nearu: function () { return nearuLine; } };
+  LIVE.forEach(liveAsk);
+  if (new URLSearchParams(location.search).has('debug')) window.__board = { M: function () { return M; }, step: step, openDay: openDay, order: order, research: research, live: function () { return LIVE.map(function (L) { return L.line >= 0 ? L.line : -1; }); } };
 })();
 </script>
 </body>

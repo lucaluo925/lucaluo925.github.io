@@ -1273,3 +1273,19 @@ NearU 仓库那边的改动记在它自己的 `docs/CODE_REVIEW.md`（`/api/item
 测试：唱片机页不带 still 参数实测，前两张各停 5 秒，“In motion” 停 7 秒后回到第一张；shell.py 通过。
 已排除：带 `?still` 参数时图库不会自动翻，这是测试参数本来的行为，不是问题。
 已知：随身听那段 9.2 秒，时长没读到时按 7 秒翻走，后半段是原地循环，不影响看到放带的过程。
+
+## 2026-12-22 PolicyOS 的票跟着真实巡检结果走
+
+用户说三件事都按我推荐的做，这是第一件。
+
+- PolicyOS 仓库（`lucaluo925/policyos`，线上是 policyos-one.vercel.app）那边的改动记在它自己的 `CODE_REVIEW.md`：`/api/pipeline` 成功返回时带 `Access-Control-Allow-Origin: https://lucaluo925.github.io`，提交 21ec273，线上已生效。那边 195 个测试、类型检查、lint 都过了。
+- 查过另一个部署 policyos-hackathon.vercel.app：它没配数据库，`/api/system-status` 回的是 `dbConfigured: false`，没有真实巡检数据。所以行情板继续指 policyos-one，没换。
+- 本站 `index.html`：把上一轮只给 NearU 写的读数逻辑改成一张表 `LIVE`，每项是“哪只票、问哪个地址、怎么把回复变成一句公告和一个涨幅”。NearU 的行为没变。新增 PolicyOS 一项：数最近一次巡检成功且在 26 小时内的来源个数 n，和其中页面有变动的个数 c，公告是“过去一天查了 n 个官方来源，c 个检出变动”，涨幅 n × 0.1% + c × 0.5%，封顶 5%。
+- 文案写“检出变动”不写“政策变动”，因为那个字段只说明来源页变了。失败的巡检不显示也不计入，n 为 0 时不发公告。
+
+审查结论（ocr delegate preview，1 个文件，手工看）：无 High / Medium。
+- Low：两个站各请求一次，互不影响，任何一个失败都只是少一条公告。
+- Low：26 小时这个窗口是照它每天 00:00 UTC 起跑、前后两小时多跑完来定的；如果它改了跑的时间，这个数要跟着看。
+
+测试（`/tmp/gen/live_check.py`，假回复）：11 个成功其中 3 个有变动、另有失败、过期、从没跑过各一条，得到“11 个，3 个检出变动”，中英文各一遍；只有 1 个成功且无变动；全部过期；回复不是预期结构。NearU 的原有用例和 FairShare 的用例重跑通过，`sim_check.py` 无新报错。
+没验证：真实域名下的读取，推送后在线上看。
