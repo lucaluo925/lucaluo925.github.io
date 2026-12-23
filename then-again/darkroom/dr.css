@@ -184,3 +184,4 @@ h2{font-size:clamp(32px,4vw,56px);line-height:1.07}
 .hero .hero-ba{height:min(640px,calc(100vh - 340px))!important;min-height:240px;top:calc(52px + 3vh)!important}
 html:not(.embed) .hero .hero-ba{top:calc(100px + 3vh)!important;height:min(640px,calc(100vh - 390px))!important}
 .hero-buy .cta.big{line-height:1.353!important}
+@media (min-width:735px){ section.looks{padding-top:150px!important;padding-bottom:150px!important} }

@@ -977,3 +977,13 @@ ocr delegate preview: 7 files reviewable (assets/doc.css, enclosure-3.html, reco
 审查（ocr delegate preview，15 个文件，其中 12 个只是 ?v= 版本号）：未发现问题。
 测试：shell.py 通过；console 页 1345 与 390 两个宽度下圆点条位置实测（图库中段距窗口底 22px，末尾在幻灯下方 30px）；点第二个圆点 scrollLeft 到 1171；其余 8 个物件页无报错、无横向溢出。
 已排除的怀疑：`.sc` 比 `.srow` 低 36px 不是布局问题，是进场动画未触发前的 translateY(36)，进入视口后为 none。
+
+## 2026-12-22 then-again：暗房页线上回量（v=37）
+
+线上实测（1345 宽）：第二条导航 52 高；标题 64px/68px；右下按钮 17px、39 高；卡片 372×680、圆角 18px、内边距 32px、#f5f5f7；卡片文字 17px 和 28px；页脚 980 宽。与 Apple 一致。
+首页三处修改（卡片高 680、页脚 980 宽与颜色、大图标题偏移 541）已在线上复量确认。
+
+查出并修改一处：`darkroom/dr.css` 的 `section.looks` 上下留白原为 77px / 52px，Apple 章节留白为 150px，已在 ≥735px 时改为 150px。手机宽度不变。
+
+审查：只有一条 CSS 规则和 ?v= 版本号，未发现问题。测试：shell.py 通过；暗房页 1345 与 390 宽无报错、无横向溢出。
+注意：整页截图（full_page）下卡片区是空白的，这是进场动画没触发和固定背景画布造成的截图假象，滚动到位后正常，不用再查。
