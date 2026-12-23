@@ -54,6 +54,9 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .chart{position:relative;flex:1 1 120px;min-height:110px}
 .chart svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .chart text{font:11px Arial,Helvetica,sans-serif}
+.chart iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.c2.playing .chart{flex:5 1 300px}
+.c2.playing #feed{flex:1 1 76px}
 
 /* quote table */
 #listBox{overflow:hidden auto;flex:none;max-height:55%}
@@ -169,6 +172,8 @@ tbody tr.pend .ipo:hover{background:#1c1c1c}
   #idxCap{order:2;display:flex}#idxChart{order:3;display:block;height:170px}
   #feedCap{order:4}#feed{order:5;overflow:visible;min-height:0}
   #hd{order:1}#desc{order:2}#px{order:3}#chartCap{order:4}#chart{order:5;height:230px}
+  .c2.playing .chart{flex:none}
+  .playing #chart{height:66vh}
   #book{order:6}#fld{order:7}#tapeCap{order:8}#tape{order:9;height:120px}
   #trade{order:10;position:sticky;bottom:0}
   body:not(.detail) :is(#hd,#desc,#px,#chartCap,#chart,#book,#fld,#tapeCap,#tape,#trade){display:none}
@@ -258,7 +263,7 @@ tbody tr.pend .ipo:hover{background:#1c1c1c}
   const SPEED = Math.max(1, Math.min(400, Number(new URLSearchParams(location.search).get('speed')) || 1));
 
   const BOOK = [
-    { code: '000001', zh: '暗房', en: 'Then, Again', py: 'af', cat: 'play', url: '../../then-again/darkroom/',
+    { code: '000001', zh: '暗房', en: 'Then, Again', py: 'af', cat: 'play', url: '../../then-again/darkroom/', play: '../../then-again/#machine',
       dzh: '浏览器里的暗房，把你的照片放进真实的胶片里。', den: 'A darkroom in the browser. It puts your photo through real film stocks.',
       news: [
         { zh: '照片全程留在本机，不上传', en: 'Photos stay on your device and are never uploaded' },
@@ -273,7 +278,7 @@ tbody tr.pend .ipo:hover{background:#1c1c1c}
         { zh: '累计完成约 5 万次，数字来自产品自身统计', en: 'About 50,000 completions, by the product\'s own count' },
         { zh: '从访问到完成每一步都有埋点', en: 'Every step from visit to completion is logged' }
       ] },
-    { code: '000003', zh: '港塔圣诞树', en: 'Port Tower Tree', py: 'gtsds', cat: 'play', url: '../../tower/',
+    { code: '000003', zh: '港塔圣诞树', en: 'Port Tower Tree', py: 'gtsds', cat: 'play', url: '../../tower/', play: '../../tower/',
       dzh: '用手势点亮港塔上的圣诞树。要开摄像头。', den: 'Light the Christmas tree on a harbor tower with your hand. Needs a camera.',
       news: [
         { zh: '六个手势一步步点亮整座塔', en: 'Six hand gestures light the tower step by step' },
@@ -281,17 +286,18 @@ tbody tr.pend .ipo:hover{background:#1c1c1c}
         { zh: '塔上的窗能放照片，塔下能放礼物', en: 'Windows on the tower hold photos and gifts sit at its foot' },
         { zh: '没有摄像头时键盘 1 到 6 也能触发', en: 'Keys 1 to 6 work when there is no camera' }
       ] },
-    { code: '000004', zh: 'PolicyOS', en: 'PolicyOS', py: 'policyos', cat: 'tool', url: 'https://policyos-one.vercel.app',
-      dzh: '监测 12 个国家和地区的政策变动。', den: 'Monitors policy changes across 12 countries and regions.',
+    { code: '000004', zh: 'PolicyOS', en: 'PolicyOS', py: 'policyos', cat: 'tool', url: 'https://policyos-one.vercel.app', play: 'https://policyos-one.vercel.app',
+      dzh: '跟踪 11 个国家官方政府网站上的政策变动。', den: 'Tracks policy changes on official government websites in 11 countries.',
       news: [
-        { zh: '覆盖 12 个国家和地区', en: 'Coverage stands at 12 countries and regions' },
-        { zh: '采集管线共 13 条', en: 'Thirteen collection pipelines are running' },
+        { zh: '跟踪 11 个国家的 13 个官方来源', en: 'Tracking 13 official sources across 11 countries' },
+        { zh: '每个数字都能追到原始出处', en: 'Every number links back to where it came from' },
         { zh: '政策变化分成 9 类', en: 'Policy changes are sorted into 9 types' },
         { zh: '用内容哈希区分实质修改和格式变动', en: 'A content hash separates material edits from cosmetic ones' }
       ] },
     { code: '000005', zh: 'FuelWorth', en: 'FuelWorth', py: 'fuelworth', cat: 'tool', pending: true },
     { code: '000006', zh: 'FairShare', en: 'FairShare', py: 'fairshare', cat: 'tool', pending: true },
-    { code: '000007', zh: '3D选座', en: 'Seat Picker', py: '3dxz', cat: 'play', pending: true }
+    { code: '000007', zh: '3D选座', en: 'Seat Picker', py: '3dxz', cat: 'play', pending: true },
+    { code: '000008', zh: '明略', en: 'Minglue', py: 'ml', cat: 'play', pending: true }
   ];
   const LISTED = BOOK.filter(function (b) { return !b.pending; });
 
@@ -300,8 +306,8 @@ tbody tr.pend .ipo:hover{background:#1c1c1c}
       code: '代码', name: '名称', pct: '涨幅%', last: '现价', chg: '涨跌', bid: '买价', ask: '卖价', vol: '总手', size: '现手',
       open: '今开', high: '最高', low: '最低', prev: '昨收', pending: '待上市', sub: '申购', lot: '配号',
       up: '涨停', down: '跌停', outer: '外盘', inner: '内盘', wb: '委比', wc: '委差',
-      ts: '分时', kl: '日K', avg: '均价', trades: '逐笔成交', news: '公告', exch: '交易所', rules: '模拟盘交易规则',
-      rule: ['1. 一个交易日三分钟，起始资金 10 万元', '2. 点一只票，填手数，买入或卖出，当天买的当天能卖', '3. 公告一出，这只票先涨一波再回落', '4. 点“打开”去看作品，回来能提前看到这只票的下一条公告', '5. 15:00 收盘出交割单，看收益有没有跑赢综指'],
+      ts: '分时', kl: '日K', tryit: '试玩', avg: '均价', trades: '逐笔成交', news: '公告', exch: '交易所', rules: '模拟盘交易规则',
+      rule: ['1. 一个交易日三分钟，起始资金 10 万元', '2. 点一只票，填手数，买入或卖出，当天买的当天能卖', '3. 公告一出，这只票先涨一波再回落', '4. 点“试玩”或“打开”去看作品，就能提前看到这只票的下一条公告', '5. 15:00 收盘出交割单，看收益有没有跑赢综指'],
       memo: '调研纪要', soon: '待公告', bought: '买入', sold: '卖出', lots: '手',
       avail: '可用', hold: '持仓', can: '可买', allin: '全仓', buy: '买入', sell: '卖出', go: '打开', back: '返回',
       idx: '综指', eqy: '资产', pnl: '今日盈亏', mode: '模拟盘', day: function (n) { return '第 ' + n + ' 日'; },
@@ -314,8 +320,8 @@ tbody tr.pend .ipo:hover{background:#1c1c1c}
       code: 'Code', name: 'Name', pct: 'Chg%', last: 'Last', chg: 'Chg', bid: 'Bid', ask: 'Ask', vol: 'Vol', size: 'Size',
       open: 'Open', high: 'High', low: 'Low', prev: 'Prev', pending: 'Pending', sub: 'Subscribe', lot: 'No.',
       up: 'Limit up', down: 'Limit dn', outer: 'Buy vol', inner: 'Sell vol', wb: 'Ratio', wc: 'Diff',
-      ts: 'Intraday', kl: 'Daily', avg: 'Avg', trades: 'Time and sales', news: 'News', exch: 'Exchange', rules: 'Paper trading rules',
-      rule: ['1. One trading day runs three minutes. You start with 100,000.', '2. Pick a stock, set the lots, then buy or sell. You can sell what you bought today.', '3. When news comes out, that stock jumps and then gives most of it back.', '4. Press Visit to see the work. When you return, you get its next news early.', '5. At 15:00 a settlement slip shows your return against the index.'],
+      ts: 'Intraday', kl: 'Daily', tryit: 'Try', avg: 'Avg', trades: 'Time and sales', news: 'News', exch: 'Exchange', rules: 'Paper trading rules',
+      rule: ['1. One trading day runs three minutes. You start with 100,000.', '2. Pick a stock, set the lots, then buy or sell. You can sell what you bought today.', '3. When news comes out, that stock jumps and then gives most of it back.', '4. Press Try or Visit to see the work. You then get its next news early.', '5. At 15:00 a settlement slip shows your return against the index.'],
       memo: 'Visit note', soon: 'upcoming', bought: 'Bought', sold: 'Sold', lots: 'lots',
       avail: 'Cash', hold: 'Held', can: 'Max', allin: 'All', buy: 'Buy', sell: 'Sell', go: 'Visit', back: 'Back',
       idx: 'Index', eqy: 'Equity', pnl: 'Day P&L', mode: 'Paper trading', day: function (n) { return 'Day ' + n; },
@@ -343,6 +349,7 @@ tbody tr.pend .ipo:hover{background:#1c1c1c}
   let wizBuf = '';
   let cameFromList = false;
   let feedDrawn = -1;
+  let stage = null;             // the work being played inside the terminal
   const R = {};                 // nodes that are patched on every tick
 
   /* ---------- small helpers ---------- */
@@ -797,10 +804,13 @@ tbody tr.pend .ipo:hover{background:#1c1c1c}
     R.idxCap = el('span'); ic.appendChild(R.idxCap);
     const cc = $('#chartCap');
     cc.textContent = '';
-    [['ts', t.ts], ['k', t.kl]].forEach(function (p) {
+    const picked = sel && byCode(sel);
+    const views = [['ts', t.ts], ['k', t.kl]];
+    if (picked && picked.play) views.push(['play', t.tryit]);
+    views.forEach(function (p) {
       const b = el('button', null, p[1]);
       b.type = 'button';
-      b.setAttribute('aria-pressed', String(view === p[0]));
+      b.setAttribute('aria-pressed', String(shownView() === p[0]));
       b.addEventListener('click', function () { view = p[0]; build(); });
       cc.appendChild(b);
     });
@@ -896,6 +906,11 @@ tbody tr.pend .ipo:hover{background:#1c1c1c}
     feedDrawn = -1;
     paint(true);
     restoreFocus(keep);
+  }
+
+  function shownView() {
+    const b = sel && byCode(sel);
+    return view === 'play' && !(b && b.play) ? 'ts' : view;
   }
 
   /* ---------- per-tick patching ---------- */
@@ -1138,9 +1153,27 @@ tbody tr.pend .ipo:hover{background:#1c1c1c}
     if (ib.clientWidth) intraday(ib, M.idx, M.idx0, M.idx0 * 0.1, false, t.idx);
     const cb = $('#chart');
     const b = sel && byCode(sel);
+    const playing = !!b && shownView() === 'play' && cb.clientWidth > 0;
+    document.querySelector('.c2').classList.toggle('playing', playing);
+    if (!playing && stage) { stage.node.remove(); stage = null; }
     if (!b || !cb.clientWidth) return;
+    if (playing) {
+      if (!stage || stage.code !== b.code) {
+        const node = document.createElement('iframe');
+        node.src = b.play;
+        node.title = nameOf(b);
+        node.setAttribute('allow', 'autoplay; fullscreen');
+        node.setAttribute('referrerpolicy', 'no-referrer');
+        cb.textContent = '';
+        cb.appendChild(node);
+        stage = { code: b.code, node: node, day: null };
+      }
+      if (stage.day !== M) { stage.day = M; research(b.code); }
+      put(R.avg, '');
+      return;
+    }
     const S = M.s[b.code];
-    if (view === 'k') {
+    if (shownView() === 'k') {
       const bars = sim.bars[b.code].slice(M.done ? -60 : -59);
       if (!M.done) bars.push({ o: S.open === null ? S.prev : S.open, h: S.high === null ? S.prev : S.high, l: S.low === null ? S.prev : S.low, c: S.last, v: S.vol });
       daily(cb, bars, t.kl);
