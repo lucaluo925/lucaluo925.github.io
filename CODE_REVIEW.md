@@ -1488,3 +1488,18 @@ Changes
 Findings: none at High or Critical. No new external requests; both pictures are our own renders, no third-party licence involved.
 
 Checked: 1345, 900 and 390 wide: band heights 480 and 515 on desktop, headline at x=183, no horizontal overflow, no page errors; the link starts the music and its text changes to "Pause the music"; `shell.py` passes.
+
+## 2026-12-23 then-again: only Objects keeps a panel (v=53)
+
+Scope: `then-again/index.html` (panel script). Other files change only `?v=52` to `?v=53`. Diff reviewed by hand.
+
+The user called the panels added in v=51 useless. The Timeline and About panels held one link each, and the Objects and Darkroom panels repeated each other's links.
+
+Changes
+- Darkroom, Timeline and About are plain links again and open nothing on hover.
+- The Objects panel keeps one column: the nine objects and "See all nine". The "Open a look" and "More" columns are gone.
+- The unused code that read the look names from the home page cards is removed.
+
+Findings: none.
+
+Checked: hover on Objects opens the panel with 10 links; hover on the other three opens nothing; moving from Objects to Darkroom closes the panel; clicking Darkroom goes to `#darkroom`; `shell.py` passes; no page errors.
