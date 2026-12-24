@@ -1437,3 +1437,21 @@ NearU 仓库那边的改动记在它自己的 `docs/CODE_REVIEW.md`（`/api/item
 说明文字只写照片里看得见的和 Commons 文件描述里有的（西雅图 2008 年、康涅狄格州的电台博物馆）。
 审查（ocr delegate preview）：未发现问题。测试：shell.py 通过；9 页 × 2 个宽度无报错、无横向溢出、无加载失败；两张新幻灯在电脑和手机宽度下截图看过。
 至此九个物件页的图库都比原来多了至少一张授权照片。
+
+## 2026-12-23 then-again：顶上只留一个条；WebKit 测试（v=50）
+
+用户指出：Apple 顶上从来没有两个条。物件页和暗房页原来在站点顶栏下面还有一条页内导航（`.lnav`）。
+改动：
+- `o/story.js`、`darkroom/dr.js`：删掉 `nav.lnav`。`o/chrome.css`：`.lnav{display:none!important}`，首屏原来为了垫在第二条下面的 `margin-top:-52px` 归零。
+- 第二条里那个蓝色按钮并进顶栏：`o/chrome.js` 的 `embedInit` 多一个参数 `cta`，随 `ready` 消息发给外壳；`index.html` 的 `setCta()` 据此改顶栏蓝色按钮的文字和去向（物件页是 “Try the look”，暗房页和其他页是 “Open the darkroom”），离开子页时还原。外壳只接受 `machine`、`machine/<a>`、`machine/<a>/<b>` 这种 hash，文字截断到 24 个字符。
+- 顶栏 “Objects” 悬停时向下展开一个面板，照 Apple 顶栏的做法：左列九个物件（大字），右边两列是暗房和其他页面；下面的页面模糊变暗。离开、按 Esc、点任何一项或点阴影都会收起；键盘聚焦到 Objects 也会展开。≤900px 或触屏不出面板，仍用原来的菜单按钮。
+- 页内的 “Pictures / In between / Then and now / Darkroom” 四个锚点链接随第二条一起去掉了，没有搬到别处。
+
+另：相机那张照片改成整张显示，两侧补照片边缘的台面色（#d6cdb6）。
+
+WebKit：装了 playwright 的 WebKit 26.6，用 iPhone 13 配置和桌面 Safari 宽度各跑 9 个地址（首页、4 个物件页、暗房页、暗房工具、时间线、About）：无报错、无横向溢出，首页视频在播。这是引擎层面的检查，不等于真机。
+
+审查（ocr delegate preview）：
+- 中：`setCta` 的输入来自同源 iframe 的消息，已校验 origin 和 source；hash 用正则限制，文字用 textContent 写入，不会注入标记。
+- 未发现其他问题。
+测试：shell.py 通过；10 个子页 × 2 个宽度：只有一个条、首屏顶到条下、标题在首屏内、无横向溢出；悬停 Objects 展开、Esc 收起、点暗房页蓝色按钮进入工具。

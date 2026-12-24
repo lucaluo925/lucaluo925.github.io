@@ -1,5 +1,5 @@
 // The darkroom's own page: what it does, the seven looks, how it works. The tool itself lives at ../#machine.
-import { bar, foot, music, OBJ, embed, embedInit, marble, reveal, compare, dragScroll } from '../o/chrome.js?v=48';
+import { bar, foot, music, OBJ, embed, embedInit, marble, reveal, compare, dragScroll } from '../o/chrome.js?v=50';
 
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=x=>document.getElementById(x);
@@ -31,7 +31,6 @@ document.body.insertAdjacentHTML('afterbegin',`
 <canvas id="bg" aria-hidden="true"></canvas>
 ${bar('../',{here:'darkroom'})}
 <main>
-<nav class="lnav" aria-label="On this page"><b>Darkroom</b><a href="#looks">The looks</a><a href="#src">Sources</a><a class="lbuy" href="../#machine">Open the darkroom</a></nav>
 <section class="hero">
   ${ba('hero','1998','hero-ba')}
   <div class="ht">
@@ -62,7 +61,7 @@ ${bar('../',{here:'darkroom'})}
 ${foot('../')}
 <audio id="track" src="../rach2-adagio.mp3" loop preload="none"></audio>`);
 
-if(embed) embedInit('../',document.title); else music($('track'));   /* tell the shell we are ready before the heavier drawing below */
+if(embed) embedInit('../',document.title,null,{hash:'machine',l:'Open the darkroom',s:'Darkroom'}); else music($('track'));   /* tell the shell we are ready before the heavier drawing below */
 marble($('bg'),11);
 document.querySelectorAll('.ba').forEach(compare);
 { const kr=$('krow'); dragScroll(kr); const st=()=>Math.min(kr.clientWidth*.8,392*2); $('kPrev').onclick=()=>kr.scrollBy({left:-st()}); $('kNext').onclick=()=>kr.scrollBy({left:st()});

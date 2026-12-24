@@ -1,7 +1,7 @@
 // One engine for all nine object pages. Each page sets <body data-id="...">.
 import * as THREE from '../lib/three/three.module.min.js';
 import { buildModel, envFor, rbox, hole, ramp, ease } from './models.js';
-import { bar, foot, music, embed, embedInit, reveal, compare, dragScroll } from './chrome.js?v=48';
+import { bar, foot, music, embed, embedInit, reveal, compare, dragScroll } from './chrome.js?v=50';
 
 const C='https://commons.wikimedia.org/wiki/File:';
 const ORDER=['console','camera','tomorrow','television','flying-car','record','instant','flip-phone','walkman'];
@@ -35,7 +35,7 @@ const S={
   g:[['The date','A record of when','A decoration'],['Grain and light leaks','Faults to avoid','Added on purpose'],['The wait','Until the film came back','None'],['Who made it','Fujifilm, then Kodak','A phone app']],
   m:[['1986','Film with a lens on it','Fujifilm sold the first modern single-use camera in Japan in July 1986. Its Japanese name means “it takes pictures.”',[2,3]],['1987','Kodak answers','Kodak’s Fling cost $6.95 and used small 110 film. A 35mm version followed in 1988.',[4]],['2000','The date, built in','A Fujifilm single-use model from April 2000 printed the date on each photo by itself.',[2]],['2018','The date, as a filter','A phone app copies the whole look, orange stamp included.',[1]]],
   src2:[['Fujifilm, QuickSnap history','https://quicksnap.fujifilm.com/en/history/'],['Wikipedia, Disposable camera','https://en.wikipedia.org/wiki/Disposable_camera'],['Disposable America, Kodak and Fuji square off','https://disposableamerica.org/course-projects/della-keyser/kodak-and-fuji-square-off/']],
-  extra:[['x-camera-quicksnap','The real thing','Jud McCranie','CC BY-SA 4.0',C+'Fujifilm_QuickSnap_Flash.jpg','A Fujifilm single-use camera from 2003. It holds 27 pictures on 35 mm film.',[]]],
+  extra:[['x-camera-quicksnap','The real thing','Jud McCranie','CC BY-SA 4.0',C+'Fujifilm_QuickSnap_Flash.jpg','A Fujifilm single-use camera from 2003. It holds 27 pictures on 35 mm film.',[],'#d6cdb6']],
   src:[['Time, What is the Huji camera app','https://time.com/5361833/what-is-huji-camera-photo-app']],
   ph:{then:['Kodak disposable camera, front view','Rept0n1x','CC BY-SA 3.0',C+'Kodak_disposable_camera,_front_view_-_IMG_0992.JPG']},
   draw:'phoneapp',drawNote:'Drawing made for this site: a phone photo with grain, a light leak and an orange 1998 date.'},
@@ -165,7 +165,6 @@ document.body.insertAdjacentHTML('afterbegin',`
 ${has3d?'<canvas id="stage" aria-hidden="true"></canvas>':''}
 ${bar('../../',{cta:`../../#machine/${D.lk}/${id}`,here:'objects',crumb:esc(D.t)})}
 <main>
-<nav class="lnav" aria-label="On this page"><b>${esc(D.t)}</b><a href="#hStory">Pictures</a>${D.m?'<a href="#years">In between</a>':''}<a href="#hSpec">Then and now</a><a href="#dk">Darkroom</a><a class="lbuy" href="../../#machine/${D.lk}/${id}">Try the look</a></nav>
 <section id="hero" class="${has3d?'':'nosteps'}" aria-label="${esc(D.t)}">
   <div class="pin">
     <div class="hero-t">
@@ -186,7 +185,7 @@ ${bar('../../',{cta:`../../#machine/${D.lk}/${id}`,here:'objects',crumb:esc(D.t)
     <figure class="sc"><div class="ph"><img src="${img('raw-'+id+'-then')}" alt="${esc(D.ph.then[0])}" loading="lazy" decoding="async"></div><figcaption><h3>${esc(D.th)}.</h3><p>${esc(D.tp)}</p><small>${credit(D.ph.then)}</small></figcaption></figure>
     <figure class="sc ${D.ph.now?'':'drawn'}"><div class="ph">${D.ph.now?`<img src="${img('raw-'+id+'-now')}" alt="${esc(D.ph.now[0])}" loading="lazy" decoding="async">`:DR}</div><figcaption><h3>${esc(D.nh)}.</h3><p>${esc(D.np)}${fn}</p><small>${D.ph.now?credit(D.ph.now):esc(D.drawNote)}</small></figcaption></figure>
     ${MOTION[id]?`<figure class="sc mot${id==='flip-phone'?' fit':''}" data-dur="${{walkman:9600,instant:5400}[id]||6400}"><div class="ph"><video muted playsinline loop preload="none" poster="../../img/${MOTION[id]}.jpg"><source src="../../img/${MOTION[id]}.webm" type="video/webm"><source src="../../img/${MOTION[id]}.mp4" type="video/mp4"></video></div><figcaption><h3>In motion.</h3><small>Drawn and lit in code for this site. It is not a model of any real product and carries no brand.</small></figcaption></figure>`:''}
-    ${(D.extra||[]).map(e=>`<figure class="sc${e[7]?' pfit':''}"><div class="ph"><img src="${img(e[0])}" alt="${esc(e[1])}" loading="lazy" decoding="async"></div><figcaption><h3>${esc(e[1])}.</h3>${e[5]?`<p>${esc(e[5])}${(e[6]||[]).map(n=>`<sup><a href="#n${n}" aria-label="Note ${n}">${n}</a></sup>`).join('')}</p>`:''}<small>${esc(e[2])}, <a href="${esc(e[4])}">${esc(e[3])}</a></small></figcaption></figure>`).join('')}
+    ${(D.extra||[]).map(e=>`<figure class="sc${e[7]?' pfit':''}"><div class="ph"${e[7]&&e[7][0]==='#'?` style="background:${e[7]}!important"`:''}><img src="${img(e[0])}" alt="${esc(e[1])}" loading="lazy" decoding="async"></div><figcaption><h3>${esc(e[1])}.</h3>${e[5]?`<p>${esc(e[5])}${(e[6]||[]).map(n=>`<sup><a href="#n${n}" aria-label="Note ${n}">${n}</a></sup>`).join('')}</p>`:''}<small>${esc(e[2])}, <a href="${esc(e[4])}">${esc(e[3])}</a></small></figcaption></figure>`).join('')}
   </div>
   <div class="gnav" id="gnav"><div class="gdots" id="gdots" role="tablist" aria-label="Pictures"></div><button type="button" class="gpp" id="gpp" aria-pressed="false" aria-label="Pause the pictures"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M7 5v10M13 5v10"/><path class="pl" d="M7 5l8 5-8 5z"/></svg></button></div>
 </section>
@@ -260,7 +259,7 @@ function extra(on){ const a=$('act');
 function startCrackle(){ const n=actx.createBufferSource(), b=actx.createBuffer(1,actx.sampleRate*2,actx.sampleRate), d=b.getChannelData(0);
   for(let i=0;i<d.length;i++) d[i]=Math.random()<.0009?(Math.random()*2-1)*.5:(Math.random()*2-1)*.008; n.buffer=b; n.loop=true; const gn=actx.createGain(); gn.gain.value=.5; n.connect(gn).connect(actx.destination); n.start(); return n; }
 let M;
-if(embed){ let on=false; const E=embedInit('../../',document.title,v=>{ on=v; const a=$('act'); if(a&&(id==='walkman'||id==='record')){ a.setAttribute('aria-pressed',v); $('actLab').textContent=v?'Stop':D.act; } hot=frameN+200; });
+if(embed){ let on=false; const E=embedInit('../../',document.title,v=>{ on=v; const a=$('act'); if(a&&(id==='walkman'||id==='record')){ a.setAttribute('aria-pressed',v); $('actLab').textContent=v?'Stop':D.act; } hot=frameN+200; },{hash:'machine/'+D.lk+'/'+id,l:'Try the look',s:'Try it'});
   M={ get on(){ return on; }, set(v){ E.music(v); } }; }
 else M=music(track,extra);
 

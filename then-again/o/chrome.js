@@ -46,7 +46,7 @@ export function music(track,extra){
 
 // Inside the main page's frame: no own bar or music, and links are handed to the main page so nothing reloads.
 export const embed=/[?&]embed\b/.test(location.search)&&parent!==window;
-export function embedInit(base,title,onMusic){
+export function embedInit(base,title,onMusic,cta){
   document.documentElement.classList.add('embed');
   const root=new URL(base,location.href).pathname, say=m=>parent.postMessage(m,location.origin);
   addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('a[href]'); if(!a||e.metaKey||e.ctrlKey||e.defaultPrevented) return; const u=new URL(a.href,location.href);
@@ -57,7 +57,7 @@ export function embedInit(base,title,onMusic){
     if(m) hash='o/'+m[1]; else if(/^darkroom\/?(index\.html)?$/.test(rest)) hash='darkroom'+(u.hash?'/'+u.hash.slice(1):''); else if(rest===''||rest==='index.html') hash=u.hash.slice(1)||'shelf'; else { top.location.href=u.href; return; }
     say({ta:'go',hash}); },true);
   addEventListener('message',e=>{ if(e.origin!==location.origin||e.source!==parent) return; const d=e.data||{}; if(d.ta==='musicState'&&onMusic) onMusic(!!d.on); });
-  const ready=()=>say({ta:'ready',title}); if(document.readyState==='complete') ready(); else addEventListener('load',ready);
+  const ready=()=>say({ta:'ready',title,cta}); if(document.readyState==='complete') ready(); else addEventListener('load',ready);
   return {music:on=>say({ta:'music',on})};
 }
 

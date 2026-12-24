@@ -620,7 +620,7 @@ body{color:var(--ink);-webkit-font-smoothing:antialiased}
 .krow.pull,.srow.pull{cursor:grabbing;scroll-snap-type:none!important;scroll-behavior:auto!important}
 .krow img,.srow img{-webkit-user-drag:none}
 .crumbt{display:none!important}
-.topbar.insub .cta{display:none}   /* the page inside has its own bar with the one blue action */
+
 .hpp{position:absolute;right:18px;top:18px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(210,210,215,.64);cursor:pointer;display:grid;place-items:center;transition:opacity .1s linear,transform .2s ease}
 .hpp:active{transform:scale(.92)}.hpp svg{width:16px;height:16px;fill:none;stroke:rgba(0,0,0,.72);stroke-width:2.4;stroke-linecap:round}
 .hpp .pl{display:none;fill:rgba(0,0,0,.72);stroke:none}.hpp[aria-pressed="true"] .pl{display:block}.hpp[aria-pressed="true"] .pa{display:none}
@@ -837,8 +837,20 @@ footer.hfoot{max-width:980px;margin-left:auto!important;margin-right:auto!import
 
 /* the video's last rows fade into the tile, so the place where it stops never shows as a line */
 .heros .htile.vid .hvid{-webkit-mask-image:linear-gradient(#000 82%,transparent 99%);mask-image:linear-gradient(#000 82%,transparent 99%)}
+
+/* the one bar opens downward, as a product site's does: hover Objects and the nine are listed under it */
+#fly{position:fixed;left:0;right:0;top:44px;z-index:58;background:rgba(250,250,252,.98);overflow:hidden;animation:flyin .32s cubic-bezier(.4,0,.6,1) both}
+@keyframes flyin{from{max-height:0;opacity:.6}to{max-height:560px;opacity:1}}
+#fly .flyin{width:min(980px,calc(100% - 44px));margin:0 auto;padding:40px 0 76px;display:flex;gap:88px}
+#fly small{display:block;font:400 12px/1.33 var(--body);color:#6e6e73;margin-bottom:14px}
+#fly .flyc a{display:block;color:#333336;text-decoration:none;font:600 24px/1.17 var(--display);letter-spacing:.009em;padding:5px 0}
+#fly .flyc.s a{font:600 14px/1.29 var(--body);letter-spacing:-.016em;padding:5px 0}
+#fly .flyc a:hover{color:#000}
+#flyshade{position:fixed;inset:44px 0 0;z-index:57;background:rgba(232,232,237,.4);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+@media (max-width:900px),(hover:none){ #fly,#flyshade{display:none!important} }
+@media (prefers-reduced-motion:reduce){ #fly{animation:none} }
 </style>
-<link rel="stylesheet" href="o/chrome.css?v=48">
+<link rel="stylesheet" href="o/chrome.css?v=50">
 </head>
 <body>
 
@@ -883,6 +895,12 @@ footer.hfoot{max-width:980px;margin-left:auto!important;margin-right:auto!import
   <a class="cta" href="#machine"><span class="l">Open the darkroom</span><span class="s">Darkroom</span></a>
   </div>
 </header>
+
+<div id="fly" hidden><div class="flyin">
+  <div class="flyc"><small>Explore the objects</small><div id="flyObj"></div></div>
+  <div class="flyc s"><small>The darkroom</small><a href="#machine">Open the darkroom</a><a href="#darkroom">What it does</a><a href="#darkroom/looks">The seven looks</a></div>
+  <div class="flyc s"><small>More</small><a href="#timeline">Timeline</a><a href="#sources">About and sources</a></div>
+</div></div><div id="flyshade" hidden></div>
 
 <div id="menu" hidden>
   <nav class="mnav" aria-label="Pages">
@@ -2025,17 +2043,32 @@ function subOpen(url,mark){ navMark(mark,false); $('bar').classList.add('insub')
   if(subF.dataset.url&&url.split('#')[0]===subF.dataset.url.split('#')[0]&&!subF.hidden){ subF.dataset.url=url; try{ subF.contentWindow.location.replace(url); }catch(e){} return; }   // same page, other anchor
   subF.dataset.url=url; subF.classList.remove('in'); subF.hidden=false; clearTimeout(subT); subT=setTimeout(subReveal,2500);
   try{ subF.contentWindow.location.replace(url); }catch(e){ subF.src=url; } }
-function subClose(){ $('crumbt').textContent=''; $('bar').classList.remove('insub'); if(subF.hidden) return; clearTimeout(subT); subF.hidden=true; subF.classList.remove('in'); subF.dataset.url=''; try{ subF.contentWindow.location.replace('about:blank'); }catch(e){} document.title='Then, Again'; }
+function setCta(c){ const a=document.querySelector('#bar .cta'); const ok=c&&typeof c.hash==='string'&&/^machine(\/[\w-]+){0,2}$/.test(c.hash); a.setAttribute('href','#'+(ok?c.hash:'machine')); a.querySelector('.l').textContent=ok?String(c.l).slice(0,24):'Open the darkroom'; a.querySelector('.s').textContent=ok?String(c.s).slice(0,12):'Darkroom'; }
+function subClose(){ setCta(null); $('crumbt').textContent=''; $('bar').classList.remove('insub'); if(subF.hidden) return; clearTimeout(subT); subF.hidden=true; subF.classList.remove('in'); subF.dataset.url=''; try{ subF.contentWindow.location.replace('about:blank'); }catch(e){} document.title='Then, Again'; }
 const subSay=m=>{ try{ subF.contentWindow.postMessage(m,location.origin); }catch(e){} };
 addEventListener('message',e=>{ if(e.origin!==location.origin||e.source!==subF.contentWindow) return; const d=e.data||{};
-  if(d.ta==='ready'){ subReveal(); subSay({ta:'musicState',on:musOn}); if(d.title) document.title=d.title; }
+  if(d.ta==='ready'){ subReveal(); subSay({ta:'musicState',on:musOn}); if(d.title) document.title=d.title; setCta(d.cta); }
   else if(d.ta==='go'&&typeof d.hash==='string'){ location.hash=d.hash; }
   else if(d.ta==='music'){ setMusic(!!d.on); } });
+
+/* Objects in the bar opens a panel listing the nine; it closes on leaving, on Escape and on any choice */
+{ const fly=$('fly'), shade=$('flyshade'), trig=document.querySelector('.bnav a[data-p="shelf"]'); let t=0;
+  $('flyObj').innerHTML=CASES.map(c=>`<a href="#o/${c.id}">${c.title}</a>`).join('');
+  const open=()=>{ clearTimeout(t); if(!fly.hidden) return; fly.hidden=false; shade.hidden=false; trig.setAttribute('aria-expanded','true'); };
+  const close=()=>{ clearTimeout(t); fly.hidden=true; shade.hidden=true; trig.setAttribute('aria-expanded','false'); };
+  const later=()=>{ clearTimeout(t); t=setTimeout(close,160); };
+  trig.setAttribute('aria-expanded','false'); trig.setAttribute('aria-controls','fly');
+  trig.addEventListener('mouseenter',()=>{ clearTimeout(t); t=setTimeout(open,90); }); trig.addEventListener('mouseleave',later);
+  fly.addEventListener('mouseenter',()=>clearTimeout(t)); fly.addEventListener('mouseleave',later);
+  $('bar').addEventListener('mouseover',e=>{ const a=e.target.closest('.bnav a'); if(a&&a!==trig) close(); });
+  trig.addEventListener('focus',open); fly.addEventListener('focusout',e=>{ if(!fly.contains(e.relatedTarget)&&e.relatedTarget!==trig) close(); });
+  fly.addEventListener('click',e=>{ if(e.target.closest('a')) close(); }); shade.addEventListener('click',close); trig.addEventListener('click',close);
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&!fly.hidden){ close(); trig.focus(); } }); addEventListener('hashchange',close); }
 function show(){
   let h=location.hash.slice(1); if(h==='about') h='sources'; const parts=h.split('/'), sub=parts[1]||'', from=parts[2]||''; h=parts[0];
   if(CASES.some(c=>c.id===h)){ location.replace('#o/'+h); return; }   // old links
   // object pages and the darkroom's own page open inside this one, so the music never stops and nothing reloads
-  let subUrl=''; if(h==='o'&&CASES.some(c=>c.id===sub)) subUrl='o/'+sub+'/?embed&v=48'; else if(h==='darkroom') subUrl='darkroom/?embed&v=48'+(sub?'#'+sub:'');
+  let subUrl=''; if(h==='o'&&CASES.some(c=>c.id===sub)) subUrl='o/'+sub+'/?embed&v=50'; else if(h==='darkroom') subUrl='darkroom/?embed&v=50'+(sub?'#'+sub:'');
   if(subUrl){ subOpen(subUrl,h==='o'?'shelf':'darkroom'); return; } subClose();
   const i=-1, isCase=false, page=PAGES.includes(h)?h:null;
   shelf.hidden=isCase||!!page; $('hw').hidden=shelf.hidden; if(!shelf.hidden&&page!==lastPage) $('hw').scrollTop=0; lastPage=page; $('case').hidden=!isCase; PAGES.forEach(p=>$(p).hidden=p!==page); $('home').hidden=!(isCase||page);
