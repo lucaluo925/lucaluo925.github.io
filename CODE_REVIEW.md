@@ -1503,3 +1503,23 @@ Changes
 Findings: none.
 
 Checked: hover on Objects opens the panel with 10 links; hover on the other three opens nothing; moving from Objects to Darkroom closes the panel; clicking Darkroom goes to `#darkroom`; `shell.py` passes; no page errors.
+
+## 2026-12-23 then-again darkroom tool: full control pass, two layout fixes (v=54)
+
+Scope: `then-again/index.html` (one CSS block). Other files change only `?v=53` to `?v=54`. Diff reviewed by hand.
+
+Control pass (headless Chrome, 1345 and 390 wide, sample photo and an uploaded 800×600 JPEG)
+- 8 year looks and 13 film presets: each click changes the picture.
+- Develop, Edit and Frame tabs each show their controls; no horizontal overflow.
+- Exposure slider changes the picture; Reset look changes it back; Compare shows the unprocessed photo.
+- Upload through `#dkFile`: picture changes and the size label reads "800 × 600".
+- Export menu, Save file: JPEG (190 KB), PNG (2.1 MB) and WebP (222 KB) all download and open at 1244×1778; file name `then-again-1998.<ext>`. JPEG also exports at 390 wide.
+- No page errors throughout.
+
+Falsified during the pass (do not re-investigate): "Export does nothing" was my test clicking the menu button and waiting for a download; "size label stale after upload" was my test using the second-photo input `#dkFile2`.
+
+Fixed
+- Toolbar padding was `14px 190px 12px 64px` on desktop and `64px` on top on phones, left over from floating buttons that are gone. It left a 60px empty strip above the toolbar on phones. Now 12px 22px, and 10px 12px up to 820px wide, where the size label is hidden.
+- Slider values sat 12px outside their row (the value column was 40px, the value's min-width 52px), so "0.92" hung past the export menu's edge. The column is now 52px. 15 of 15 values are inside their rows.
+
+Checked: `shell.py` passes.
