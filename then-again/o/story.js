@@ -1,7 +1,7 @@
 // One engine for all nine object pages. Each page sets <body data-id="...">.
 import * as THREE from '../lib/three/three.module.min.js';
 import { buildModel, envFor, rbox, hole, ramp, ease } from './models.js';
-import { bar, foot, music, embed, embedInit, reveal, compare, dragScroll } from './chrome.js?v=46';
+import { bar, foot, music, embed, embedInit, reveal, compare, dragScroll } from './chrome.js?v=47';
 
 const C='https://commons.wikimedia.org/wiki/File:';
 const ORDER=['console','camera','tomorrow','television','flying-car','record','instant','flip-phone','walkman'];
@@ -24,7 +24,7 @@ const S={
   g:[['Games','One cartridge at a time','30 built in'],['Size','Sits under the TV','Fits in one hand'],['Sold','From 1985','November 2016, $59.99'],['How many','61.91 million by 1995','About 2.3 million in five months']],
   m:[['1985','Reaches North America','Japan had known the console as the Famicom since 1983. It went on test sale in New York in October 1985 and across the U.S. the next year.',[2]],['1995','Nintendo stops selling it','By then 61.91 million had been sold around the world.',[2]],['April 2017','The small one is withdrawn','Nintendo ended the NES Classic after five months and about 2.3 million sold.',[3]],['June 2018','Back once more','Nintendo put it in shops again in June 2018 and stopped that December.',[1]]],
   src2:[['Wikipedia, Nintendo Entertainment System','https://en.wikipedia.org/wiki/Nintendo_Entertainment_System'],['Time, the NES Classic sold 2.3 million, 2017','https://time.com/4759594/nes-classic-millions-sales/']],
-  extra:[['x-console-famicom','Japan had it first','Evan-Amos','Public domain',C+'Nintendo-Famicom-Console-Set-FL.jpg','It went on sale in Japan in 1983 as the Family Computer, in red and white.',[2],'fit']],
+  extra:[['x-console-cartridge','One game, one cartridge','Evan-Amos','Public domain',C+'NES-Cartridge.jpg','Each game came on its own cartridge. This one has no label.',[],'fit'],['x-console-famicom','Japan had it first','Evan-Amos','Public domain',C+'Nintendo-Famicom-Console-Set-FL.jpg','It went on sale in Japan in 1983 as the Family Computer, in red and white.',[2],'fit']],
   src:[['Wikipedia, NES Classic Edition','https://en.wikipedia.org/wiki/NES_Classic_Edition']],
   ph:{then:['NES-Console-Set','Evan-Amos','Public domain',C+'NES-Console-Set.png'],now:['NES Classic Edition','DemonDays64','CC BY 4.0',C+'NES_Classic_Edition_front_right_corner_view.jpg']}},
  'camera':{t:'The date in the corner',y1:'1990s',y2:'2018',lk:'1998',hero:'stamp',
@@ -35,6 +35,7 @@ const S={
   g:[['The date','A record of when','A decoration'],['Grain and light leaks','Faults to avoid','Added on purpose'],['The wait','Until the film came back','None'],['Who made it','Fujifilm, then Kodak','A phone app']],
   m:[['1986','Film with a lens on it','Fujifilm sold the first modern single-use camera in Japan in July 1986. Its Japanese name means “it takes pictures.”',[2,3]],['1987','Kodak answers','Kodak’s Fling cost $6.95 and used small 110 film. A 35mm version followed in 1988.',[4]],['2000','The date, built in','A Fujifilm single-use model from April 2000 printed the date on each photo by itself.',[2]],['2018','The date, as a filter','A phone app copies the whole look, orange stamp included.',[1]]],
   src2:[['Fujifilm, QuickSnap history','https://quicksnap.fujifilm.com/en/history/'],['Wikipedia, Disposable camera','https://en.wikipedia.org/wiki/Disposable_camera'],['Disposable America, Kodak and Fuji square off','https://disposableamerica.org/course-projects/della-keyser/kodak-and-fuji-square-off/']],
+  extra:[['x-camera-quicksnap','The real thing','Jud McCranie','CC BY-SA 4.0',C+'Fujifilm_QuickSnap_Flash.jpg','A Fujifilm single-use camera from 2003. It holds 27 pictures on 35 mm film.',[]]],
   src:[['Time, What is the Huji camera app','https://time.com/5361833/what-is-huji-camera-photo-app']],
   ph:{then:['Kodak disposable camera, front view','Rept0n1x','CC BY-SA 3.0',C+'Kodak_disposable_camera,_front_view_-_IMG_0992.JPG']},
   draw:'phoneapp',drawNote:'Drawing made for this site: a phone photo with grain, a light leak and an orange 1998 date.'},
@@ -46,6 +47,7 @@ const S={
   g:[['Date','Opened July 1955','Rebuilt 1998'],['It shows','The year 1986','A future from old novels'],['The look','Rockets and new machines','Bronze and gold'],['The rocket','Removed in 1966','Rebuilt as a copy']],
   m:[['July 1955','A rocket at the gate','The Rocket to the Moon ride opened on July 22, 1955, under a tall rocket painted in airline colours.',[2]],['1966','The rocket comes down','The land closed to be rebuilt, and the rocket was removed.',[2,3]],['1967','New Tomorrowland','The first full rebuild opened in the summer of 1967.',[3,4]],['1998','Rebuilt as a past future','The second rebuild looked back on purpose. A copy of the 1955 rocket returned.',[3]]],
   src2:[['D23, Rocket to the Moon','https://d23.com/a-to-z/rocket-to-the-moon/'],['Yesterland, Moonliner','https://www.yesterland.com/moonlinerhomage.html'],['Disneyland press fact sheet, Tomorrowland','https://disneyexperiences.com/disneyland-press/fact/tomorrowland-at-disneyland-park-fact-sheet/']],
+  extra:[['x-tomorrow-moonliner','The copy that stands today','Scottb211','CC BY 2.0',C+'Moonliner_III.jpg','The rocket that came back with the 1998 rebuild, photographed in 2018.',[3]]],
   src:[['TouringPlans, Tomorrowland at Disneyland','https://touringplans.com/disneyland/lands/tomorrowland']],
   ph:{then:['Moonliner, the 1955 rocket rebuilt','HarshLight','CC BY 2.0',C+'Moonliner_(7492778336).jpg'],now:['Astro Orbiter','SolarSurfer','Public domain',C+'Astro_Orbiter.JPG']}},
  'television':{t:'Already looking back',y1:'1950s',y2:'1974',lk:'1968',hero:'glow',
@@ -67,6 +69,7 @@ const S={
   g:[['What it was','A plan','A picture'],['Where you find it','Magazines about the future','Posters and toy shelves'],['What it tells you','What will happen','What people once hoped'],['The real one','Six built, approved to fly in 1956','One in a Seattle museum']],
   m:[['Dec. 1949','First public flight','Molt Taylor flew his Aerocar in Longview, Washington, in front of the local people who had paid for it.',[1]],['Dec. 1956','Approved to fly','The U.S. aviation authority certified the design after years of tests.',[2]],['500','Orders it needed','A manufacturer agreed to build it if Taylor found 500 buyers. He found about half.',[3]],['6','Ever built','One is in the Museum of Flight in Seattle.',[2]]],
   src2:[['HistoryLink, the Aerocar’s first public flight','https://www.historylink.org/File/20930'],['The Museum of Flight, Taylor Aerocar III','https://www.museumofflight.org/Exhibits-and-Events/Aircraft/taylor-aerocar-iii'],['Wikipedia, Aerocar','https://en.wikipedia.org/wiki/Aerocar']],
+  extra:[['x-flying-car-aerocar','One of the six','Michael Pereckas','CC BY 2.0',C+'Aerocar_-_AirVenture_2008_01.jpg','An Aerocar on display, photographed in 2008.',[2]]],
   src:[],
   ph:{then:['Aerocar, a 1950s roadable aircraft','Cullen328','CC BY-SA 4.0',C+'Aerocar_2024.jpg'],now:['Tin toy flying jet car','Thomas Quine','CC BY 2.0',C+'Tin_toy_flying_jet_car_(24826488783).jpg']}},
  'record':{t:'The record that came back',y1:'1970s',y2:'2022',lk:'1972',hero:'3d',

@@ -1411,3 +1411,19 @@ NearU 仓库那边的改动记在它自己的 `docs/CODE_REVIEW.md`（`/api/item
 - 暗房的“冲出一张照片就涨”这次仍然没接：另一个会话 27 分钟前还在推 `then-again/`，同时改会撞。
 
 审查结论（ocr delegate preview，1 个文件，手工看）：一条媒体查询，无 High / Medium / Low。`sim_check`、`total_check`、`kx_check` 重跑无新报错，`kx_check` 里原来那条 320 宽英文的记录消失。
+
+## 2026-12-23 then-again：补齐上次没拿到的四张授权照片（v=47）
+
+上次因 Wikimedia 对云端出口 IP 限流（429）没拿到的图，这次经用户同意改从他的 MacBook Pro 下载（存在 ~/Downloads/then-again-images，再传到云端）。候选 7 张，逐张原尺寸看过，用了 4 张，画面里都没有人：
+- `img/x-console-cartridge.webp`：NES-Cartridge.jpg，Evan-Amos，Public domain
+- `img/x-camera-quicksnap.webp`：Fujifilm QuickSnap Flash.jpg，Jud McCranie，CC BY-SA 4.0
+- `img/x-tomorrow-moonliner.webp`：Moonliner III.jpg，Scottb211，CC BY 2.0
+- `img/x-flying-car-aerocar.webp`：Aerocar - AirVenture 2008 01.jpg，Michael Pereckas，CC BY 2.0
+作者和授权取自 Commons API 的 extmetadata。图片只缩到 1600px 并转 webp。
+没用的 3 张：Aerocar 2024.jpg 背景里有一个人；Utsurundesu Slim 1000.JPG 和 Moonliner (7492780116).jpg 是备选，没用上。
+`o/story.js` 四个物件的 `extra` 各加一项；说明里的事实取自 Commons 文件描述（相机 2003 年、火箭照片 2018 年、Aerocar 照片 2008 年）或页内已有脚注。
+电视（点唱机）那页没加：Commons 上查到的 Wurlitzer 1015.jpg 只有 486 像素宽，放大会糊；另一条搜索返回“搜索服务太忙”。
+
+审查（ocr delegate preview）：未发现问题。
+测试：shell.py 通过；9 页 × 2 个宽度无报错、无横向溢出、无加载失败，脚注号都在 Notes 条数以内；四张新幻灯在电脑和手机宽度下截图看过。
+已知：相机那张在电脑宽度下按裁切显示，底部 “QuickSnap” 字样被圆点条挡住一部分。
