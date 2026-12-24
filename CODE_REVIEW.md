@@ -1542,3 +1542,11 @@ Falsified (do not retry): `max-height:100%` on the canvas does not work here, th
 Findings: none. Checked: `shell.py` passes.
 
 Not tested: RAW files.
+
+## 2026-12-23 then-again home: the two closing bands removed (v=56)
+
+Scope: `then-again/index.html`; `then-again/img/band-walkman-1.webp` deleted. Other files change only `?v=55` to `?v=56`. Diff reviewed by hand.
+
+The user was asked whether the two bands added in v=52 (timeline, soundtrack) should stay and answered "删". Their markup, CSS block and the music-link script are removed; the home page again ends with the looks section and the footer. Do not add content sections below the looks section again without asking.
+
+Findings: none. Checked: no `.band` element at 1345 and 390 wide, sections are heros, allobj, know; no horizontal overflow, no page errors; `shell.py` passes.
