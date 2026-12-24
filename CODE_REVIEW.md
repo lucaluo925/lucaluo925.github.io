@@ -1523,3 +1523,22 @@ Fixed
 - Slider values sat 12px outside their row (the value column was 40px, the value's min-width 52px), so "0.92" hung past the export menu's edge. The column is now 52px. 15 of 15 values are inside their rows.
 
 Checked: `shell.py` passes.
+
+## 2026-12-23 then-again darkroom tool: the picture fits one window; roll functions tested (v=55)
+
+Scope: `then-again/index.html` (one CSS block, one 1-line script). Other files change only `?v=54` to `?v=55`. Diff reviewed by hand.
+
+Tested with a three-photo roll (headless Chrome, 1345 wide)
+- Three thumbnails appear; "Paste to all" shows after "Copy settings" and runs without error.
+- Export with "All photos" ticked downloads three files, `then-again-1998-01.jpg` to `-03.jpg`. No page errors.
+
+Found and fixed
+- On desktop the picture area was 747px high in a 745px window that also holds the 44px bar and the toolbar, so its lower part was below the fold. With a roll loaded the toolbar grows to 143px and the frame's bottom edge was at y=799 of 745, cut off.
+- Now, from 821px wide, toolbar plus picture area fill exactly one window. A ResizeObserver on the toolbar writes its height to `--dkb`; the picture's max height is the window height minus the bar, the toolbar and the padding (floor 252px).
+- Measured after the fix: 1345×745 picture bottom 713 with and without a roll; 1345×600 bottom 568; 1728×1000 bottom 966 and 905; 900×700 bottom 678. Phones are unchanged.
+
+Falsified (do not retry): `max-height:100%` on the canvas does not work here, the grid row is auto-sized so the percentage has nothing to resolve against.
+
+Findings: none. Checked: `shell.py` passes.
+
+Not tested: RAW files.
