@@ -1472,3 +1472,19 @@ Findings: none at High or Critical. `innerHTML` in the panel takes only strings 
 Checked: `shell.py` passes; 8 addresses at 1345, 900, 820 and 390 wide, bar 44px, no horizontal overflow, no page errors; hover opens each of the four panels, clicking a panel link goes to `#o/record` and closes it, Escape closes it.
 
 Not done: the bar is `position:fixed` here and `absolute` on apple.com (theirs scrolls away). Kept fixed because the music buttons live in it.
+
+## 2026-12-23 then-again home: two closing bands, as on apple.com/airpods (v=52)
+
+Scope: `then-again/index.html` (markup, CSS, one script block), new `then-again/img/band-walkman-1.webp` (a square crop of our own render `hero-walkman-5.jpg`). The other files change only `?v=51` to `?v=52`. All files in `ocr delegate preview` reviewed by hand.
+
+Measured on apple.com/airpods at 1345 wide: after the compare and "consider" sections come two bands, 480px and 515px high. Each has a small mark, a 48px/52px weight-600 headline starting at x=183, then an outline pill button (17px, radius 980px) with a text link, or a single 17px blue link; the picture sits at the right, the second one a 307px square with four coloured cards stacked behind it. Our home page stopped after the looks section, so it was two sections short.
+
+Changes
+- Band 1 "Seventy years, on one line." with "See the timeline" and "About"; picture is our record-player render. The band's background is a gradient sampled from the render's own left edge so there is no seam.
+- Band 2 "Look with the sound on." with one link that turns the site music on or off (it clicks the bar's music button and follows its `aria-pressed`); picture is the walkman render as a 307px square with four cards behind it.
+- Both bands are rounded cards inset 15px, like the hero tiles, so the marble ground stays visible. On apple.com they run edge to edge; this is the one deliberate difference.
+- Up to 734px wide the bands stack text over picture; headline 32px.
+
+Findings: none at High or Critical. No new external requests; both pictures are our own renders, no third-party licence involved.
+
+Checked: 1345, 900 and 390 wide: band heights 480 and 515 on desktop, headline at x=183, no horizontal overflow, no page errors; the link starts the music and its text changes to "Pause the music"; `shell.py` passes.

@@ -1,5 +1,5 @@
 // The darkroom's own page: what it does, the seven looks, how it works. The tool itself lives at ../#machine.
-import { bar, foot, music, OBJ, embed, embedInit, marble, reveal, compare, dragScroll } from '../o/chrome.js?v=51';
+import { bar, foot, music, OBJ, embed, embedInit, marble, reveal, compare, dragScroll } from '../o/chrome.js?v=52';
 
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=x=>document.getElementById(x);

@@ -863,8 +863,33 @@ footer.hfoot{max-width:980px;margin-left:auto!important;margin-right:auto!import
 @keyframes flysh{from{opacity:0}to{opacity:1}}
 @media (max-width:833px),(hover:none){ #fly,#flyshade{display:none!important} }
 @media (prefers-reduced-motion:reduce){ #fly,#fly .flyin,#flyshade{animation:none} }
+/* two closing bands, at the sizes of the last two on apple.com/airpods: 480px and 515px high, 48px headline at the left, picture at the right */
+.band{position:relative;overflow:hidden;margin:0 15px 15px;border-radius:28px;background:#f5f5f7}
+.band .bin{width:min(980px,100% - 44px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.band.b1{height:480px;background:linear-gradient(#fbfbfd 0%,#fafafc 10%,#f9f9fb 20%,#f7f7f9 30%,#f5f6f8 40%,#f4f5f9 50%,#f2f3f7 60%,#e8e9ee 70%,#e6e7ec 80%,#e2e5ea 90%,#dfe2e9 100%)}.band.b1 .bin{height:100%}
+.band.b1 .bimg{position:absolute;right:0;top:0;height:100%;width:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.band.b2{height:515px;background:#f0f1f5}.band.b2 .bin{height:100%}
+.band .bt{max-width:470px}
+.band .bk{font:600 21px/25px var(--display);letter-spacing:.011em;color:#1d1d1f;margin:0 0 14px}
+.band h2{font:600 48px/52px var(--display);letter-spacing:-.003em;color:#1d1d1f;margin:0}
+.band .ba{display:flex;align-items:center;gap:31px;margin-top:34px}
+.band .bbtn{font:400 17px/20px var(--body);letter-spacing:-.022em;color:#1d1d1f;border:1px solid #1d1d1f;border-radius:980px;padding:11px 21px;text-decoration:none}
+.band .bbtn:hover{background:#1d1d1f;color:#fff}
+.band .blink{font:400 17px/25px var(--body);letter-spacing:-.022em;color:#000;text-decoration:none}
+.band .blink.blue{color:#0066cc}.band .blink::after{content:" \203A"}.band .blink:hover{text-decoration:underline}
+.band .bstack{position:relative;width:307px;height:307px;margin-right:91px;flex:none}
+.band .bstack img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:12px;display:block;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 18px 40px -22px rgba(0,0,0,.28)}
+.band .bstack i{position:absolute;left:0;right:0;height:60px;border-radius:12px 12px 0 0}
+.band .bstack i:nth-child(1){top:-52px;left:56px;right:56px;background:#e9e4d6}
+.band .bstack i:nth-child(2){top:-39px;left:40px;right:40px;background:#f3cf8f}
+.band .bstack i:nth-child(3){top:-26px;left:28px;right:28px;background:#e58fb0}
+.band .bstack i:nth-child(4){top:-13px;left:12px;right:12px;background:#8f9be8}
+.know{padding-bottom:150px}
+@media (max-width:1068px){ .band h2{font-size:40px;line-height:44px} .band.b1 .bimg{right:-14%} .band .bstack{margin-right:20px;width:260px;height:260px} }
+@media (max-width:734px){ .band{margin:0 12px 12px;border-radius:22px} .band.b1,.band.b2{height:auto} .band .bin{flex-direction:column;align-items:flex-start;padding:44px 0 0;gap:0} .band h2{font-size:32px;line-height:36px} .band .bk{font-size:17px;margin-bottom:10px} .band .ba{margin-top:22px}
+  .band.b1 .bimg{position:static;display:block;width:130%;height:auto;margin:-6% 0 0 -15%;-webkit-mask-image:none;mask-image:none} .band .bstack{margin:84px auto 44px;width:min(260px,70%);height:auto;aspect-ratio:1} }
 </style>
-<link rel="stylesheet" href="o/chrome.css?v=51">
+<link rel="stylesheet" href="o/chrome.css?v=52">
 </head>
 <body>
 
@@ -966,6 +991,8 @@ footer.hfoot{max-width:980px;margin-left:auto!important;margin-right:auto!import
 <div class="stagewrap"><main id="shelf" aria-label="Nine objects. Each one opens its own page."></main></div></section>
 <section class="know" aria-labelledby="hKnow"><div class="kh"><h2 id="hKnow">Get to know the darkroom.</h2></div><div class="krow" id="krow"><article class="kcard"><small>1955</small><b>Newspaper</b><span>Dots of one ink.</span><img src="darkroom/img/1955-after.webp" alt="A rocket photo with the Newspaper look" loading="lazy"><div class="kmore" id="km1955"><p>The photo is rebuilt from dots of a single ink, the way a press prints a picture.</p><a href="#machine/1955">Open it in the darkroom ›</a></div><button type="button" class="kplus" aria-expanded="false" aria-controls="km1955" aria-label="More about Newspaper"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></article><article class="kcard"><small>1974</small><b>Slide night</b><span>Kodachrome on the living room wall.</span><img src="darkroom/img/1968-after.webp" alt="A rocket photo with the Slide night look" loading="lazy"><div class="kmore" id="km1968"><p>Colour follows Kodachrome 64 film data. The slide is the film itself, so there is no print in between.</p><a href="#machine/1968">Open it in the darkroom ›</a></div><button type="button" class="kplus" aria-expanded="false" aria-controls="km1968" aria-label="More about Slide night"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></article><article class="kcard"><small>1972</small><b>Black and white</b><span>Tri-X, the news photographer’s film.</span><img src="darkroom/img/1972-after.webp" alt="A rocket photo with the Black and white look" loading="lazy"><div class="kmore" id="km1972"><p>Tri-X 400 film printed on Ilford Multigrade paper, with the grain left in.</p><a href="#machine/1972">Open it in the darkroom ›</a></div><button type="button" class="kplus" aria-expanded="false" aria-controls="km1972" aria-label="More about Black and white"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></article><article class="kcard"><small>1977</small><b>Instant print</b><span>A white frame with a wide bottom edge.</span><img src="darkroom/img/1977-after.webp" alt="A rocket photo with the Instant print look" loading="lazy"><div class="kmore" id="km1977"><p>A Polaroid 669 colour table, inside the white frame with its wide bottom edge.</p><a href="#machine/1977">Open it in the darkroom ›</a></div><button type="button" class="kplus" aria-expanded="false" aria-controls="km1977" aria-label="More about Instant print"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></article><article class="kcard"><small>1985</small><b>VHS tape</b><span>Colours that smear sideways.</span><img src="darkroom/img/1985-after.webp" alt="A rocket photo with the VHS tape look" loading="lazy"><div class="kmore" id="km1985"><p>Tape keeps less detail in colour than in brightness, so colour smears sideways. A counter sits in the corner.</p><a href="#machine/1985">Open it in the darkroom ›</a></div><button type="button" class="kplus" aria-expanded="false" aria-controls="km1985" aria-label="More about VHS tape"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></article><article class="kcard"><small>1998</small><b>Disposable camera</b><span>Dark corners and an orange date.</span><img src="darkroom/img/1998-after.webp" alt="A rocket photo with the Disposable camera look" loading="lazy"><div class="kmore" id="km1998"><p>Kodak Gold 200 film, darker corners, and the orange date in the corner of the print.</p><a href="#machine/1998">Open it in the darkroom ›</a></div><button type="button" class="kplus" aria-expanded="false" aria-controls="km1998" aria-label="More about Disposable camera"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></article><article class="kcard"><small>2004</small><b>Camera phone</b><span>A picture 640 dots wide.</span><img src="darkroom/img/2004-after.webp" alt="A rocket photo with the Camera phone look" loading="lazy"><div class="kmore" id="km2004"><p>The picture drops to 640 dots wide, the size an early camera phone saved.</p><a href="#machine/2004">Open it in the darkroom ›</a></div><button type="button" class="kplus" aria-expanded="false" aria-controls="km2004" aria-label="More about Camera phone"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></article></div><div class="kpad"><button type="button" id="kPrev" aria-label="Previous">&#8249;</button><button type="button" id="kNext" aria-label="Next">&#8250;</button></div></section>
 
+<section class="band b1" aria-labelledby="hB1"><div class="bin"><div class="bt"><p class="bk">Timeline</p><h2 id="hB1">Seventy years, on&nbsp;one&nbsp;line.</h2><div class="ba"><a class="bbtn" href="#timeline">See the timeline</a><a class="blink" href="#sources">About</a></div></div></div><img class="bimg" src="img/motion-record-1.jpg" alt="" loading="lazy" decoding="async"></section>
+<section class="band b2" aria-labelledby="hB2"><div class="bin"><div class="bt"><p class="bk">Soundtrack</p><h2 id="hB2">Look with the sound&nbsp;on.</h2><div class="ba"><a class="blink blue" href="#" id="bandMus">Play the music</a></div></div><div class="bstack" aria-hidden="true"><i></i><i></i><i></i><i></i><img src="img/band-walkman-1.webp" alt="" loading="lazy" decoding="async" width="720" height="720"></div></div></section>
 <footer class="hfoot"><span>Copyright &copy; 2026 Haoyuan Luo. Design, code and text.</span><a href="#sources">About</a></footer>
 </div>
 
@@ -2061,6 +2088,7 @@ addEventListener('message',e=>{ if(e.origin!==location.origin||e.source!==subF.c
   else if(d.ta==='go'&&typeof d.hash==='string'){ location.hash=d.hash; }
   else if(d.ta==='music'){ setMusic(!!d.on); } });
 
+{ const b=document.getElementById('bandMus'), mus=document.getElementById('mus')||document.querySelector('#bar .bic'); if(b&&mus){ const sync=()=>{ b.textContent=mus.getAttribute('aria-pressed')==='true'?'Pause the music':'Play the music'; }; b.addEventListener('click',e=>{ e.preventDefault(); mus.click(); setTimeout(sync,700); }); new MutationObserver(sync).observe(mus,{attributes:true,attributeFilter:['aria-pressed']}); sync(); } }
 /* every item in the bar opens a panel under it, as on apple.com; it closes on leaving, on Escape and on any choice */
 { const fly=$('fly'), box=$('flyin'), shade=$('flyshade'); let t=0, cur=null;
   const looks=[...document.querySelectorAll('#krow .kcard')].map(k=>{ const a=k.querySelector('a[href^="#machine/"]'), b=k.querySelector('b'); return a&&b?[a.getAttribute('href'),b.textContent]:null; }).filter(Boolean);
@@ -2085,7 +2113,7 @@ function show(){
   let h=location.hash.slice(1); if(h==='about') h='sources'; const parts=h.split('/'), sub=parts[1]||'', from=parts[2]||''; h=parts[0];
   if(CASES.some(c=>c.id===h)){ location.replace('#o/'+h); return; }   // old links
   // object pages and the darkroom's own page open inside this one, so the music never stops and nothing reloads
-  let subUrl=''; if(h==='o'&&CASES.some(c=>c.id===sub)) subUrl='o/'+sub+'/?embed&v=51'; else if(h==='darkroom') subUrl='darkroom/?embed&v=51'+(sub?'#'+sub:'');
+  let subUrl=''; if(h==='o'&&CASES.some(c=>c.id===sub)) subUrl='o/'+sub+'/?embed&v=52'; else if(h==='darkroom') subUrl='darkroom/?embed&v=52'+(sub?'#'+sub:'');
   if(subUrl){ subOpen(subUrl,h==='o'?'shelf':'darkroom'); return; } subClose();
   const i=-1, isCase=false, page=PAGES.includes(h)?h:null;
   shelf.hidden=isCase||!!page; $('hw').hidden=shelf.hidden; if(!shelf.hidden&&page!==lastPage) $('hw').scrollTop=0; lastPage=page; $('case').hidden=!isCase; PAGES.forEach(p=>$(p).hidden=p!==page); $('home').hidden=!(isCase||page);
