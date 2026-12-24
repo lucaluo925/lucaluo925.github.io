@@ -1455,3 +1455,20 @@ WebKit：装了 playwright 的 WebKit 26.6，用 iPhone 13 配置和桌面 Safar
 - 中：`setCta` 的输入来自同源 iframe 的消息，已校验 origin 和 source；hash 用正则限制，文字用 textContent 写入，不会注入标记。
 - 未发现其他问题。
 测试：shell.py 通过；10 个子页 × 2 个宽度：只有一个条、首屏顶到条下、标题在首屏内、无横向溢出；悬停 Objects 展开、Esc 收起、点暗房页蓝色按钮进入工具。
+
+## 2026-12-23 then-again: bar and panels rebuilt at apple.com's measured values (v=51)
+
+Scope: `then-again/index.html` (bar CSS, panel markup, panel script). The other 12 files change only `?v=50` to `?v=51`. Reviewed 13/13 files via `ocr delegate preview`; rules read, diff reviewed by hand.
+
+Measured on apple.com/airpods at 1345 wide: bar 44px, solid rgb(250,250,252), position absolute, no blur, content 1024px; items 12px/400, rgba(0,0,0,.8), spread evenly. Panel: background rgb(250,250,252), transition .24s cubic-bezier(.4,0,.6,1), content 1024px with padding 40px top and 84px bottom; column label 12px #6e6e73; first column links 24px/600 #333336, other columns 12px/600; curtain rgba(232,232,237,.4) with blur(20px). Every bar item opens its own panel.
+
+Changes
+- At 834px and wider the bar is solid #fafafc with no border, 1024px content, brand at the left and the four links and two icons spread evenly; links are 12px. The blue button, the page title crumb and the menu button are hidden at that width (apple.com's bar has none of them). The object page's own hero button still opens the look.
+- Each of Objects, Darkroom, Timeline and About opens a panel with its own columns. Moving between items swaps the content without closing. The look names in the panel are read from the seven cards already on the home page, so there is one list.
+- Below 834px and on touch devices nothing changes: no panel, menu button as before.
+
+Findings: none at High or Critical. `innerHTML` in the panel takes only strings from `CASES` and from the page's own look cards, no user or URL input.
+
+Checked: `shell.py` passes; 8 addresses at 1345, 900, 820 and 390 wide, bar 44px, no horizontal overflow, no page errors; hover opens each of the four panels, clicking a panel link goes to `#o/record` and closes it, Escape closes it.
+
+Not done: the bar is `position:fixed` here and `absolute` on apple.com (theirs scrolls away). Kept fixed because the music buttons live in it.

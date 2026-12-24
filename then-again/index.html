@@ -838,19 +838,33 @@ footer.hfoot{max-width:980px;margin-left:auto!important;margin-right:auto!import
 /* the video's last rows fade into the tile, so the place where it stops never shows as a line */
 .heros .htile.vid .hvid{-webkit-mask-image:linear-gradient(#000 82%,transparent 99%);mask-image:linear-gradient(#000 82%,transparent 99%)}
 
-/* the one bar opens downward, as a product site's does: hover Objects and the nine are listed under it */
-#fly{position:fixed;left:0;right:0;top:44px;z-index:58;background:rgba(250,250,252,.98);overflow:hidden;animation:flyin .32s cubic-bezier(.4,0,.6,1) both}
-@keyframes flyin{from{max-height:0;opacity:.6}to{max-height:560px;opacity:1}}
-#fly .flyin{width:min(980px,calc(100% - 44px));margin:0 auto;padding:40px 0 76px;display:flex;gap:88px}
-#fly small{display:block;font:400 12px/1.33 var(--body);color:#6e6e73;margin-bottom:14px}
-#fly .flyc a{display:block;color:#333336;text-decoration:none;font:600 24px/1.17 var(--display);letter-spacing:.009em;padding:5px 0}
-#fly .flyc.s a{font:600 14px/1.29 var(--body);letter-spacing:-.016em;padding:5px 0}
+/* the bar and its panel, at the values measured on apple.com: 44px high, solid #fafafc, 1024px content, 12px items spread evenly; the panel is 1024px wide with 24px and 12px links */
+@media (min-width:834px){
+  .topbar{background:#fafafc!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:0!important;box-shadow:none!important}
+  .topbar .tb{width:min(1024px,100%)!important;max-width:none!important;margin:0 auto!important;padding:0 22px!important;box-sizing:border-box;display:flex!important;align-items:center;justify-content:space-between!important;gap:0!important;height:44px}
+  .topbar .bnav{display:contents!important}
+  .topbar .bnav a{font:400 12px/44px var(--body)!important;letter-spacing:-.01em!important;color:rgba(0,0,0,.8)!important;opacity:1!important;padding:0 8px!important;margin:0!important;height:44px;background:none!important;border:0!important;text-decoration:none}
+  .topbar .bnav a:hover,.topbar .bnav a[aria-expanded="true"],.topbar .bnav a[aria-current="page"]{color:#000!important}
+  .topbar .brand{font:600 17px/44px var(--display)!important;letter-spacing:-.022em!important;color:rgba(0,0,0,.88)!important;margin:0!important}
+  .topbar .bic{margin:0!important;opacity:.8}.topbar .bic:hover{opacity:1}
+  .topbar .cta,.topbar .crumbt,.topbar #menuBtn{display:none!important}
+}
+#fly{position:fixed;left:0;right:0;top:44px;z-index:58;background:#fafafc;overflow:hidden;animation:flyin .24s cubic-bezier(.4,0,.6,1) both}
+@keyframes flyin{from{max-height:0}to{max-height:620px}}
+#fly .flyin{width:min(1024px,100%);box-sizing:border-box;margin:0 auto;padding:36px 22px 84px;display:flex;animation:flytxt .32s cubic-bezier(.4,0,.6,1) both}
+@keyframes flytxt{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+#fly .flyc{padding-right:44px}#fly .flyc:first-child{padding-right:88px}
+#fly small{display:block;font:400 12px/16px var(--body);letter-spacing:-.01em;color:#6e6e73;margin-bottom:9px}
+#fly .flyc a{display:block;color:#333336;text-decoration:none;font:600 12px/16px var(--body);letter-spacing:-.01em;padding:4px 0}
+#fly .flyc.big a{font:600 24px/28px var(--display);letter-spacing:.009em;padding:5px 0}
+#fly .flyc.big a.sm{font:600 12px/16px var(--body);letter-spacing:-.01em;padding:4px 0;margin-top:14px}
 #fly .flyc a:hover{color:#000}
-#flyshade{position:fixed;inset:44px 0 0;z-index:57;background:rgba(232,232,237,.4);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-@media (max-width:900px),(hover:none){ #fly,#flyshade{display:none!important} }
-@media (prefers-reduced-motion:reduce){ #fly{animation:none} }
+#flyshade{position:fixed;inset:44px 0 0;z-index:57;background:rgba(232,232,237,.4);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);animation:flysh .24s ease both}
+@keyframes flysh{from{opacity:0}to{opacity:1}}
+@media (max-width:833px),(hover:none){ #fly,#flyshade{display:none!important} }
+@media (prefers-reduced-motion:reduce){ #fly,#fly .flyin,#flyshade{animation:none} }
 </style>
-<link rel="stylesheet" href="o/chrome.css?v=50">
+<link rel="stylesheet" href="o/chrome.css?v=51">
 </head>
 <body>
 
@@ -896,11 +910,7 @@ footer.hfoot{max-width:980px;margin-left:auto!important;margin-right:auto!import
   </div>
 </header>
 
-<div id="fly" hidden><div class="flyin">
-  <div class="flyc"><small>Explore the objects</small><div id="flyObj"></div></div>
-  <div class="flyc s"><small>The darkroom</small><a href="#machine">Open the darkroom</a><a href="#darkroom">What it does</a><a href="#darkroom/looks">The seven looks</a></div>
-  <div class="flyc s"><small>More</small><a href="#timeline">Timeline</a><a href="#sources">About and sources</a></div>
-</div></div><div id="flyshade" hidden></div>
+<div id="fly" hidden><div class="flyin" id="flyin"></div></div><div id="flyshade" hidden></div>
 
 <div id="menu" hidden>
   <nav class="mnav" aria-label="Pages">
@@ -2051,24 +2061,31 @@ addEventListener('message',e=>{ if(e.origin!==location.origin||e.source!==subF.c
   else if(d.ta==='go'&&typeof d.hash==='string'){ location.hash=d.hash; }
   else if(d.ta==='music'){ setMusic(!!d.on); } });
 
-/* Objects in the bar opens a panel listing the nine; it closes on leaving, on Escape and on any choice */
-{ const fly=$('fly'), shade=$('flyshade'), trig=document.querySelector('.bnav a[data-p="shelf"]'); let t=0;
-  $('flyObj').innerHTML=CASES.map(c=>`<a href="#o/${c.id}">${c.title}</a>`).join('');
-  const open=()=>{ clearTimeout(t); if(!fly.hidden) return; fly.hidden=false; shade.hidden=false; trig.setAttribute('aria-expanded','true'); };
-  const close=()=>{ clearTimeout(t); fly.hidden=true; shade.hidden=true; trig.setAttribute('aria-expanded','false'); };
-  const later=()=>{ clearTimeout(t); t=setTimeout(close,160); };
-  trig.setAttribute('aria-expanded','false'); trig.setAttribute('aria-controls','fly');
-  trig.addEventListener('mouseenter',()=>{ clearTimeout(t); t=setTimeout(open,90); }); trig.addEventListener('mouseleave',later);
+/* every item in the bar opens a panel under it, as on apple.com; it closes on leaving, on Escape and on any choice */
+{ const fly=$('fly'), box=$('flyin'), shade=$('flyshade'); let t=0, cur=null;
+  const looks=[...document.querySelectorAll('#krow .kcard')].map(k=>{ const a=k.querySelector('a[href^="#machine/"]'), b=k.querySelector('b'); return a&&b?[a.getAttribute('href'),b.textContent]:null; }).filter(Boolean);
+  const col=(h,links,big)=>`<div class="flyc${big?' big':''}"><small>${h}</small>${links.map(l=>`<a href="${l[0]}"${l[2]?' class="sm"':''}>${l[1]}</a>`).join('')}</div>`;
+  const P={ shelf:()=>col('Explore the objects',CASES.map(c=>['#o/'+c.id,c.title]).concat([['#shelf','See all nine',1]]),1)+col('Open a look in the darkroom',looks)+col('More from Then, Again',[['#timeline','Timeline'],['#sources','About']]),
+    darkroom:()=>col('Explore the darkroom',[['#machine','Open the darkroom'],['#darkroom','What it does'],['#darkroom/looks','The seven looks']],1)+col('Open a look',looks)+col('More',[['#sources','Sources']]),
+    timeline:()=>col('Explore the timeline',[['#timeline','Timeline']],1)+col('Start from an object',CASES.slice(0,5).map(c=>['#o/'+c.id,c.title])),
+    sources:()=>col('About Then, Again',[['#sources','About']],1)+col('Elsewhere',[['#darkroom','The darkroom'],['#timeline','Timeline']]) };
+  const trigs=[...document.querySelectorAll('.bnav a[data-p]')].filter(a=>P[a.dataset.p]);
+  const close=()=>{ clearTimeout(t); if(cur){ cur.setAttribute('aria-expanded','false'); cur=null; } fly.hidden=true; shade.hidden=true; };
+  const open=a=>{ clearTimeout(t); if(cur===a) return; const was=cur; if(was) was.setAttribute('aria-expanded','false'); cur=a; a.setAttribute('aria-expanded','true'); box.innerHTML=P[a.dataset.p]();
+    if(!was){ fly.hidden=false; shade.hidden=false; } else { box.style.animation='none'; void box.offsetWidth; box.style.animation=''; } };
+  const later=()=>{ clearTimeout(t); t=setTimeout(close,180); };
+  trigs.forEach(a=>{ a.setAttribute('aria-expanded','false'); a.setAttribute('aria-controls','fly');
+    a.addEventListener('mouseenter',()=>{ clearTimeout(t); t=setTimeout(()=>open(a),cur?0:90); }); a.addEventListener('mouseleave',later);
+    a.addEventListener('focus',()=>open(a)); a.addEventListener('click',close); });
   fly.addEventListener('mouseenter',()=>clearTimeout(t)); fly.addEventListener('mouseleave',later);
-  $('bar').addEventListener('mouseover',e=>{ const a=e.target.closest('.bnav a'); if(a&&a!==trig) close(); });
-  trig.addEventListener('focus',open); fly.addEventListener('focusout',e=>{ if(!fly.contains(e.relatedTarget)&&e.relatedTarget!==trig) close(); });
-  fly.addEventListener('click',e=>{ if(e.target.closest('a')) close(); }); shade.addEventListener('click',close); trig.addEventListener('click',close);
-  addEventListener('keydown',e=>{ if(e.key==='Escape'&&!fly.hidden){ close(); trig.focus(); } }); addEventListener('hashchange',close); }
+  fly.addEventListener('focusout',e=>{ if(!fly.contains(e.relatedTarget)&&!trigs.includes(e.relatedTarget)) close(); });
+  fly.addEventListener('click',e=>{ if(e.target.closest('a')) close(); }); shade.addEventListener('click',close);
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&cur){ const a=cur; close(); a.focus(); close(); } }); addEventListener('hashchange',close); }
 function show(){
   let h=location.hash.slice(1); if(h==='about') h='sources'; const parts=h.split('/'), sub=parts[1]||'', from=parts[2]||''; h=parts[0];
   if(CASES.some(c=>c.id===h)){ location.replace('#o/'+h); return; }   // old links
   // object pages and the darkroom's own page open inside this one, so the music never stops and nothing reloads
-  let subUrl=''; if(h==='o'&&CASES.some(c=>c.id===sub)) subUrl='o/'+sub+'/?embed&v=50'; else if(h==='darkroom') subUrl='darkroom/?embed&v=50'+(sub?'#'+sub:'');
+  let subUrl=''; if(h==='o'&&CASES.some(c=>c.id===sub)) subUrl='o/'+sub+'/?embed&v=51'; else if(h==='darkroom') subUrl='darkroom/?embed&v=51'+(sub?'#'+sub:'');
   if(subUrl){ subOpen(subUrl,h==='o'?'shelf':'darkroom'); return; } subClose();
   const i=-1, isCase=false, page=PAGES.includes(h)?h:null;
   shelf.hidden=isCase||!!page; $('hw').hidden=shelf.hidden; if(!shelf.hidden&&page!==lastPage) $('hw').scrollTop=0; lastPage=page; $('case').hidden=!isCase; PAGES.forEach(p=>$(p).hidden=p!==page); $('home').hidden=!(isCase||page);
