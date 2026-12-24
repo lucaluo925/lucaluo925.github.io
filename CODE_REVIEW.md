@@ -1427,3 +1427,13 @@ NearU 仓库那边的改动记在它自己的 `docs/CODE_REVIEW.md`（`/api/item
 审查（ocr delegate preview）：未发现问题。
 测试：shell.py 通过；9 页 × 2 个宽度无报错、无横向溢出、无加载失败，脚注号都在 Notes 条数以内；四张新幻灯在电脑和手机宽度下截图看过。
 已知：相机那张在电脑宽度下按裁切显示，底部 “QuickSnap” 字样被圆点条挡住一部分。
+
+## 2026-12-23 then-again：电视（点唱机）页加两张授权照片（v=48）
+
+仍从用户的 MacBook Pro 下载（同一个 ~/Downloads/then-again-images 文件夹，新增 c8–c10 三张候选）。逐张原尺寸看过，用了两张，画面里没有人：
+- `img/x-television-seeburg.webp`：Seeburg Select-o-matic jukebox detail 01A.jpg，Joe Mabel，CC BY-SA 3.0
+- `img/x-television-price.webp`：Seeburg AY160 Jukebox (53997812791).jpg，Ethan Long，CC BY-SA 2.0
+没用的一张：Seeburg Jukebox 1-2, Bowery Diner, NYC.jpg，画面右侧有一张带人像的唱片海报。
+说明文字只写照片里看得见的和 Commons 文件描述里有的（西雅图 2008 年、康涅狄格州的电台博物馆）。
+审查（ocr delegate preview）：未发现问题。测试：shell.py 通过；9 页 × 2 个宽度无报错、无横向溢出、无加载失败；两张新幻灯在电脑和手机宽度下截图看过。
+至此九个物件页的图库都比原来多了至少一张授权照片。

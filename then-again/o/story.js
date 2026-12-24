@@ -1,7 +1,7 @@
 // One engine for all nine object pages. Each page sets <body data-id="...">.
 import * as THREE from '../lib/three/three.module.min.js';
 import { buildModel, envFor, rbox, hole, ramp, ease } from './models.js';
-import { bar, foot, music, embed, embedInit, reveal, compare, dragScroll } from './chrome.js?v=47';
+import { bar, foot, music, embed, embedInit, reveal, compare, dragScroll } from './chrome.js?v=48';
 
 const C='https://commons.wikimedia.org/wiki/File:';
 const ORDER=['console','camera','tomorrow','television','flying-car','record','instant','flip-phone','walkman'];
@@ -58,6 +58,7 @@ const S={
   g:[['When','The 1950s','1974 to 1984'],['What it was','Daily life','A TV show about that life'],['Who it reached','Teenagers in a diner','Viewers at home, twenty years on'],['How long it lasted','A decade of daily life','255 episodes over 11 seasons']],
   m:[['1973','A film goes first','American Graffiti, a film about teenagers in the early 1960s, filled cinemas. ABC picked up the Milwaukee series soon after.',[3]],['Jan. 1974','First episode','Happy Days started on ABC on January 15, 1974.',[2]],['1976–77','Number one','In its fourth season it was the most watched programme on American television.',[2]],['July 1984','Last episode','255 half-hour episodes over 11 seasons.',[2]]],
   src2:[['Wikipedia, Happy Days','https://en.wikipedia.org/wiki/Happy_Days'],['Wisconsin 101, Happy Days','https://wi101.wisc.edu/happy-days']],
+  extra:[['x-television-seeburg','A hundred to choose from','Joe Mabel','CC BY-SA 3.0',C+'Seeburg_Select-o-matic_jukebox_detail_01A.jpg','A Seeburg jukebox photographed in Seattle in 2008. The records stand in a row behind the glass.',[]],['x-television-price','Ten cents a song','Ethan Long','CC BY-SA 2.0',C+'Seeburg_AY160_Jukebox_(53997812791).jpg','The price plate and buttons of a Seeburg jukebox in a Connecticut radio museum.',[]]],
   src:[['Television Academy, Happy Days','https://interviews.televisionacademy.com/shows/happy-days']],
   ph:{then:['A Wurlitzer jukebox in a Fukuoka doughnut shop','Hirho','CC BY 4.0',C+'Mister_Donut_%C5%8Chori_shop_The_Wurlitzer_jukebox_%C5%8Chorik%C5%8Den_Ch%C5%AB%C5%8D-ku_Fukuoka_20260629_170529.jpg'],},
   draw:'tv70',drawNote:'Drawing made for this site: a 1970s wooden television with the diner jukebox on its screen.'},
